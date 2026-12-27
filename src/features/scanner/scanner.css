@@ -1,14 +1,23 @@
 /* Kuzina Scanner Feature — scoped prefix: kz-scan- */
 
 .kz-scan-root {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 12px 16px 28px;
+  gap: 12px;
+  padding: 10px 14px 4px;
   background: #f4f6fa;
   color: #0f172a;
   box-sizing: border-box;
   font-family: inherit;
+}
+
+.kz-scan-stage {
+  flex: 1 0 auto;
+  min-height: calc(100dvh - 58px - var(--kz-bottom-nav-height, 64px) - var(--kz-safe-top, 0px) - var(--kz-safe-bottom, 0px) - 26px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .kz-scan-root *,
@@ -53,6 +62,8 @@
 
 /* Camera Viewfinder Card */
 .kz-scan-camera-card {
+  flex: 1 1 auto;
+  min-height: 280px;
   background: #ffffff;
   border-radius: 22px;
   padding: 12px;
@@ -64,8 +75,9 @@
 
 .kz-scan-viewport {
   position: relative;
+  flex: 1 1 auto;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  min-height: 220px;
   border-radius: 16px;
   overflow: hidden;
   background: #0f172a;
@@ -75,7 +87,6 @@
 }
 
 .kz-scan-viewport--idle {
-  aspect-ratio: 16 / 8;
   background: linear-gradient(135deg, #f8fafc 0%, #eef2f9 100%);
   border: 1.5px dashed #cbd5e1;
 }
@@ -140,8 +151,10 @@
 
 .kz-scan-frame {
   position: relative;
-  width: 72%;
-  height: 54%;
+  width: 78%;
+  max-width: 300px;
+  height: 42%;
+  max-height: 220px;
   border-radius: 12px;
   box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.34);
 }
@@ -248,7 +261,7 @@
   gap: 8px;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 340px) {
   .kz-scan-camera-actions {
     grid-template-columns: 1fr;
   }
@@ -325,6 +338,7 @@
 
 /* Manual Input Card */
 .kz-scan-input-card {
+  flex: 0 0 auto;
   background: #ffffff;
   border-radius: 20px;
   padding: 12px;

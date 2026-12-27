@@ -135,7 +135,7 @@ export function ScannerScreen({
         window.setTimeout(() => {
           resultAnchorRef.current?.scrollIntoView({
             behavior: 'smooth',
-            block: 'nearest',
+            block: 'start',
           });
         }, 60);
       }
@@ -250,162 +250,166 @@ export function ScannerScreen({
 
   return (
     <div className="kz-scan-root">
-      <div className="kz-scan-modes" role="tablist" aria-label="Режим проверки">
-        {MODE_OPTIONS.map((option) => {
-          const isActive = mode === option.value;
-          return (
-            <button
-              key={option.value}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`kz-scan-mode-btn${
-                isActive ? ' kz-scan-mode-btn--active' : ''
-              }`}
-              onClick={() => setMode(option.value)}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <CameraViewfinder
-        active={cameraActive}
-        onToggleActive={setCameraActive}
-        onDetected={handleCameraDetected}
-        onPhotoFile={handlePhotoFile}
-        photoBusy={photoBusy}
-      />
-
-      {photoNotice ? (
-        <div className="kz-scan-notice kz-scan-notice--warn" role="alert">
-          <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
-          <span>{photoNotice}</span>
+      <div className="kz-scan-stage">
+        <div className="kz-scan-modes" role="tablist" aria-label="Режим проверки">
+          {MODE_OPTIONS.map((option) => {
+            const isActive = mode === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`kz-scan-mode-btn${
+                  isActive ? ' kz-scan-mode-btn--active' : ''
+                }`}
+                onClick={() => setMode(option.value)}
+              >
+                {option.label}
+              </button>
+            );
+          })}
         </div>
-      ) : null}
 
-      <section className="kz-scan-input-card" aria-label="Ручной ввод кода">
-        <button
-          type="button"
-          className="kz-scan-btn kz-scan-btn--test kz-scan-btn--full"
-          onClick={() => void handleTestScan()}
-          disabled={testScanning || loading}
-        >
-          {testScanning ? (
-            <Loader2 size={18} className="kz-scan-spin" aria-hidden="true" />
-          ) : (
-            <Shuffle size={18} aria-hidden="true" />
-          )}
-          <span>{testScanning ? 'Подбираем штрихкод…' : 'Тестовый скан'}</span>
-        </button>
+        <CameraViewfinder
+          active={cameraActive}
+          onToggleActive={setCameraActive}
+          onDetected={handleCameraDetected}
+          onPhotoFile={handlePhotoFile}
+          photoBusy={photoBusy}
+        />
 
-        {testHint ? (
-          <div className="kz-scan-test-hint" role="status">
-            {testHint}
+        {photoNotice ? (
+          <div className="kz-scan-notice kz-scan-notice--warn" role="alert">
+            <AlertTriangle size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+            <span>{photoNotice}</span>
           </div>
         ) : null}
 
-        <form onSubmit={handleFormSubmit} className="kz-scan-input-row">
-          <div className="kz-scan-input-wrap">
-            <input
-              type="text"
-              inputMode="text"
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              className="kz-scan-input"
-              placeholder={placeholderForMode(mode)}
-              value={inputValue}
-              onChange={(e) => handleInputChange(e.target.value)}
-              aria-label="Код, штрихкод или телефон"
-            />
-            {inputValue ? (
-              <button
-                type="button"
-                className="kz-scan-clear-btn"
-                onClick={() => setInputValue('')}
-                aria-label="Очистить поле"
-              >
-                <X size={18} />
-              </button>
-            ) : null}
-          </div>
+        <section className="kz-scan-input-card" aria-label="Ручной ввод кода">
+          <button
+            type="button"
+            className="kz-scan-btn kz-scan-btn--test kz-scan-btn--full"
+            onClick={() => void handleTestScan()}
+            disabled={testScanning || loading}
+          >
+            {testScanning ? (
+              <Loader2 size={18} className="kz-scan-spin" aria-hidden="true" />
+            ) : (
+              <Shuffle size={18} aria-hidden="true" />
+            )}
+            <span>{testScanning ? 'Подбираем штрихкод…' : 'Тестовый скан'}</span>
+          </button>
+
+          {testHint ? (
+            <div className="kz-scan-test-hint" role="status">
+              {testHint}
+            </div>
+          ) : null}
+
+          <form onSubmit={handleFormSubmit} className="kz-scan-input-row">
+            <div className="kz-scan-input-wrap">
+              <input
+                type="text"
+                inputMode="text"
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                className="kz-scan-input"
+                placeholder={placeholderForMode(mode)}
+                value={inputValue}
+                onChange={(e) => handleInputChange(e.target.value)}
+                aria-label="Код, штрихкод или телефон"
+              />
+              {inputValue ? (
+                <button
+                  type="button"
+                  className="kz-scan-clear-btn"
+                  onClick={() => setInputValue('')}
+                  aria-label="Очистить поле"
+                >
+                  <X size={18} />
+                </button>
+              ) : null}
+            </div>
+
+            <button
+              type="submit"
+              className="kz-scan-btn kz-scan-btn--primary kz-scan-submit-btn"
+              disabled={loading || !inputValue.trim()}
+            >
+              Проверить
+            </button>
+          </form>
+
+          {inputPreview ? (
+            <div className={`kz-scan-detected-pill is-${inputPreview.kind}`}>
+              {inputPreview.kind === 'phone' ? (
+                <Phone size={13} aria-hidden="true" />
+              ) : inputPreview.kind === 'gift_barcode' ? (
+                <Gift size={13} aria-hidden="true" />
+              ) : inputPreview.kind === 'shoe_barcode' ? (
+                <Package size={13} aria-hidden="true" />
+              ) : (
+                <Award size={13} aria-hidden="true" />
+              )}
+              <span>Распознано: {inputPreview.label}</span>
+            </div>
+          ) : null}
 
           <button
-            type="submit"
-            className="kz-scan-btn kz-scan-btn--primary kz-scan-submit-btn"
-            disabled={loading || !inputValue.trim()}
+            type="button"
+            className="kz-scan-examples-toggle"
+            onClick={() => setExamplesOpen((prev) => !prev)}
+            aria-expanded={examplesOpen}
           >
-            Проверить
+            <span>Примеры для проверки</span>
+            {examplesOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
           </button>
-        </form>
 
-        {inputPreview ? (
-          <div className={`kz-scan-detected-pill is-${inputPreview.kind}`}>
-            {inputPreview.kind === 'phone' ? (
-              <Phone size={13} aria-hidden="true" />
-            ) : inputPreview.kind === 'gift_barcode' ? (
-              <Gift size={13} aria-hidden="true" />
-            ) : inputPreview.kind === 'shoe_barcode' ? (
-              <Package size={13} aria-hidden="true" />
-            ) : (
-              <Award size={13} aria-hidden="true" />
-            )}
-            <span>Распознано: {inputPreview.label}</span>
-          </div>
-        ) : null}
-
-        <button
-          type="button"
-          className="kz-scan-examples-toggle"
-          onClick={() => setExamplesOpen((prev) => !prev)}
-          aria-expanded={examplesOpen}
-        >
-          <span>Примеры для проверки</span>
-          {examplesOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-        </button>
-
-        {examplesOpen ? (
-          <div className="kz-scan-chips">
-            {EXAMPLE_CHIPS.map((chip) => (
-              <button
-                key={chip.value}
-                type="button"
-                className="kz-scan-chip"
-                onClick={() => {
-                  const targetMode = mode === 'auto' ? 'auto' : mode;
-                  void runLookup(chip.value, targetMode, true);
-                }}
-              >
-                <span>{chip.value}</span>
-                <span className="kz-scan-chip-tag">{chip.tag}</span>
-              </button>
-            ))}
-          </div>
-        ) : null}
-      </section>
-
-      <div ref={resultAnchorRef}>
-        {loading ? (
-          <div className="kz-scan-loading-card" role="status">
-            <Loader2 size={20} className="kz-scan-spin" />
-            <span>Проверяем...</span>
-          </div>
-        ) : result ? (
-          <ScanResultCard
-            key={`${result.kind}:${result.rawQuery}`}
-            result={result}
-            stores={stores}
-            myStoreId={myStoreId}
-            onRetry={handleRetry}
-            onOpenCalculator={onOpenCalculator}
-            onOpenProduct={onOpenProduct}
-            onAddToFitting={onAddToFitting}
-            isInFitting={isInFitting}
-          />
-        ) : null}
+          {examplesOpen ? (
+            <div className="kz-scan-chips">
+              {EXAMPLE_CHIPS.map((chip) => (
+                <button
+                  key={chip.value}
+                  type="button"
+                  className="kz-scan-chip"
+                  onClick={() => {
+                    const targetMode = mode === 'auto' ? 'auto' : mode;
+                    void runLookup(chip.value, targetMode, true);
+                  }}
+                >
+                  <span>{chip.value}</span>
+                  <span className="kz-scan-chip-tag">{chip.tag}</span>
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </section>
       </div>
+
+      {loading || result ? (
+        <div ref={resultAnchorRef}>
+          {loading ? (
+            <div className="kz-scan-loading-card" role="status">
+              <Loader2 size={20} className="kz-scan-spin" />
+              <span>Проверяем...</span>
+            </div>
+          ) : result ? (
+            <ScanResultCard
+              key={`${result.kind}:${result.rawQuery}`}
+              result={result}
+              stores={stores}
+              myStoreId={myStoreId}
+              onRetry={handleRetry}
+              onOpenCalculator={onOpenCalculator}
+              onOpenProduct={onOpenProduct}
+              onAddToFitting={onAddToFitting}
+              isInFitting={isInFitting}
+            />
+          ) : null}
+        </div>
+      ) : null}
 
       {history.length > 0 ? (
         <section className="kz-scan-history-card" aria-label="Недавние проверки">
