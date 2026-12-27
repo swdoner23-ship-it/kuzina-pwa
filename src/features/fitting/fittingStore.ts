@@ -1,3 +1,5 @@
+import { FITTING_BASKET_BASE_KEY, scopedStorageKey } from '../auth/userSettings.ts';
+
 export interface FittingItem {
   id: string;
   productId: string;
@@ -12,15 +14,15 @@ export interface FittingItem {
   addedAt: string;
 }
 
-const FITTING_STORAGE_KEY = 'urbera_fitting_basket_v1';
-
 export function makeFittingId(productId: string, size: string): string {
   return `${productId}::${size}`;
 }
 
-export function loadFittingBasket(): FittingItem[] {
+export function loadFittingBasket(userId?: string | null): FittingItem[] {
   try {
-    const raw = window.localStorage.getItem(FITTING_STORAGE_KEY);
+    const raw = window.localStorage.getItem(
+      scopedStorageKey(FITTING_BASKET_BASE_KEY, userId),
+    );
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
@@ -39,9 +41,15 @@ export function loadFittingBasket(): FittingItem[] {
   }
 }
 
-export function saveFittingBasket(items: FittingItem[]): FittingItem[] {
+export function saveFittingBasket(
+  items: FittingItem[],
+  userId?: string | null,
+): FittingItem[] {
   try {
-    window.localStorage.setItem(FITTING_STORAGE_KEY, JSON.stringify(items));
+    window.localStorage.setItem(
+      scopedStorageKey(FITTING_BASKET_BASE_KEY, userId),
+      JSON.stringify(items),
+    );
   } catch {
     // Ignore storage quota or private mode errors
   }
@@ -51,10 +59,11 @@ export function saveFittingBasket(items: FittingItem[]): FittingItem[] {
 export function addFittingItem(
   items: FittingItem[],
   entry: Omit<FittingItem, 'id' | 'picked' | 'addedAt'>,
+  userId?: string | null,
 ): FittingItem[] {
   const id = makeFittingId(entry.productId, entry.size);
   if (items.some((i) => i.id === id)) {
-    return items.filter((i) => i.id !== id);
+    return saveFittingBasket(items.filter((i) => i.id !== id), userId);
   }
   const nextItem: FittingItem = {
     ...entry,
@@ -62,27 +71,30 @@ export function addFittingItem(
     picked: false,
     addedAt: new Date().toISOString(),
   };
-  return saveFittingBasket([nextItem, ...items]);
+  return saveFittingBasket([nextItem, ...items], userId);
 }
 
 export function toggleFittingPicked(
   items: FittingItem[],
   id: string,
+  userId?: string | null,
 ): FittingItem[] {
   return saveFittingBasket(
     items.map((item) =>
       item.id === id ? { ...item, picked: !item.picked } : item,
     ),
+    userId,
   );
 }
 
 export function removeFittingItem(
   items: FittingItem[],
   id: string,
+  userId?: string | null,
 ): FittingItem[] {
-  return saveFittingBasket(items.filter((item) => item.id !== id));
+  return saveFittingBasket(items.filter((item) => item.id !== id), userId);
 }
 
-export function clearFittingBasket(): FittingItem[] {
-  return saveFittingBasket([]);
+export function clearFittingBasket(userId?: string | null): FittingItem[] {
+  return saveFittingBasket([], userId);
 }

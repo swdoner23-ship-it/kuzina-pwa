@@ -1,3 +1,6 @@
+import { getActiveUserKey } from '../auth/authStore.ts';
+import { HOME_LAYOUT_BASE_KEY, scopedStorageKey } from '../auth/userSettings.ts';
+
 export type HomeItemId =
   | 'scanner'
   | 'catalog'
@@ -35,7 +38,7 @@ export const HOME_ITEMS: HomeItemMeta[] = [
 ];
 
 const VALID_IDS = new Set<HomeItemId>(HOME_ITEMS.map((i) => i.id));
-const HOME_LAYOUT_STORAGE_KEY = 'urbera_home_layout_v3';
+const HOME_LAYOUT_STORAGE_KEY = HOME_LAYOUT_BASE_KEY;
 const LEGACY_LAYOUT_V2_KEY = 'urbera_home_layout_v2';
 const LEGACY_WIDGETS_KEY = 'urbera_home_widgets_v1';
 
@@ -76,11 +79,20 @@ function normalizeLayout(raw: Partial<HomeLayoutConfig>): HomeLayoutConfig {
   };
 }
 
-export function loadHomeLayout(): HomeLayoutConfig {
+export function loadHomeLayout(userId?: string | null): HomeLayoutConfig {
+  const uid = userId !== undefined ? userId : getActiveUserKey();
   try {
-    const rawV3 = window.localStorage.getItem(HOME_LAYOUT_STORAGE_KEY);
+    const rawV3 = window.localStorage.getItem(scopedStorageKey(HOME_LAYOUT_STORAGE_KEY, uid));
     if (rawV3) {
       return normalizeLayout(JSON.parse(rawV3) as Partial<HomeLayoutConfig>);
+    }
+
+    // For authenticated users with no saved profile yet, always start with clean defaults
+    if (uid) {
+      return {
+        enabledItems: [...DEFAULT_HOME_LAYOUT.enabledItems],
+        primaryItem: DEFAULT_HOME_LAYOUT.primaryItem,
+      };
     }
 
     // Soft migration from v2 — ensure default "bonus" button is included if user had the old 3-button default
@@ -119,11 +131,14 @@ export function loadHomeLayout(): HomeLayoutConfig {
   };
 }
 
-export function saveHomeLayout(cfg: HomeLayoutConfig): HomeLayoutConfig {
+export function saveHomeLayout(
+  cfg: HomeLayoutConfig,
+  userId?: string | null,
+): HomeLayoutConfig {
   const normalized = normalizeLayout(cfg);
   try {
     window.localStorage.setItem(
-      HOME_LAYOUT_STORAGE_KEY,
+      scopedStorageKey(HOME_LAYOUT_STORAGE_KEY, userId),
       JSON.stringify(normalized),
     );
   } catch {

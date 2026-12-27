@@ -3,6 +3,7 @@ import { getApiBaseUrl } from '../../api/config.ts';
 export type AuthMode = 'api' | 'local';
 
 export interface AuthSession {
+  employeeId: string;
   employeeName: string;
   employeeCode: string;
   role: string;
@@ -69,7 +70,14 @@ export function loadAuthSession(): AuthSession | null {
     ) {
       return null;
     }
+    const fallbackId =
+      EMPLOYEES.find((e) => e.code === parsed.employeeCode || e.name === parsed.employeeName)?.id ??
+      (typeof parsed.employeeCode === 'string' && parsed.employeeCode ? parsed.employeeCode : parsed.employeeName.trim());
     return {
+      employeeId:
+        typeof parsed.employeeId === 'string' && parsed.employeeId.trim()
+          ? parsed.employeeId.trim()
+          : fallbackId,
       employeeName: parsed.employeeName.trim(),
       employeeCode: typeof parsed.employeeCode === 'string' ? parsed.employeeCode : '',
       role: typeof parsed.role === 'string' && parsed.role ? parsed.role : 'Продавец-консультант',
@@ -82,6 +90,14 @@ export function loadAuthSession(): AuthSession | null {
   } catch {
     return null;
   }
+}
+
+export function getActiveUserKey(): string | null {
+  return loadAuthSession()?.employeeId ?? null;
+}
+
+export function getEmployeeById(id: string): EmployeeRecord | undefined {
+  return EMPLOYEES.find((e) => e.id === id);
 }
 
 export function saveAuthSession(session: AuthSession): void {
@@ -141,6 +157,7 @@ export async function authenticateSeller(params: {
       return {
         ok: true,
         session: {
+          employeeId: employee.id,
           employeeName: data.employee_name?.trim() || employee.name,
           employeeCode: data.employee_code?.trim() || employee.code,
           role: data.role?.trim() || employee.role,
@@ -165,6 +182,7 @@ export async function authenticateSeller(params: {
   return {
     ok: true,
     session: {
+      employeeId: employee.id,
       employeeName: employee.name,
       employeeCode: employee.code,
       role: employee.role,

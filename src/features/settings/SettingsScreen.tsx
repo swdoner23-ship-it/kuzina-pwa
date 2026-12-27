@@ -62,6 +62,7 @@ export interface SettingsScreenProps {
   sync1CConfig: Sync1CConfig;
   onChangeSync1CConfig: (next: Sync1CConfig) => void;
   authSession?: AuthSession | null;
+  onResetMySettings?: () => void;
   onLogout?: () => void;
   onStoresUpdated?: (stores: StoreOut[]) => void;
   onCacheRefreshed?: () => void;
@@ -180,6 +181,7 @@ export function SettingsScreen({
   sync1CConfig,
   onChangeSync1CConfig,
   authSession,
+  onResetMySettings,
   onLogout,
   onStoresUpdated,
   onCacheRefreshed,
@@ -202,6 +204,7 @@ export function SettingsScreen({
   };
 
   // 3-second hold state for setting the primary home icon
+  const [accountNotice, setAccountNotice] = useState<string | null>(null);
   const [holdingId, setHoldingId] = useState<HomeItemId | null>(null);
   const [layoutNotice, setLayoutNotice] = useState<{
     kind: 'info' | 'success';
@@ -444,6 +447,12 @@ export function SettingsScreen({
               <span className="kz-set-kv-val">{formatDateTimeRu(authSession.loggedInAt)}</span>
             </div>
             <div className="kz-set-kv-row">
+              <span className="kz-set-kv-key">Профиль настроек</span>
+              <span className="kz-set-kv-val">
+                Личный ({authSession.employeeCode || authSession.employeeId})
+              </span>
+            </div>
+            <div className="kz-set-kv-row">
               <span className="kz-set-kv-key">Режим входа</span>
               <span className="kz-set-kv-val">
                 {authSession.authMode === 'api' ? 'Авторизация сервера' : 'Локальная смена'}
@@ -452,9 +461,31 @@ export function SettingsScreen({
           </div>
 
           <p className="kz-set-card-desc">
-            Сессия хранится только в <code>sessionStorage</code> до закрытия
-            вкладки браузера.
+            Главный экран, выбранный магазин, канал 1С, список на примерку и
+            история проверок привязаны к этому сотруднику. Адрес шлюза и
+            оффлайн-кэш общие для устройства.
           </p>
+
+          {accountNotice && (
+            <div className="kz-set-status is-success" role="status">
+              <CheckCircle2 size={16} aria-hidden="true" />
+              <span>{accountNotice}</span>
+            </div>
+          )}
+
+          {onResetMySettings && (
+            <button
+              type="button"
+              className="kz-set-btn is-full"
+              onClick={() => {
+                onResetMySettings();
+                setAccountNotice('Личные настройки сброшены к значениям по умолчанию.');
+              }}
+            >
+              <RotateCcw size={16} aria-hidden="true" />
+              <span>Сбросить мои настройки</span>
+            </button>
+          )}
 
           {onLogout && (
             <button

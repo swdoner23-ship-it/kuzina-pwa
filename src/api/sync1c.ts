@@ -7,6 +7,7 @@ import {
 } from './kuzinaApi.ts';
 import { saveCatalogCache, saveStoresCache } from './offlineCache.ts';
 import type { ProductOut, StoreOut } from './types.ts';
+import { SYNC_CONFIG_BASE_KEY, scopedStorageKey } from '../features/auth/userSettings.ts';
 
 export type Sync1CProvider = 'gateway_webhook' | 'web_server' | 'yandex_disk';
 export type WebServerProtocol = '1c_http' | 'odata' | 'gateway_rest';
@@ -46,7 +47,7 @@ export interface Sync1CRunResult {
   entry: Sync1CLogEntry;
 }
 
-const SYNC_CONFIG_STORAGE_KEY = 'urbera_1c_sync_config_v1';
+const SYNC_CONFIG_STORAGE_KEY = SYNC_CONFIG_BASE_KEY;
 const SYNC_LOG_STORAGE_KEY = 'urbera_1c_sync_log_v1';
 const RUNTIME_TOKEN_SESSION_KEY = 'urbera_1c_runtime_token';
 const MAX_LOG_ENTRIES = 5;
@@ -79,9 +80,11 @@ export function getProviderLabel(provider: Sync1CProvider): string {
   }
 }
 
-export function getSync1CConfig(): Sync1CConfig {
+export function getSync1CConfig(userId?: string | null): Sync1CConfig {
   try {
-    const raw = window.localStorage.getItem(SYNC_CONFIG_STORAGE_KEY);
+    const raw = window.localStorage.getItem(
+      scopedStorageKey(SYNC_CONFIG_STORAGE_KEY, userId),
+    );
     if (!raw) return { ...DEFAULT_SYNC_1C_CONFIG };
     const parsed = JSON.parse(raw) as Partial<Sync1CConfig>;
     const provider: Sync1CProvider =
@@ -145,7 +148,10 @@ export function getSync1CConfig(): Sync1CConfig {
   }
 }
 
-export function saveSync1CConfig(cfg: Sync1CConfig): Sync1CConfig {
+export function saveSync1CConfig(
+  cfg: Sync1CConfig,
+  userId?: string | null,
+): Sync1CConfig {
   const normalized: Sync1CConfig = {
     ...DEFAULT_SYNC_1C_CONFIG,
     ...cfg,
@@ -165,7 +171,7 @@ export function saveSync1CConfig(cfg: Sync1CConfig): Sync1CConfig {
   };
   try {
     window.localStorage.setItem(
-      SYNC_CONFIG_STORAGE_KEY,
+      scopedStorageKey(SYNC_CONFIG_STORAGE_KEY, userId),
       JSON.stringify(normalized),
     );
   } catch {
@@ -174,9 +180,9 @@ export function saveSync1CConfig(cfg: Sync1CConfig): Sync1CConfig {
   return normalized;
 }
 
-export function resetSync1CConfig(): Sync1CConfig {
+export function resetSync1CConfig(userId?: string | null): Sync1CConfig {
   clearRuntimeSecret();
-  return saveSync1CConfig({ ...DEFAULT_SYNC_1C_CONFIG });
+  return saveSync1CConfig({ ...DEFAULT_SYNC_1C_CONFIG }, userId);
 }
 
 export function getRuntimeSecret(): string {

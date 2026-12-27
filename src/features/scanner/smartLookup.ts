@@ -15,6 +15,7 @@ import type {
   BonusBalanceResponse,
   GiftCardNominalResponse,
 } from '../../api/types.ts';
+import { SCAN_HISTORY_BASE_KEY, scopedStorageKey } from '../auth/userSettings.ts';
 
 export type ScanMode = 'auto' | 'certificate' | 'bonus';
 
@@ -60,7 +61,7 @@ export interface HistoryItem {
   timestamp: string;
 }
 
-const HISTORY_STORAGE_KEY = 'kuzina_scan_history_v1';
+const HISTORY_STORAGE_KEY = SCAN_HISTORY_BASE_KEY;
 const MAX_HISTORY_ITEMS = 8;
 
 type InputShape = 'phone' | 'bonus_code' | 'bonus_barcode' | 'gift_barcode' | 'shoe_barcode' | 'other';
@@ -231,9 +232,11 @@ function formatBonusCount(balance: number): string {
   return `${rounded.toLocaleString('ru-RU')} ${word}`;
 }
 
-export function loadScanHistory(): HistoryItem[] {
+export function loadScanHistory(userId?: string | null): HistoryItem[] {
   try {
-    const raw = window.localStorage.getItem(HISTORY_STORAGE_KEY);
+    const raw = window.localStorage.getItem(
+      scopedStorageKey(HISTORY_STORAGE_KEY, userId),
+    );
     if (!raw) return [];
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return [];
@@ -257,9 +260,9 @@ export function loadScanHistory(): HistoryItem[] {
   }
 }
 
-export function clearScanHistory(): void {
+export function clearScanHistory(userId?: string | null): void {
   try {
-    window.localStorage.removeItem(HISTORY_STORAGE_KEY);
+    window.localStorage.removeItem(scopedStorageKey(HISTORY_STORAGE_KEY, userId));
   } catch {
     // Ignore storage failures
   }
@@ -307,7 +310,10 @@ function saveHistoryEntry(result: LookupResult, mode: ScanMode): void {
   const next = [entry, ...existing].slice(0, MAX_HISTORY_ITEMS);
 
   try {
-    window.localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next));
+    window.localStorage.setItem(
+      scopedStorageKey(HISTORY_STORAGE_KEY),
+      JSON.stringify(next),
+    );
   } catch {
     // Ignore quota / private browsing errors
   }

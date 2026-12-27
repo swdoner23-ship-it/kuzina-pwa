@@ -9,6 +9,7 @@ import {
 } from './api/kuzinaApi.ts';
 import { getCacheMeta, type CacheMeta } from './api/offlineCache.ts';
 import {
+  DEFAULT_SYNC_1C_CONFIG,
   getProviderLabel,
   getSync1CConfig,
   saveSync1CConfig,
@@ -23,10 +24,16 @@ import {
 import { OfflineBanner } from './components/OfflineBanner.tsx';
 import {
   clearAuthSession,
+  getEmployeeById,
   loadAuthSession,
   saveAuthSession,
   type AuthSession,
 } from './features/auth/authStore.ts';
+import {
+  loadUserStoreId,
+  resetUserPersonalSettings,
+  saveUserStoreId,
+} from './features/auth/userSettings.ts';
 import { LoginScreen } from './features/auth/LoginScreen.tsx';
 import { BonusScreen } from './features/bonus/BonusScreen.tsx';
 import {
@@ -46,6 +53,7 @@ import {
 } from './features/fitting/fittingStore.ts';
 import { HomeScreen } from './features/home/HomeScreen.tsx';
 import {
+  DEFAULT_HOME_LAYOUT,
   loadHomeLayout,
   saveHomeLayout,
   type HomeLayoutConfig,
@@ -88,19 +96,25 @@ export default function App() {
   const [authSession, setAuthSession] = useState<AuthSession | null>(() =>
     loadAuthSession(),
   );
+  const initialUserId = authSession?.employeeId ?? null;
   const [screen, setScreen] = useState<AppScreen>('home');
   const [stores, setStores] = useState<StoreOut[]>([]);
-  const [myStoreId, setMyStoreId] = useState<string>(() => readStoredStoreId());
+  const [myStoreId, setMyStoreId] = useState<string>(() => {
+    if (initialUserId) {
+      return loadUserStoreId(initialUserId) || authSession?.storeId || readStoredStoreId();
+    }
+    return readStoredStoreId();
+  });
 
   const [homeLayout, setHomeLayout] = useState<HomeLayoutConfig>(() =>
-    loadHomeLayout(),
+    loadHomeLayout(initialUserId),
   );
   const [sync1CConfig, setSync1CConfig] = useState<Sync1CConfig>(() =>
-    getSync1CConfig(),
+    getSync1CConfig(initialUserId),
   );
   const [cacheMeta, setCacheMeta] = useState<CacheMeta>(() => getCacheMeta());
   const [recentHistory, setRecentHistory] = useState<HistoryItem[]>(() =>
-    loadScanHistory(),
+    loadScanHistory(initialUserId),
   );
   const [refreshingCache, setRefreshingCache] = useState<boolean>(false);
 
@@ -126,7 +140,7 @@ export default function App() {
   const [calcPrefill, setCalcPrefill] = useState<CalculatorPrefill | null>(null);
   const [searchOpen, setSearchOpen] = useState<boolean>(false);
   const [fittingItems, setFittingItems] = useState<FittingItem[]>(() =>
-    loadFittingBasket(),
+    loadFittingBasket(initialUserId),
   );
   const [fittingOpen, setFittingOpen] = useState<boolean>(false);
 
@@ -334,6 +348,7 @@ export default function App() {
       saveStoredStoreId(storeId);
       setAuthSession((prev) => {
         if (!prev) return prev;
+        saveUserStoreId(prev.employeeId, storeId);
         const matched = stores.find((s) => s.id === storeId);
         const updated: AuthSession = {
           ...prev,
@@ -347,20 +362,73 @@ export default function App() {
     [stores],
   );
 
-  const handleLoginSuccess = useCallback((session: AuthSession) => {
-    saveAuthSession(session);
-    setAuthSession(session);
-    if (session.storeId) {
-      setMyStoreId(session.storeId);
-      saveStoredStoreId(session.storeId);
+  const handleLoginSuccess = useCallback(
+    (session: AuthSession) => {
+      const uid = session.employeeId;
+      const savedStore = loadUserStoreId(uid);
+      const effectiveStoreId = savedStore || session.storeId;
+      const effectiveStoreName =
+        stores.find((s) => s.id === effectiveStoreId)?.name ?? session.storeName;
+      const resolvedSession: AuthSession = {
+        ...session,
+        storeId: effectiveStoreId,
+        storeName: effectiveStoreName,
+      };
+
+      saveAuthSession(resolvedSession);
+      if (effectiveStoreId) {
+        saveUserStoreId(uid, effectiveStoreId);
+        saveStoredStoreId(effectiveStoreId);
+        setMyStoreId(effectiveStoreId);
+      }
+
+      setAuthSession(resolvedSession);
+      setHomeLayout(loadHomeLayout(uid));
+      setSync1CConfig(getSync1CConfig(uid));
+      setFittingItems(loadFittingBasket(uid));
+      setRecentHistory(loadScanHistory(uid));
+      setScreen('home');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    [stores],
+  );
+
+  const handleResetMySettings = useCallback(() => {
+    if (!authSession) return;
+    const uid = authSession.employeeId;
+    resetUserPersonalSettings(uid);
+
+    const defaultStoreId = getEmployeeById(uid)?.storeId ?? stores[0]?.id ?? '';
+    const defaultStoreName =
+      stores.find((s) => s.id === defaultStoreId)?.name ?? authSession.storeName;
+
+    if (defaultStoreId) {
+      saveUserStoreId(uid, defaultStoreId);
+      saveStoredStoreId(defaultStoreId);
+      setMyStoreId(defaultStoreId);
     }
-    setScreen('home');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+
+    const updatedSession: AuthSession = {
+      ...authSession,
+      storeId: defaultStoreId,
+      storeName: defaultStoreName,
+    };
+    saveAuthSession(updatedSession);
+    setAuthSession(updatedSession);
+    setHomeLayout({
+      enabledItems: [...DEFAULT_HOME_LAYOUT.enabledItems],
+      primaryItem: DEFAULT_HOME_LAYOUT.primaryItem,
+    });
+    setSync1CConfig({ ...DEFAULT_SYNC_1C_CONFIG });
+    setFittingItems([]);
+    setRecentHistory([]);
+  }, [authSession, stores]);
 
   const handleLogout = useCallback(() => {
     clearAuthSession();
     setAuthSession(null);
+    setFittingItems([]);
+    setRecentHistory([]);
     setSearchOpen(false);
     setFittingOpen(false);
     setCalcOpen(false);
@@ -368,13 +436,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  const handleChangeHomeLayout = useCallback((next: HomeLayoutConfig) => {
-    setHomeLayout(saveHomeLayout(next));
-  }, []);
+  const handleChangeHomeLayout = useCallback(
+    (next: HomeLayoutConfig) => {
+      setHomeLayout(saveHomeLayout(next, authSession?.employeeId));
+    },
+    [authSession?.employeeId],
+  );
 
-  const handleChangeSync1CConfig = useCallback((next: Sync1CConfig) => {
-    setSync1CConfig(saveSync1CConfig(next));
-  }, []);
+  const handleChangeSync1CConfig = useCallback(
+    (next: Sync1CConfig) => {
+      setSync1CConfig(saveSync1CConfig(next, authSession?.employeeId));
+    },
+    [authSession?.employeeId],
+  );
 
   const handleStoresUpdated = useCallback((nextStores: StoreOut[]) => {
     setStores(nextStores);
@@ -560,6 +634,7 @@ export default function App() {
 
         {screen === 'scanner' && (
           <ScannerScreen
+            key={authSession.employeeId}
             stores={stores}
             myStoreId={myStoreId}
             onOpenCalculator={handleOpenCalculator}
@@ -574,6 +649,7 @@ export default function App() {
 
         {screen === 'bonus' && (
           <BonusScreen
+            key={authSession.employeeId}
             onOpenCalculator={handleOpenCalculator}
             onOpenInScanner={handleOpenScannerWithQuery}
             onNetworkState={handleScannerNetwork}
@@ -605,6 +681,7 @@ export default function App() {
             sync1CConfig={sync1CConfig}
             onChangeSync1CConfig={handleChangeSync1CConfig}
             authSession={authSession}
+            onResetMySettings={handleResetMySettings}
             onLogout={handleLogout}
             onStoresUpdated={handleStoresUpdated}
             onCacheRefreshed={handleCacheRefreshed}
