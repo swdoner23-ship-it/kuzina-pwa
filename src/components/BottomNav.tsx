@@ -1,6 +1,6 @@
-import { Home, ScanBarcode, Search, Settings, ShoppingBag } from 'lucide-react';
+import { Award, Home, ScanBarcode, Search, Settings, ShoppingBag } from 'lucide-react';
 
-export type AppScreen = 'home' | 'scanner' | 'catalog' | 'settings';
+export type AppScreen = 'home' | 'scanner' | 'bonus' | 'catalog' | 'settings';
 
 export interface BottomNavProps {
   activeScreen: AppScreen;
@@ -21,7 +21,7 @@ export function BottomNav({
         onClick={() => onNavigate('home')}
         aria-current={activeScreen === 'home' ? 'page' : undefined}
       >
-        <Home size={22} strokeWidth={2} aria-hidden="true" />
+        <Home size={21} strokeWidth={2} aria-hidden="true" />
         <span className="kz-nav__label">Главная</span>
       </button>
 
@@ -31,8 +31,18 @@ export function BottomNav({
         onClick={() => onNavigate('scanner')}
         aria-current={activeScreen === 'scanner' ? 'page' : undefined}
       >
-        <ScanBarcode size={22} strokeWidth={2} aria-hidden="true" />
+        <ScanBarcode size={21} strokeWidth={2} aria-hidden="true" />
         <span className="kz-nav__label">Сканер</span>
+      </button>
+
+      <button
+        type="button"
+        className={`kz-nav__item${activeScreen === 'bonus' ? ' kz-nav__item--active' : ''}`}
+        onClick={() => onNavigate('bonus')}
+        aria-current={activeScreen === 'bonus' ? 'page' : undefined}
+      >
+        <Award size={21} strokeWidth={2} aria-hidden="true" />
+        <span className="kz-nav__label">Бонусы</span>
       </button>
 
       <button
@@ -41,7 +51,7 @@ export function BottomNav({
         onClick={onOpenSearch}
         aria-label="Открыть поиск товаров"
       >
-        <Search size={22} strokeWidth={2} aria-hidden="true" />
+        <Search size={21} strokeWidth={2} aria-hidden="true" />
         <span className="kz-nav__label">Поиск</span>
       </button>
 
@@ -51,7 +61,7 @@ export function BottomNav({
         onClick={() => onNavigate('catalog')}
         aria-current={activeScreen === 'catalog' ? 'page' : undefined}
       >
-        <ShoppingBag size={22} strokeWidth={2} aria-hidden="true" />
+        <ShoppingBag size={21} strokeWidth={2} aria-hidden="true" />
         <span className="kz-nav__label">Товары</span>
       </button>
 
@@ -61,7 +71,7 @@ export function BottomNav({
         onClick={() => onNavigate('settings')}
         aria-current={activeScreen === 'settings' ? 'page' : undefined}
       >
-        <Settings size={22} strokeWidth={2} aria-hidden="true" />
+        <Settings size={21} strokeWidth={2} aria-hidden="true" />
         <span className="kz-nav__label">Настройки</span>
       </button>
     </nav>

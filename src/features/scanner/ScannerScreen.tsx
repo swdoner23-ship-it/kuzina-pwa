@@ -23,7 +23,6 @@ import {
 import {
   type HistoryItem,
   type LookupResult,
-  type ScanMode,
   clearScanHistory,
   detectInputPreview,
   formatRuPhoneMask,
@@ -46,35 +45,17 @@ export interface ScannerScreenProps {
   }) => void;
   isInFitting?: (productId: string, size: string) => boolean;
   onNetworkState?: (online: boolean) => void;
-  initialMode?: ScanMode;
   initialQuery?: string | null;
   onClearInitialQuery?: () => void;
 }
 
-const MODE_OPTIONS: Array<{ value: ScanMode; label: string }> = [
-  { value: 'auto', label: 'Авто' },
-  { value: 'certificate', label: 'Сертификат' },
-  { value: 'bonus', label: 'Бонусы' },
+const EXAMPLE_CHIPS: Array<{ value: string; tag: string }> = [
+  { value: '2000000005001', tag: 'сертификат' },
+  { value: '+7 (913) 100-20-30', tag: 'Gold' },
+  { value: '+79131002033', tag: '0 бонусов' },
+  { value: 'KZ-100001', tag: 'карта' },
+  { value: '4600053702001', tag: 'обувь' },
 ];
-
-const EXAMPLE_CHIPS: Array<{ value: string; tag: string; mode?: ScanMode }> = [
-  { value: '2000000005001', tag: 'сертификат', mode: 'certificate' },
-  { value: '+7 (913) 100-20-30', tag: 'Gold', mode: 'bonus' },
-  { value: '+79131002033', tag: '0 бонусов', mode: 'bonus' },
-  { value: 'KZ-100001', tag: 'карта', mode: 'bonus' },
-  { value: '4600053702001', tag: 'обувь', mode: 'auto' },
-];
-
-function placeholderForMode(mode: ScanMode): string {
-  switch (mode) {
-    case 'certificate':
-      return 'Штрихкод сертификата (2000…)';
-    case 'bonus':
-      return 'Телефон, KZ-… или штрихкод карты';
-    default:
-      return 'Штрихкод, телефон или номер карты';
-  }
-}
 
 export function ScannerScreen({
   stores,
@@ -84,11 +65,9 @@ export function ScannerScreen({
   onAddToFitting,
   isInFitting,
   onNetworkState,
-  initialMode,
   initialQuery,
   onClearInitialQuery,
 }: ScannerScreenProps) {
-  const [mode, setMode] = useState<ScanMode>(initialMode ?? 'auto');
   const [inputValue, setInputValue] = useState('');
   const [cameraActive, setCameraActive] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -100,23 +79,23 @@ export function ScannerScreen({
   const [history, setHistory] = useState<HistoryItem[]>(() => loadScanHistory());
   const [examplesOpen, setExamplesOpen] = useState(false);
 
-  const lastQueryRef = useRef<{ query: string; mode: ScanMode } | null>(null);
+  const lastQueryRef = useRef<string | null>(null);
   const lastTestCodeRef = useRef<string>('');
   const resultAnchorRef = useRef<HTMLDivElement | null>(null);
   const reqIdRef = useRef(0);
 
   const runLookup = useCallback(
-    async (rawQuery: string, lookupMode: ScanMode, scrollToResult = true) => {
+    async (rawQuery: string, scrollToResult = true) => {
       const cleaned = rawQuery.trim();
       if (!cleaned) return;
 
       const reqId = ++reqIdRef.current;
-      lastQueryRef.current = { query: cleaned, mode: lookupMode };
+      lastQueryRef.current = cleaned;
       setInputValue(cleaned);
       setPhotoNotice(null);
       setLoading(true);
 
-      const nextResult = await performSmartLookup(cleaned, lookupMode);
+      const nextResult = await performSmartLookup(cleaned, 'auto');
       if (reqId !== reqIdRef.current) return;
 
       setLoading(false);
@@ -148,9 +127,9 @@ export function ScannerScreen({
   const handleCameraDetected = useCallback(
     (code: string) => {
       setCameraActive(false);
-      void runLookup(code, mode, true);
+      void runLookup(code, true);
     },
-    [mode, runLookup],
+    [runLookup],
   );
 
   const handlePhotoFile = useCallback(
@@ -167,12 +146,12 @@ export function ScannerScreen({
           );
           return;
         }
-        await runLookup(decoded, mode, true);
+        await runLookup(decoded, true);
       } finally {
         setPhotoBusy(false);
       }
     },
-    [mode, runLookup],
+    [runLookup],
   );
 
   const handleTestScan = useCallback(async () => {
@@ -180,7 +159,7 @@ export function ScannerScreen({
     setTestScanning(true);
     setPhotoNotice(null);
     try {
-      const sample = await pickRandomBarcodeFromDb(mode, lastTestCodeRef.current);
+      const sample = await pickRandomBarcodeFromDb('auto', lastTestCodeRef.current);
       lastTestCodeRef.current = sample.barcode;
       setInputValue(sample.barcode);
       setTestHint(`Подставлен: ${sample.label} (${sample.barcode})`);
@@ -191,11 +170,11 @@ export function ScannerScreen({
           // Ignore vibrate restrictions
         }
       }
-      await runLookup(sample.barcode, mode, true);
+      await runLookup(sample.barcode, true);
     } finally {
       setTestScanning(false);
     }
-  }, [mode, runLookup]);
+  }, [runLookup]);
 
   const handleInputChange = (rawNext: string) => {
     // Allow smooth backspace without sticking on punctuation
@@ -203,7 +182,7 @@ export function ScannerScreen({
       setInputValue(rawNext);
       return;
     }
-    const masked = formatRuPhoneMask(rawNext, mode === 'bonus');
+    const masked = formatRuPhoneMask(rawNext, false);
     setInputValue(masked);
   };
 
@@ -212,15 +191,15 @@ export function ScannerScreen({
   const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setTestHint(null);
-    void runLookup(inputValue, mode, true);
+    void runLookup(inputValue, true);
   };
 
   const handleRetry = () => {
     const last = lastQueryRef.current;
     if (last) {
-      void runLookup(last.query, last.mode, false);
+      void runLookup(last, false);
     } else if (inputValue.trim()) {
-      void runLookup(inputValue, mode, false);
+      void runLookup(inputValue, false);
     }
   };
 
@@ -230,17 +209,11 @@ export function ScannerScreen({
   };
 
   useEffect(() => {
-    if (initialMode) {
-      setMode(initialMode);
-    }
-  }, [initialMode]);
-
-  useEffect(() => {
     if (initialQuery && initialQuery.trim()) {
-      void runLookup(initialQuery, initialMode ?? 'auto', true);
+      void runLookup(initialQuery, true);
       onClearInitialQuery?.();
     }
-  }, [initialQuery, initialMode, onClearInitialQuery, runLookup]);
+  }, [initialQuery, onClearInitialQuery, runLookup]);
 
   useEffect(() => {
     return () => {
@@ -251,26 +224,6 @@ export function ScannerScreen({
   return (
     <div className="kz-scan-root">
       <div className="kz-scan-stage">
-        <div className="kz-scan-modes" role="tablist" aria-label="Режим проверки">
-          {MODE_OPTIONS.map((option) => {
-            const isActive = mode === option.value;
-            return (
-              <button
-                key={option.value}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`kz-scan-mode-btn${
-                  isActive ? ' kz-scan-mode-btn--active' : ''
-                }`}
-                onClick={() => setMode(option.value)}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-
         <CameraViewfinder
           active={cameraActive}
           onToggleActive={setCameraActive}
@@ -316,7 +269,7 @@ export function ScannerScreen({
                 autoCapitalize="characters"
                 spellCheck={false}
                 className="kz-scan-input"
-                placeholder={placeholderForMode(mode)}
+                placeholder="Штрихкод, телефон или номер карты"
                 value={inputValue}
                 onChange={(e) => handleInputChange(e.target.value)}
                 aria-label="Код, штрихкод или телефон"
@@ -374,10 +327,7 @@ export function ScannerScreen({
                   key={chip.value}
                   type="button"
                   className="kz-scan-chip"
-                  onClick={() => {
-                    const targetMode = mode === 'auto' ? 'auto' : mode;
-                    void runLookup(chip.value, targetMode, true);
-                  }}
+                  onClick={() => void runLookup(chip.value, true)}
                 >
                   <span>{chip.value}</span>
                   <span className="kz-scan-chip-tag">{chip.tag}</span>
@@ -434,7 +384,7 @@ export function ScannerScreen({
                 key={item.id}
                 type="button"
                 className="kz-scan-history-item"
-                onClick={() => void runLookup(item.rawQuery, mode, true)}
+                onClick={() => void runLookup(item.rawQuery, true)}
               >
                 <span
                   className={`kz-scan-history-icon kz-scan-history-icon--${item.kind}`}

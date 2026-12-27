@@ -1,0 +1,545 @@
+/* Urbera Dedicated Bonus Menu (prefix: kz-bonus-) */
+
+.kz-bonus-root {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 24px;
+  background: #f4f6fa;
+  color: #0f172a;
+}
+
+.kz-bonus-search-card {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kz-bonus-lead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kz-bonus-lead-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1e6bf1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kz-bonus-lead-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kz-bonus-lead-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.kz-bonus-lead-sub {
+  margin: 0;
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.kz-bonus-form {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.kz-bonus-input-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.kz-bonus-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 38px 0 13px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.kz-bonus-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.kz-bonus-input:focus {
+  border-color: #1e6bf1;
+  background: #ffffff;
+}
+
+.kz-bonus-clear-btn {
+  position: absolute;
+  right: 4px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kz-bonus-clear-btn:active {
+  background: #e2e8f0;
+}
+
+.kz-bonus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.kz-bonus-btn:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.kz-bonus-btn--primary {
+  background: #1e6bf1;
+  color: #ffffff;
+}
+
+.kz-bonus-btn--primary:hover:not(:disabled) {
+  background: #1557cc;
+}
+
+.kz-bonus-btn--secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.kz-bonus-btn--secondary:active:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.kz-bonus-btn--test {
+  background: #edf3ff;
+  color: #1557cc;
+  border: 1.5px dashed #60a5fa;
+}
+
+.kz-bonus-btn--full {
+  width: 100%;
+}
+
+.kz-bonus-submit {
+  flex: 0 0 auto;
+  padding: 0 18px;
+}
+
+.kz-bonus-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.kz-bonus-detected {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.kz-bonus-detected.is-bonus_code,
+.kz-bonus-detected.is-bonus_barcode {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.kz-bonus-detected.is-warn {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.kz-bonus-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kz-bonus-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.kz-bonus-chip:active {
+  background: #ebf2fe;
+  border-color: #93c5fd;
+  color: #1557cc;
+}
+
+.kz-bonus-chip-tag {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 450;
+}
+
+.kz-bonus-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.kz-bonus-loading {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #475569;
+  font-size: 14.5px;
+  font-weight: 550;
+}
+
+/* Loyalty result card */
+.kz-bonus-card {
+  background: #ffffff;
+  border-radius: 22px;
+  border: 1px solid #dbeafe;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.kz-bonus-card--gold {
+  border-color: #fde68a;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 42%);
+}
+
+.kz-bonus-card--blue {
+  border-color: #bfdbfe;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 42%);
+}
+
+.kz-bonus-card--slate {
+  border-color: #e2e8f0;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 42%);
+}
+
+.kz-bonus-card--warn {
+  border-color: #fcd34d;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 45%);
+}
+
+.kz-bonus-card--error {
+  border-color: #fecaca;
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 45%);
+}
+
+.kz-bonus-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kz-bonus-type-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #475569;
+}
+
+.kz-bonus-tier-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.kz-bonus-tier-badge--gold {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+
+.kz-bonus-tier-badge--blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.kz-bonus-tier-badge--slate {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.kz-bonus-client-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 750;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.kz-bonus-balance {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.kz-bonus-balance-unit {
+  margin-left: 7px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.kz-bonus-zero-hint {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.kz-bonus-kv-list {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+}
+
+.kz-bonus-kv-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef2f6;
+  font-size: 13.5px;
+}
+
+.kz-bonus-kv-row:last-child {
+  border-bottom: none;
+}
+
+.kz-bonus-kv-key {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.kz-bonus-kv-val {
+  color: #0f172a;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.kz-bonus-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+}
+
+.kz-bonus-card-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: #475569;
+}
+
+/* Recent bonus history */
+.kz-bonus-history {
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kz-bonus-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kz-bonus-history-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kz-bonus-history-clear {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.kz-bonus-history-clear:active {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.kz-bonus-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kz-bonus-history-item {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid #f1f5f9;
+  border-radius: 13px;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+}
+
+.kz-bonus-history-item:active {
+  background: #eff6ff;
+}
+
+.kz-bonus-history-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kz-bonus-history-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.kz-bonus-history-main {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kz-bonus-history-sub {
+  font-size: 12px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 340px) {
+  .kz-bonus-tools {
+    grid-template-columns: 1fr;
+  }
+}

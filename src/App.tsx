@@ -28,6 +28,7 @@ import {
   type AuthSession,
 } from './features/auth/authStore.ts';
 import { LoginScreen } from './features/auth/LoginScreen.tsx';
+import { BonusScreen } from './features/bonus/BonusScreen.tsx';
 import {
   PaymentCalculatorModal,
   type CalculatorPrefill,
@@ -53,7 +54,6 @@ import { ScannerScreen } from './features/scanner/ScannerScreen.tsx';
 import {
   loadScanHistory,
   type HistoryItem,
-  type ScanMode,
 } from './features/scanner/smartLookup.ts';
 import { SpotlightSearchModal } from './features/search/SpotlightSearchModal.tsx';
 import { SettingsScreen } from './features/settings/SettingsScreen.tsx';
@@ -63,6 +63,7 @@ const HIGH_LATENCY_MS = 1500;
 
 const SCREEN_TITLES: Record<Exclude<AppScreen, 'home'>, string> = {
   scanner: 'Сканер',
+  bonus: 'Бонусы',
   catalog: 'Товары',
   settings: 'Настройки',
 };
@@ -114,10 +115,7 @@ export default function App() {
   const [retrying, setRetrying] = useState<boolean>(false);
   const [reloadToken, setReloadToken] = useState<number>(0);
 
-  const [scannerPreset, setScannerPreset] = useState<{
-    mode: ScanMode;
-    query?: string;
-  } | null>(null);
+  const [scannerQuery, setScannerQuery] = useState<string | null>(null);
 
   const [initialProduct, setInitialProduct] = useState<{
     id: string;
@@ -320,14 +318,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  const handleOpenScannerWithMode = useCallback((mode: ScanMode, query?: string) => {
-    setScannerPreset({ mode, query });
+  const handleOpenScannerWithQuery = useCallback((query?: string) => {
+    setScannerQuery(query ?? null);
     setScreen('scanner');
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   const handleClearScannerQuery = useCallback(() => {
-    setScannerPreset((prev) => (prev ? { mode: prev.mode } : null));
+    setScannerQuery(null);
   }, []);
 
   const handleChangeMyStore = useCallback(
@@ -546,8 +544,9 @@ export default function App() {
             cacheMeta={cacheMeta}
             syncProviderLabel={getProviderLabel(sync1CConfig.provider)}
             recentHistory={recentHistory}
-            onOpenScanner={() => handleOpenScannerWithMode('auto')}
-            onOpenScannerWithMode={handleOpenScannerWithMode}
+            onOpenScanner={() => handleOpenScannerWithQuery()}
+            onOpenScannerWithQuery={handleOpenScannerWithQuery}
+            onOpenBonus={() => navigate('bonus')}
             onOpenCatalog={() => navigate('catalog')}
             onOpenSearch={() => setSearchOpen(true)}
             onOpenCalculator={() => handleOpenCalculator({})}
@@ -568,9 +567,16 @@ export default function App() {
             onAddToFitting={handleAddToFitting}
             isInFitting={isInFitting}
             onNetworkState={handleScannerNetwork}
-            initialMode={scannerPreset?.mode}
-            initialQuery={scannerPreset?.query ?? null}
+            initialQuery={scannerQuery}
             onClearInitialQuery={handleClearScannerQuery}
+          />
+        )}
+
+        {screen === 'bonus' && (
+          <BonusScreen
+            onOpenCalculator={handleOpenCalculator}
+            onOpenInScanner={handleOpenScannerWithQuery}
+            onNetworkState={handleScannerNetwork}
           />
         )}
 

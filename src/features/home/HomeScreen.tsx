@@ -19,7 +19,7 @@ import {
   ConnectionBadge,
   type ConnectionState,
 } from '../../components/ConnectionBadge.tsx';
-import type { HistoryItem, ScanMode } from '../scanner/smartLookup.ts';
+import type { HistoryItem } from '../scanner/smartLookup.ts';
 import {
   HOME_ITEMS,
   type HomeItemId,
@@ -37,7 +37,8 @@ export interface HomeScreenProps {
   syncProviderLabel?: string;
   recentHistory: HistoryItem[];
   onOpenScanner: () => void;
-  onOpenScannerWithMode: (mode: ScanMode, query?: string) => void;
+  onOpenScannerWithQuery: (query?: string) => void;
+  onOpenBonus: () => void;
   onOpenCatalog: () => void;
   onOpenSearch: () => void;
   onOpenCalculator: () => void;
@@ -98,7 +99,8 @@ export function HomeScreen({
   syncProviderLabel,
   recentHistory,
   onOpenScanner,
-  onOpenScannerWithMode,
+  onOpenScannerWithQuery,
+  onOpenBonus,
   onOpenCatalog,
   onOpenSearch,
   onOpenCalculator,
@@ -126,9 +128,9 @@ export function HomeScreen({
       case 'settings':
         return onOpenSettings;
       case 'certificate':
-        return () => onOpenScannerWithMode('certificate');
+        return onOpenScanner;
       case 'bonus':
-        return () => onOpenScannerWithMode('bonus');
+        return onOpenBonus;
       case 'calculator':
         return onOpenCalculator;
       case 'storeCard':
@@ -211,14 +213,9 @@ export function HomeScreen({
                   type="button"
                   className="kz-home-history-item"
                   onClick={() =>
-                    onOpenScannerWithMode(
-                      item.kind === 'certificate'
-                        ? 'certificate'
-                        : item.kind === 'bonus'
-                          ? 'bonus'
-                          : 'auto',
-                      item.rawQuery,
-                    )
+                    item.kind === 'bonus'
+                      ? onOpenBonus()
+                      : onOpenScannerWithQuery(item.rawQuery)
                   }
                 >
                   <span
