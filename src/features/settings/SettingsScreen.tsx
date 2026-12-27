@@ -20,6 +20,7 @@ import {
   ShoppingBag,
   Smartphone,
   Store,
+  Trash2,
   UserCheck,
 } from 'lucide-react';
 import {
@@ -36,7 +37,13 @@ import {
   fetchStores,
   type GatewayHealthResult,
 } from '../../api/kuzinaApi.ts';
-import { getCacheMeta, type CacheMeta } from '../../api/offlineCache.ts';
+import {
+  clearOfflineCache,
+  getCacheMeta,
+  getOfflineStorageStats,
+  type CacheMeta,
+  type OfflineStorageStats,
+} from '../../api/offlineCache.ts';
 import { getProviderLabel, type Sync1CConfig } from '../../api/sync1c.ts';
 import type { StoreOut } from '../../api/types.ts';
 import type { AuthSession } from '../auth/authStore.ts';
@@ -90,6 +97,14 @@ function formatDateTimeRu(iso: string | null): string {
     hour: '2-digit',
     minute: '2-digit',
   }).format(date);
+}
+
+function formatBytesRu(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return '0 КБ';
+  if (bytes < 1024 * 1024) {
+    return `${Math.max(1, Math.round(bytes / 1024))} КБ`;
+  }
+  return `${(bytes / (1024 * 1024)).toFixed(2).replace('.', ',')} МБ`;
 }
 
 function renderPickerIcon(id: HomeItemId) {
@@ -200,7 +215,14 @@ export function SettingsScreen({
   });
 
   const toggleSection = (id: SettingsSectionId) => {
-    setOpenSections((prev) => ({ ...prev, [id]: !prev[id] }));
+    setOpenSections((prev) => {
+      const nextOpen = !prev[id];
+      if (id === 'cache' && nextOpen) {
+        setCacheMeta(getCacheMeta());
+        void getOfflineStorageStats().then(setStorageStats);
+      }
+      return { ...prev, [id]: nextOpen };
+    });
   };
 
   // 3-second hold state for setting the primary home icon
@@ -318,7 +340,9 @@ export function SettingsScreen({
   const [healthError, setHealthError] = useState<string | null>(null);
 
   const [cacheMeta, setCacheMeta] = useState<CacheMeta>(() => getCacheMeta());
+  const [storageStats, setStorageStats] = useState<OfflineStorageStats | null>(null);
   const [refreshingCache, setRefreshingCache] = useState(false);
+  const [clearingCache, setClearingCache] = useState(false);
   const [cacheNotice, setCacheNotice] = useState<{
     kind: 'success' | 'error';
     text: string;
@@ -401,6 +425,7 @@ export function SettingsScreen({
         });
       }
       setCacheMeta(getCacheMeta());
+      void getOfflineStorageStats().then(setStorageStats);
     } catch (err: unknown) {
       setCacheNotice({
         kind: 'error',
@@ -411,6 +436,23 @@ export function SettingsScreen({
       });
     } finally {
       setRefreshingCache(false);
+    }
+  };
+
+  const handleClearCache = async () => {
+    setClearingCache(true);
+    setCacheNotice(null);
+    try {
+      await clearOfflineCache();
+      setCacheMeta(getCacheMeta());
+      setStorageStats(await getOfflineStorageStats());
+      onCacheRefreshed?.();
+      setCacheNotice({
+        kind: 'success',
+        text: 'Текстовый оффлайн-кэш очищен.',
+      });
+    } finally {
+      setClearingCache(false);
     }
   };
 
@@ -831,45 +873,92 @@ export function SettingsScreen({
         )}
       </SettingsAccordion>
 
-      {/* 5. Offline cache */}
+      {/* 5. Offline cache (text-only IndexedDB) */}
       <SettingsAccordion
         id="cache"
         title="Оффлайн-кэш"
-        subtitle={`${cacheMeta.catalogCount} моделей · ${cacheMeta.storesCount} магазина`}
+        subtitle={`${cacheMeta.catalogCount} моделей · ${cacheMeta.barcodesCount} ШК · только текст`}
         icon={<Database size={19} />}
         open={openSections.cache}
         onToggle={toggleSection}
       >
         <div className="kz-set-stats">
           <div className="kz-set-stat">
-            <span className="kz-set-stat-value">{cacheMeta.storesCount}</span>
-            <span className="kz-set-stat-label">Магазинов в кэше</span>
-          </div>
-          <div className="kz-set-stat">
             <span className="kz-set-stat-value">{cacheMeta.catalogCount}</span>
             <span className="kz-set-stat-label">Моделей в кэше</span>
           </div>
+          <div className="kz-set-stat">
+            <span className="kz-set-stat-value">{cacheMeta.barcodesCount}</span>
+            <span className="kz-set-stat-label">Штрихкодов (индекс)</span>
+          </div>
         </div>
+
+        <div className="kz-set-kv-list">
+          <div className="kz-set-kv-row">
+            <span className="kz-set-kv-key">Хранилище</span>
+            <span className="kz-set-kv-val">
+              {cacheMeta.engine === 'indexeddb' ? 'IndexedDB (только текст)' : 'Память сессии'}
+            </span>
+          </div>
+          <div className="kz-set-kv-row">
+            <span className="kz-set-kv-key">Магазинов</span>
+            <span className="kz-set-kv-val">{cacheMeta.storesCount}</span>
+          </div>
+          <div className="kz-set-kv-row">
+            <span className="kz-set-kv-key">Занято кэшем</span>
+            <span className="kz-set-kv-val">
+              {storageStats ? formatBytesRu(storageStats.usageBytes) : 'расчёт…'}
+            </span>
+          </div>
+          <div className="kz-set-kv-row">
+            <span className="kz-set-kv-key">Защита ОС</span>
+            <span className="kz-set-kv-val">
+              {storageStats
+                ? storageStats.persisted
+                  ? 'Включена'
+                  : 'Стандартная'
+                : '—'}
+            </span>
+          </div>
+        </div>
+
+        <p className="kz-set-card-desc">
+          Фотографии <strong>не сохраняются на диск</strong> для экономии места —
+          при отключении Wi-Fi доступны текстовые данные, остатки, штрихкоды и
+          картинки, уже открытые в текущей сессии.
+        </p>
 
         <div className="kz-set-updated">
           Последнее обновление: {formatDateTimeRu(cacheMeta.updatedAt)}
         </div>
 
-        <button
-          type="button"
-          className="kz-set-btn is-primary is-full"
-          onClick={() => void handleRefreshCache()}
-          disabled={refreshingCache}
-        >
-          <RefreshCw
-            size={16}
-            className={refreshingCache ? 'kz-set-spin' : undefined}
-            aria-hidden="true"
-          />
-          <span>
-            {refreshingCache ? 'Обновляем кэш…' : 'Обновить кэш сейчас'}
-          </span>
-        </button>
+        <div className="kz-set-btn-row">
+          <button
+            type="button"
+            className="kz-set-btn is-primary"
+            onClick={() => void handleRefreshCache()}
+            disabled={refreshingCache || clearingCache}
+          >
+            <RefreshCw
+              size={16}
+              className={refreshingCache ? 'kz-set-spin' : undefined}
+              aria-hidden="true"
+            />
+            <span>
+              {refreshingCache ? 'Обновляем…' : 'Обновить кэш'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="kz-set-btn is-danger"
+            onClick={() => void handleClearCache()}
+            disabled={clearingCache || refreshingCache}
+          >
+            <Trash2 size={16} aria-hidden="true" />
+            <span>{clearingCache ? 'Очищаем…' : 'Очистить кэш'}</span>
+          </button>
+        </div>
 
         {cacheNotice && (
           <div className={`kz-set-status is-${cacheNotice.kind}`}>

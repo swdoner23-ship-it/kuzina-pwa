@@ -6,6 +6,24 @@ export interface OfflineBannerProps {
   onRetry: () => void;
   retrying?: boolean;
   topOffsetForHome?: boolean;
+  cacheUpdatedAt?: string | null;
+}
+
+function formatCacheTime(iso?: string | null): string {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const now = new Date();
+  const sameDay =
+    date.getFullYear() === now.getFullYear() &&
+    date.getMonth() === now.getMonth() &&
+    date.getDate() === now.getDate();
+  return new Intl.DateTimeFormat(
+    'ru-RU',
+    sameDay
+      ? { hour: '2-digit', minute: '2-digit' }
+      : { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' },
+  ).format(date);
 }
 
 export function OfflineBanner({
@@ -13,6 +31,7 @@ export function OfflineBanner({
   onRetry,
   retrying = false,
   topOffsetForHome = false,
+  cacheUpdatedAt,
 }: OfflineBannerProps) {
   const prevOfflineRef = useRef<boolean>(isOffline);
   const [showRestoredToast, setShowRestoredToast] = useState(false);
@@ -34,6 +53,8 @@ export function OfflineBanner({
     }
   }, [isOffline]);
 
+  const timeLabel = formatCacheTime(cacheUpdatedAt);
+
   return (
     <>
       {isOffline && (
@@ -43,9 +64,14 @@ export function OfflineBanner({
           aria-live="polite"
         >
           <div className="kz-offline-banner__content">
-            <WifiOff size={16} strokeWidth={2.2} className="kz-offline-banner__icon" aria-hidden="true" />
+            <WifiOff
+              size={16}
+              strokeWidth={2.2}
+              className="kz-offline-banner__icon"
+              aria-hidden="true"
+            />
             <span className="kz-offline-banner__text">
-              Нет связи со шлюзом — работаем из кэша
+              Нет связи — текстовый кэш{timeLabel ? ` на ${timeLabel}` : ''}
             </span>
           </div>
           <button

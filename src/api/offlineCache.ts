@@ -1,3 +1,12 @@
+import {
+  getStorageEstimate,
+  idbClearAll,
+  idbLoadSnapshot,
+  idbSaveCatalog,
+  idbSaveStores,
+  isIndexedDbAvailable,
+  requestPersistentStorage,
+} from './indexedDbCache.ts';
 import type {
   BarcodeMatch,
   CatalogFilters,
@@ -6,8 +15,8 @@ import type {
   StoreOut,
 } from './types.ts';
 
-const STORES_CACHE_KEY = 'kuzina_stores_v1';
-const CATALOG_CACHE_KEY = 'kuzina_catalog_v1';
+const LEGACY_STORES_KEY = 'kuzina_stores_v1';
+const LEGACY_CATALOG_KEY = 'kuzina_catalog_v1';
 
 interface CacheEnvelope<T> {
   items: T[];
@@ -22,9 +31,48 @@ export interface CacheMeta {
   storesCount: number;
   catalogUpdatedAt: string | null;
   catalogCount: number;
+  barcodesCount: number;
+  engine: 'indexeddb' | 'memory';
 }
 
-function readEnvelope<T>(key: string): CacheEnvelope<T> | null {
+export interface OfflineStorageStats {
+  usageBytes: number;
+  quotaBytes: number;
+  persisted: boolean;
+  engine: 'indexeddb' | 'memory';
+}
+
+// Fast synchronous in-memory mirror backed by persistent text-only IndexedDB
+let memStores: StoreOut[] = [];
+let memStoresUpdatedAt: string | null = null;
+let memProducts: ProductOut[] = [];
+let memCatalogUpdatedAt: string | null = null;
+let memBarcodeMap = new Map<string, BarcodeMatch>();
+let initPromise: Promise<CacheMeta> | null = null;
+
+function rebuildBarcodeIndex(products: ProductOut[]): void {
+  const map = new Map<string, BarcodeMatch>();
+  for (const product of products) {
+    for (const sizeGroup of product.sizes || []) {
+      for (const store of sizeGroup.stores || []) {
+        const bc = store.barcode?.trim();
+        if (!bc || map.has(bc)) continue;
+        map.set(bc, {
+          product,
+          size: sizeGroup.size,
+          storeId: store.store_id,
+          storeName: store.store_name,
+          qtyAvailable: store.qty_available,
+          qtyFree: store.qty_free,
+          barcode: bc,
+        });
+      }
+    }
+  }
+  memBarcodeMap = map;
+}
+
+function readLegacyEnvelope<T>(key: string): CacheEnvelope<T> | null {
   try {
     const raw = window.localStorage.getItem(key);
     if (!raw) return null;
@@ -44,51 +92,135 @@ function readEnvelope<T>(key: string): CacheEnvelope<T> | null {
   }
 }
 
-function writeEnvelope<T>(key: string, items: T[]): string {
-  const updatedAt = new Date().toISOString();
-  const payload: CacheEnvelope<T> = {
-    items,
-    updatedAt,
-    count: items.length,
-  };
+function clearLegacyLocalStorage(): void {
   try {
-    window.localStorage.setItem(key, JSON.stringify(payload));
+    window.localStorage.removeItem(LEGACY_STORES_KEY);
+    window.localStorage.removeItem(LEGACY_CATALOG_KEY);
   } catch {
-    // Ignore storage quota or private browsing errors
+    // Ignore storage failures
+  }
+}
+
+function activeEngine(): 'indexeddb' | 'memory' {
+  return isIndexedDbAvailable() ? 'indexeddb' : 'memory';
+}
+
+export function getCacheMeta(): CacheMeta {
+  return {
+    updatedAt: memCatalogUpdatedAt ?? memStoresUpdatedAt ?? null,
+    count: memProducts.length,
+    storesUpdatedAt: memStoresUpdatedAt,
+    storesCount: memStores.length,
+    catalogUpdatedAt: memCatalogUpdatedAt,
+    catalogCount: memProducts.length,
+    barcodesCount: memBarcodeMap.size,
+    engine: activeEngine(),
+  };
+}
+
+export async function initOfflineCache(): Promise<CacheMeta> {
+  if (initPromise) return initPromise;
+
+  initPromise = (async () => {
+    const snapshot = await idbLoadSnapshot();
+
+    if (snapshot && (snapshot.stores.length > 0 || snapshot.products.length > 0)) {
+      if (memStores.length === 0 && snapshot.stores.length > 0) {
+        memStores = snapshot.stores;
+        memStoresUpdatedAt = snapshot.storesUpdatedAt;
+      }
+      if (memProducts.length === 0 && snapshot.products.length > 0) {
+        memProducts = snapshot.products;
+        memCatalogUpdatedAt = snapshot.catalogUpdatedAt;
+        rebuildBarcodeIndex(memProducts);
+      }
+      clearLegacyLocalStorage();
+    } else {
+      // One-time migration from legacy localStorage cache into IndexedDB
+      const legacyStores = readLegacyEnvelope<StoreOut>(LEGACY_STORES_KEY);
+      const legacyCatalog = readLegacyEnvelope<ProductOut>(LEGACY_CATALOG_KEY);
+
+      if (legacyStores && legacyStores.items.length > 0) {
+        memStores = legacyStores.items;
+        memStoresUpdatedAt = legacyStores.updatedAt;
+        await idbSaveStores(memStores, memStoresUpdatedAt);
+      }
+      if (legacyCatalog && legacyCatalog.items.length > 0) {
+        memProducts = legacyCatalog.items;
+        memCatalogUpdatedAt = legacyCatalog.updatedAt;
+        rebuildBarcodeIndex(memProducts);
+        await idbSaveCatalog(memProducts, memCatalogUpdatedAt);
+      }
+      if (legacyStores || legacyCatalog) {
+        clearLegacyLocalStorage();
+      }
+    }
+
+    void requestPersistentStorage();
+    return getCacheMeta();
+  })();
+
+  return initPromise;
+}
+
+export function saveStoresCache(stores: StoreOut[]): string {
+  const updatedAt = new Date().toISOString();
+  memStores = stores;
+  memStoresUpdatedAt = updatedAt;
+  void idbSaveStores(stores, updatedAt);
+  try {
+    window.localStorage.removeItem(LEGACY_STORES_KEY);
+  } catch {
+    // Ignore
   }
   return updatedAt;
 }
 
-export function saveStoresCache(stores: StoreOut[]): string {
-  return writeEnvelope(STORES_CACHE_KEY, stores);
-}
-
 export function loadStoresCache(): { items: StoreOut[]; updatedAt: string } | null {
-  const env = readEnvelope<StoreOut>(STORES_CACHE_KEY);
-  if (!env) return null;
-  return { items: env.items, updatedAt: env.updatedAt };
+  if (memStores.length === 0) return null;
+  return {
+    items: memStores,
+    updatedAt: memStoresUpdatedAt ?? new Date().toISOString(),
+  };
 }
 
 export function saveCatalogCache(products: ProductOut[]): string {
-  return writeEnvelope(CATALOG_CACHE_KEY, products);
+  const updatedAt = new Date().toISOString();
+  memProducts = products;
+  memCatalogUpdatedAt = updatedAt;
+  rebuildBarcodeIndex(products);
+  void idbSaveCatalog(products, updatedAt);
+  try {
+    window.localStorage.removeItem(LEGACY_CATALOG_KEY);
+  } catch {
+    // Ignore
+  }
+  return updatedAt;
 }
 
 export function loadCatalogCache(): { items: ProductOut[]; updatedAt: string } | null {
-  const env = readEnvelope<ProductOut>(CATALOG_CACHE_KEY);
-  if (!env) return null;
-  return { items: env.items, updatedAt: env.updatedAt };
+  if (memProducts.length === 0) return null;
+  return {
+    items: memProducts,
+    updatedAt: memCatalogUpdatedAt ?? new Date().toISOString(),
+  };
 }
 
-export function getCacheMeta(): CacheMeta {
-  const stores = readEnvelope<StoreOut>(STORES_CACHE_KEY);
-  const catalog = readEnvelope<ProductOut>(CATALOG_CACHE_KEY);
+export async function clearOfflineCache(): Promise<void> {
+  memStores = [];
+  memStoresUpdatedAt = null;
+  memProducts = [];
+  memCatalogUpdatedAt = null;
+  memBarcodeMap = new Map();
+  clearLegacyLocalStorage();
+  await idbClearAll();
+}
+
+export async function getOfflineStorageStats(): Promise<OfflineStorageStats> {
+  const est = await getStorageEstimate();
   return {
-    updatedAt: catalog?.updatedAt ?? stores?.updatedAt ?? null,
-    count: catalog?.count ?? 0,
-    storesUpdatedAt: stores?.updatedAt ?? null,
-    storesCount: stores?.count ?? 0,
-    catalogUpdatedAt: catalog?.updatedAt ?? null,
-    catalogCount: catalog?.count ?? 0,
+    ...est,
+    engine: activeEngine(),
   };
 }
 
@@ -189,6 +321,12 @@ export function findProductByBarcode(
 ): BarcodeMatch | null {
   const needle = barcode.trim();
   if (!needle) return null;
+
+  // O(1) lookup via indexed map when searching the cached catalog
+  if (products === memProducts) {
+    const indexed = memBarcodeMap.get(needle);
+    if (indexed) return indexed;
+  }
 
   for (const product of products) {
     for (const sizeGroup of product.sizes) {

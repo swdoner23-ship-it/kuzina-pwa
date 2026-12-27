@@ -1,6 +1,5 @@
-const APP_CACHE = 'urbera-shell-v2';
-const MEDIA_CACHE = 'urbera-media-v2';
-const API_CACHE = 'urbera-api-v2';
+const APP_CACHE = 'urbera-shell-v3';
+const API_CACHE = 'urbera-api-v3';
 
 const APP_SHELL_URLS = [
   '/',
@@ -21,7 +20,8 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const validCaches = new Set([APP_CACHE, MEDIA_CACHE, API_CACHE]);
+  // Automatically removes legacy urbera-media-* caches (images are session-only)
+  const validCaches = new Set([APP_CACHE, API_CACHE]);
   event.waitUntil(
     caches
       .keys()
@@ -66,24 +66,6 @@ async function staleWhileRevalidate(request, cacheName) {
   return new Response('Offline', { status: 503, statusText: 'Offline' });
 }
 
-async function cacheFirst(request, cacheName) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  if (cached) {
-    return cached;
-  }
-
-  try {
-    const response = await fetch(request);
-    if (response && response.ok) {
-      cache.put(request, response.clone()).catch(() => undefined);
-    }
-    return response;
-  } catch {
-    return new Response('', { status: 503, statusText: 'Offline' });
-  }
-}
-
 async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
   try {
@@ -125,8 +107,8 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Do NOT persist product images on disk; only browser session memory cache is used
   if (url.pathname.startsWith('/api/v1/media/')) {
-    event.respondWith(cacheFirst(request, MEDIA_CACHE));
     return;
   }
 

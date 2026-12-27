@@ -7,7 +7,12 @@ import {
   fetchAllCatalogForCache,
   fetchStores,
 } from './api/kuzinaApi.ts';
-import { getCacheMeta, type CacheMeta } from './api/offlineCache.ts';
+import {
+  getCacheMeta,
+  initOfflineCache,
+  loadStoresCache,
+  type CacheMeta,
+} from './api/offlineCache.ts';
 import {
   DEFAULT_SYNC_1C_CONFIG,
   getProviderLabel,
@@ -223,8 +228,16 @@ export default function App() {
     }
   }, []);
 
-  // Initial load of stores + silent catalog warmup + gateway health check
+  // Hydrate text-only IndexedDB cache first, then load live stores & warmup catalog
   useEffect(() => {
+    void initOfflineCache().then((meta) => {
+      if (!mountedRef.current) return;
+      setCacheMeta(meta);
+      const cachedStores = loadStoresCache();
+      if (cachedStores && cachedStores.items.length > 0) {
+        setStores((prev) => (prev.length === 0 ? cachedStores.items : prev));
+      }
+    });
     void syncStores({ warmCatalog: true });
     void probeHealth();
   }, [syncStores, probeHealth]);
@@ -600,6 +613,7 @@ export default function App() {
         }}
         retrying={retrying}
         topOffsetForHome={screen === 'home'}
+        cacheUpdatedAt={cacheMeta.updatedAt}
       />
 
       <div
