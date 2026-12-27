@@ -1,6 +1,6 @@
 {
   "exportedAt": "2026-12-27T06:47:06.396Z",
-  "source": "http://10.1.4.67:8086",
+  "source": "demo-snapshot",
   "counts": {
     "stores": 3,
     "products": 24,

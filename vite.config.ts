@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 
 export default defineConfig(({ mode }) => {
   const useHttps = mode !== 'http'
-  const apiTarget = process.env.VITE_API_TARGET || 'http://10.1.4.67:8086'
+  const apiTarget = process.env.VITE_API_TARGET || 'http://127.0.0.1:8086'
 
   const proxy = {
     '/api': {

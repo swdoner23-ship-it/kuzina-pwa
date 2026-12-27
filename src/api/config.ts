@@ -1,4 +1,4 @@
-export const DEFAULT_GATEWAY_URL = 'http://10.1.4.67:8086';
+export const DEFAULT_GATEWAY_URL = 'http://127.0.0.1:8086';
 
 export type ApiConnectionMode = 'proxy' | 'direct';
 

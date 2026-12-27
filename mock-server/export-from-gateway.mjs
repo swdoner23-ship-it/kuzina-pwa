@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
 const MEDIA_DIR = path.join(DATA_DIR, 'media');
-const BASE_URL = (process.env.GATEWAY_URL || 'http://10.1.4.67:8086').replace(/\/+$/, '');
+const BASE_URL = (process.env.GATEWAY_URL || 'http://127.0.0.1:8086').replace(/\/+$/, '');
 
 const CERT_BARCODES = [
   '2000000003001',
