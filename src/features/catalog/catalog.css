@@ -156,6 +156,14 @@
   white-space: nowrap;
 }
 
+.kz-cat-scroll-shell {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
 .kz-cat-chip-scroll {
   display: flex;
   align-items: center;
@@ -164,13 +172,58 @@
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 2px 12px 2px 0;
+  padding: 2px 32px 2px 0;
   flex: 1;
   min-width: 0;
 }
 
 .kz-cat-chip-scroll::-webkit-scrollbar {
   display: none;
+}
+
+.kz-cat-scroll-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.kz-cat-scroll-edge--left {
+  left: 0;
+  justify-content: flex-start;
+  background: linear-gradient(90deg, #ffffff 42%, rgba(255, 255, 255, 0) 100%);
+}
+
+.kz-cat-scroll-edge--right {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 6px;
+  background: linear-gradient(270deg, #ffffff 45%, rgba(255, 255, 255, 0) 100%);
+}
+
+.kz-cat-scroll-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid #dce3ee;
+  background: #ffffff;
+  color: #1e6bf1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.kz-cat-scroll-btn:active {
+  background: #ebf2fe;
+  transform: scale(0.92);
 }
 
 .kz-cat-chip {

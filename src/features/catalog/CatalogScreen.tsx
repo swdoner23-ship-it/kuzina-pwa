@@ -19,6 +19,7 @@ import {
   getSortedImages,
   pluralModels,
 } from './catalogLabels.ts';
+import { FilterChipStrip } from './FilterChipStrip.tsx';
 import { ProductDetailSheet } from './ProductDetailSheet.tsx';
 import './catalog.css';
 
@@ -354,7 +355,7 @@ export function CatalogScreen({
       <div className="kz-cat-filters" aria-label="Фильтры каталога">
         <div className="kz-cat-filter-row">
           <span className="kz-cat-filter-label">Размер</span>
-          <div className="kz-cat-chip-scroll">
+          <FilterChipStrip itemCount={SIZE_OPTIONS.length + 1}>
             <button
               type="button"
               className={`kz-cat-chip${sizeFilter === '' ? ' is-active' : ''}`}
@@ -374,12 +375,12 @@ export function CatalogScreen({
                 {sz}
               </button>
             ))}
-          </div>
+          </FilterChipStrip>
         </div>
 
         <div className="kz-cat-filter-row">
           <span className="kz-cat-filter-label">Пол</span>
-          <div className="kz-cat-chip-scroll">
+          <FilterChipStrip itemCount={GENDER_OPTIONS.length}>
             {GENDER_OPTIONS.map((opt) => (
               <button
                 key={opt.value || 'all'}
@@ -392,12 +393,12 @@ export function CatalogScreen({
                 {opt.label}
               </button>
             ))}
-          </div>
+          </FilterChipStrip>
         </div>
 
         <div className="kz-cat-filter-row">
           <span className="kz-cat-filter-label">Сезон</span>
-          <div className="kz-cat-chip-scroll">
+          <FilterChipStrip itemCount={SEASON_OPTIONS.length}>
             {SEASON_OPTIONS.map((opt) => (
               <button
                 key={opt.value || 'all'}
@@ -410,12 +411,12 @@ export function CatalogScreen({
                 {opt.label}
               </button>
             ))}
-          </div>
+          </FilterChipStrip>
         </div>
 
         <div className="kz-cat-filter-row">
           <span className="kz-cat-filter-label">Магазин</span>
-          <div className="kz-cat-chip-scroll">
+          <FilterChipStrip itemCount={orderedStores.length + 1}>
             {orderedStores.map((store) => {
               const isMine = Boolean(myStoreId && store.id === myStoreId);
               const isActive = effectiveStoreFilter === store.id;
@@ -444,7 +445,7 @@ export function CatalogScreen({
             >
               Все магазины
             </button>
-          </div>
+          </FilterChipStrip>
         </div>
 
         <div className="kz-cat-toggle-row">

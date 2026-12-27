@@ -79,7 +79,7 @@ button {
 }
 
 .kz-shell-body--with-nav {
-  padding-bottom: calc(var(--kz-bottom-nav-height) + var(--kz-safe-bottom) + 12px);
+  padding-bottom: calc(var(--kz-bottom-nav-height) + var(--kz-safe-bottom) + 20px);
 }
 
 /* Home Screen (Variant 4 — "Большие кнопки") */
@@ -938,36 +938,87 @@ button {
   width: 100%;
   max-width: var(--kz-app-max-width);
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: visible;
   padding-top: 4px;
   padding-bottom: var(--kz-safe-bottom);
   padding-left: var(--kz-safe-left);
   padding-right: var(--kz-safe-right);
-  background-color: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: #ffffff;
   border-top: 1px solid var(--kz-border);
-  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.05);
+}
+
+/* Curved upward arch for the centered Search button */
+.kz-nav__bump {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 118px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 1;
+  display: block;
 }
 
 .kz-nav__item {
   position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
   min-height: 58px;
-  padding: 6px 2px;
+  padding: 6px 4px;
   border: none;
   background: transparent;
   color: var(--kz-text-muted);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 550;
   line-height: 1.1;
   white-space: nowrap;
   cursor: pointer;
   transition: color 120ms ease;
+}
+
+.kz-nav__item--search {
+  overflow: visible;
+  gap: 2px;
+  padding-top: 0;
+  color: var(--kz-primary);
+}
+
+.kz-nav__item--search::before {
+  display: none;
+}
+
+.kz-nav__item--search:active {
+  background-color: transparent;
+}
+
+.kz-nav__item--search:active .kz-nav__search-orb {
+  transform: scale(0.94);
+}
+
+.kz-nav__search-orb {
+  width: 46px;
+  height: 46px;
+  margin-top: -18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb 0%, #1e6bf1 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(30, 107, 241, 0.34), 0 0 0 3px #ffffff;
+  transition: transform 120ms ease;
+}
+
+.kz-nav__label--search {
+  font-weight: 650;
+  color: var(--kz-primary);
 }
 
 .kz-nav__item::before {
