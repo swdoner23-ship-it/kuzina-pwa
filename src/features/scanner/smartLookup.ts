@@ -8,6 +8,7 @@ import {
 } from '../../api/kuzinaApi.ts';
 import {
   findProductByBarcode,
+  initOfflineCache,
   loadCatalogCache,
 } from '../../api/offlineCache.ts';
 import type {
@@ -320,7 +321,12 @@ function saveHistoryEntry(result: LookupResult, mode: ScanMode): void {
 }
 
 function isNetworkOrTimeoutError(error: unknown): boolean {
-  return error instanceof ApiError && (error.kind === 'network' || error.kind === 'timeout');
+  return (
+    error instanceof ApiError &&
+    (error.kind === 'network' ||
+      error.kind === 'timeout' ||
+      (error.kind === 'http' && (error.status ?? 0) >= 500))
+  );
 }
 
 function describeLookupError(error: unknown): { message: string; isNetwork: boolean } {
@@ -331,9 +337,9 @@ function describeLookupError(error: unknown): { message: string; isNetwork: bool
         isNetwork: true,
       };
     }
-    if (error.kind === 'network') {
+    if (error.kind === 'network' || (error.kind === 'http' && (error.status ?? 0) >= 500)) {
       return {
-        message: 'Нет связи с сервером. Проверьте подключение к сети и попробуйте снова.',
+        message: 'Нет связи с сервером. Проверьте Wi‑Fi в магазине и повторите попытку.',
         isNetwork: true,
       };
     }
@@ -352,7 +358,11 @@ async function lookupProductInCacheOrFetch(barcode: string): Promise<BarcodeMatc
   const clean = barcode.trim();
   if (!clean) return null;
 
-  const cached = loadCatalogCache();
+  let cached = loadCatalogCache();
+  if (!cached || cached.items.length === 0) {
+    await initOfflineCache();
+    cached = loadCatalogCache();
+  }
   if (cached && cached.items.length > 0) {
     return findProductByBarcode(cached.items, clean);
   }
@@ -394,7 +404,7 @@ function makeNotFoundSuggestion(mode: ScanMode, shape: InputShape): string {
 
 export async function hydrateProductMatch(match: BarcodeMatch): Promise<BarcodeMatch> {
   try {
-    const fresh = await fetchProductById(match.product.id);
+    const fresh = await fetchProductById(match.product.id, undefined, 2500);
     if (!fresh.data) return match;
     const sizeGroup = fresh.data.sizes.find((s) => s.size === match.size);
     const storeRow = sizeGroup?.stores.find((st) => st.store_id === match.storeId);

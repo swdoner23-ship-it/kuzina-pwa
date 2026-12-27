@@ -16,7 +16,7 @@ import {
   fetchAllCatalogForCache,
   fetchCatalog,
 } from '../../api/kuzinaApi.ts';
-import { loadCatalogCache } from '../../api/offlineCache.ts';
+import { initOfflineCache, loadCatalogCache } from '../../api/offlineCache.ts';
 import type { ProductOut, StoreOut } from '../../api/types.ts';
 import { formatRub, formatSeason, getSortedImages } from '../catalog/catalogLabels.ts';
 import './spotlightSearch.css';
@@ -192,8 +192,12 @@ export function SpotlightSearchModal({
 
     const timer = window.setTimeout(async () => {
       try {
-        const cached = loadCatalogCache()?.items ?? [];
-        let localProducts = cached;
+        let localProducts = loadCatalogCache()?.items ?? [];
+        if (localProducts.length === 0) {
+          await initOfflineCache();
+          if (seq !== seqRef.current) return;
+          localProducts = loadCatalogCache()?.items ?? [];
+        }
 
         // Immediate local match (covers barcode & offline instant UX)
         const immediateHits = matchProductsLocally(localProducts, cleaned);
@@ -204,7 +208,11 @@ export function SpotlightSearchModal({
         }
 
         // If cache is empty and looks like barcode/article digits, warm full catalog once
-        if (localProducts.length === 0 && /^\d{4,}$/.test(cleaned.replace(/\s+/g, ''))) {
+        if (
+          localProducts.length === 0 &&
+          /^\d{4,}$/.test(cleaned.replace(/\s+/g, '')) &&
+          (typeof navigator === 'undefined' || navigator.onLine !== false)
+        ) {
           try {
             const full = await fetchAllCatalogForCache();
             localProducts = full.data;
@@ -219,7 +227,8 @@ export function SpotlightSearchModal({
         }
 
         // Live API text search for freshest prices & names
-        if (!/^\d{6,}$/.test(cleaned.replace(/\s+/g, ''))) {
+        const isOfflineNow = typeof navigator !== 'undefined' && navigator.onLine === false;
+        if (!isOfflineNow && !/^\d{6,}$/.test(cleaned.replace(/\s+/g, ''))) {
           try {
             const apiRes = await fetchCatalog({ search: cleaned, limit: 20 });
             if (seq !== seqRef.current) return;

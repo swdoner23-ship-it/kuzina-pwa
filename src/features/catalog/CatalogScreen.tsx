@@ -8,7 +8,12 @@ import {
   X,
 } from 'lucide-react';
 import { resolveMediaUrl } from '../../api/config.ts';
-import { fetchCatalog, fetchProductById } from '../../api/kuzinaApi.ts';
+import {
+  DEFAULT_TIMEOUT_MS,
+  fetchCatalog,
+  fetchProductById,
+} from '../../api/kuzinaApi.ts';
+import { initOfflineCache, loadCatalogCache } from '../../api/offlineCache.ts';
 import type { ProductOut, StoreOut } from '../../api/types.ts';
 import {
   GENDER_OPTIONS,
@@ -228,36 +233,71 @@ export function CatalogScreen({
   const openProductById = useCallback(
     (productId: string, preferredSize: string | null, preview?: ProductOut) => {
       const seq = ++detailSeqRef.current;
-      setSheetOpen(true);
-      setSheetProduct(preview ?? null);
-      setSheetInitialSize(preferredSize);
-      setSheetLoading(true);
-      setSheetError(null);
-      setSheetFromCache(false);
+      const cachedFull =
+        loadCatalogCache()?.items.find((item) => item.id === productId) ?? null;
+      const immediateProduct = cachedFull ?? preview ?? null;
 
-      void fetchProductById(productId)
-        .then((result) => {
+      setSheetOpen(true);
+      setSheetInitialSize(preferredSize);
+      setSheetError(null);
+
+      if (immediateProduct) {
+        setSheetProduct(immediateProduct);
+        setSheetLoading(false);
+        setSheetFromCache(Boolean(cachedFull && !preview));
+      } else {
+        setSheetProduct(null);
+        setSheetLoading(true);
+        setSheetFromCache(false);
+      }
+
+      void (async () => {
+        let hasInitial = Boolean(immediateProduct);
+
+        if (!immediateProduct) {
+          await initOfflineCache();
+          if (seq !== detailSeqRef.current) return;
+          const hydrated =
+            loadCatalogCache()?.items.find((item) => item.id === productId) ??
+            null;
+          if (hydrated) {
+            hasInitial = true;
+            setSheetProduct(hydrated);
+            setSheetFromCache(true);
+            setSheetLoading(false);
+          }
+        }
+
+        try {
+          const result = await fetchProductById(
+            productId,
+            undefined,
+            hasInitial ? 3500 : DEFAULT_TIMEOUT_MS,
+          );
           if (seq !== detailSeqRef.current) return;
           setSheetProduct(result.data);
           setSheetFromCache(result.fromCache);
+          setSheetError(null);
           onNetworkStateRef.current?.(!result.fromCache, result.fromCache);
-        })
-        .catch((err: unknown) => {
+        } catch (err: unknown) {
           if (seq !== detailSeqRef.current) return;
-          if (!preview) {
+          if (hasInitial) {
+            setSheetFromCache(true);
+            setSheetError(null);
+            onNetworkStateRef.current?.(false, true);
+          } else {
             setSheetError(
               err instanceof Error
                 ? err.message
                 : 'Не удалось загрузить модель',
             );
-          } else {
-            setSheetError('Не удалось обновить остатки по всей сети.');
           }
-        })
-        .finally(() => {
-          if (seq !== detailSeqRef.current) return;
-          setSheetLoading(false);
-        });
+        } finally {
+          if (seq === detailSeqRef.current) {
+            setSheetLoading(false);
+          }
+        }
+      })();
     },
     [],
   );

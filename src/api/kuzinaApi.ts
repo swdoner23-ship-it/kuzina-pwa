@@ -1,6 +1,7 @@
 import { getApiBaseUrl } from './config.ts';
 import {
   filterCachedCatalog,
+  initOfflineCache,
   loadCatalogCache,
   loadStoresCache,
   saveCatalogCache,
@@ -34,6 +35,63 @@ export class ApiError extends Error {
 }
 
 export const DEFAULT_TIMEOUT_MS = 6000;
+
+function isBrowserOffline(): boolean {
+  return typeof navigator !== 'undefined' && navigator.onLine === false;
+}
+
+function shouldFallbackToCache(error: unknown): boolean {
+  return (
+    error instanceof ApiError &&
+    (error.kind === 'network' ||
+      error.kind === 'timeout' ||
+      (error.kind === 'http' && (error.status ?? 0) >= 500))
+  );
+}
+
+let catalogWarmupPromise: Promise<void> | null = null;
+
+function ensureCatalogCacheWarmup(): Promise<void> {
+  if (loadCatalogCache()) return Promise.resolve();
+  if (catalogWarmupPromise) return catalogWarmupPromise;
+  catalogWarmupPromise = fetchAllCatalogForCache()
+    .then(() => undefined)
+    .catch(() => undefined)
+    .finally(() => {
+      catalogWarmupPromise = null;
+    });
+  return catalogWarmupPromise;
+}
+
+async function readCachedStores() {
+  const existing = loadStoresCache();
+  if (existing) return existing;
+  await initOfflineCache();
+  return loadStoresCache();
+}
+
+async function readCachedCatalog() {
+  const existing = loadCatalogCache();
+  if (existing) return existing;
+  await initOfflineCache();
+  return loadCatalogCache();
+}
+
+async function readCachedProduct(productId: string, storeId?: string) {
+  const cached = await readCachedCatalog();
+  if (!cached) return null;
+  const matched = cached.items.find((item) => item.id === productId);
+  if (!matched) return null;
+  const scoped = storeId
+    ? filterCachedCatalog([matched], { store_id: storeId })[0]
+    : matched;
+  if (!scoped) return null;
+  return {
+    data: scoped,
+    fromCache: true as const,
+    updatedAt: cached.updatedAt,
+  };
+}
 
 export async function fetchWithTimeout(
   input: RequestInfo | URL,
@@ -182,13 +240,24 @@ export async function checkHealth(): Promise<GatewayHealthResult> {
 }
 
 export async function fetchStores(): Promise<ApiResult<StoreOut[]>> {
+  if (isBrowserOffline()) {
+    const cached = await readCachedStores();
+    if (cached) {
+      return {
+        data: cached.items,
+        fromCache: true,
+        updatedAt: cached.updatedAt,
+      };
+    }
+  }
+
   try {
     const response = await getJson<StoreListResponse>('/api/v1/stores');
     const updatedAt = saveStoresCache(response.items);
     return { data: response.items, fromCache: false, updatedAt };
   } catch (error) {
-    if (error instanceof ApiError && (error.kind === 'network' || error.kind === 'timeout')) {
-      const cached = loadStoresCache();
+    if (shouldFallbackToCache(error)) {
+      const cached = await readCachedStores();
       if (cached) {
         return {
           data: cached.items,
@@ -207,6 +276,24 @@ export async function fetchCatalog(
   const limit = filters.limit ?? 20;
   const offset = filters.offset ?? 0;
 
+  if (isBrowserOffline()) {
+    const cached = await readCachedCatalog();
+    if (cached) {
+      const filtered = filterCachedCatalog(cached.items, filters);
+      const sliced = filtered.slice(offset, offset + limit);
+      return {
+        data: {
+          items: sliced,
+          total: filtered.length,
+          limit,
+          offset,
+        },
+        fromCache: true,
+        updatedAt: cached.updatedAt,
+      };
+    }
+  }
+
   try {
     const data = await getJson<CatalogResponse>('/api/v1/catalog', {
       size: filters.size,
@@ -218,10 +305,13 @@ export async function fetchCatalog(
       limit,
       offset,
     });
+    if (!loadCatalogCache()) {
+      void ensureCatalogCacheWarmup();
+    }
     return { data, fromCache: false };
   } catch (error) {
-    if (error instanceof ApiError && (error.kind === 'network' || error.kind === 'timeout')) {
-      const cached = loadCatalogCache();
+    if (shouldFallbackToCache(error)) {
+      const cached = await readCachedCatalog();
       if (cached) {
         const filtered = filterCachedCatalog(cached.items, filters);
         const sliced = filtered.slice(offset, offset + limit);
@@ -272,30 +362,27 @@ export async function fetchAllCatalogForCache(): Promise<ApiResult<ProductOut[]>
 export async function fetchProductById(
   productId: string,
   storeId?: string,
+  timeoutMs: number = DEFAULT_TIMEOUT_MS,
 ): Promise<ApiResult<ProductOut>> {
+  if (isBrowserOffline()) {
+    const cached = await readCachedProduct(productId, storeId);
+    if (cached) {
+      return cached;
+    }
+  }
+
   try {
     const data = await getJson<ProductOut>(
       `/api/v1/catalog/${encodeURIComponent(productId)}`,
       { store_id: storeId },
+      timeoutMs,
     );
     return { data, fromCache: false };
   } catch (error) {
-    if (error instanceof ApiError && (error.kind === 'network' || error.kind === 'timeout')) {
-      const cached = loadCatalogCache();
+    if (shouldFallbackToCache(error)) {
+      const cached = await readCachedProduct(productId, storeId);
       if (cached) {
-        const matched = cached.items.find((item) => item.id === productId);
-        if (matched) {
-          const scoped = storeId
-            ? filterCachedCatalog([matched], { store_id: storeId })[0]
-            : matched;
-          if (scoped) {
-            return {
-              data: scoped,
-              fromCache: true,
-              updatedAt: cached.updatedAt,
-            };
-          }
-        }
+        return cached;
       }
     }
     throw error;

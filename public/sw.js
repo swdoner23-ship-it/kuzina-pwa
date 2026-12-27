@@ -1,5 +1,5 @@
-const APP_CACHE = 'urbera-shell-v3';
-const API_CACHE = 'urbera-api-v3';
+const APP_CACHE = 'urbera-shell-v4';
+const API_CACHE = 'urbera-api-v4';
 
 const APP_SHELL_URLS = [
   '/',
@@ -68,13 +68,24 @@ async function staleWhileRevalidate(request, cacheName) {
 
 async function networkFirst(request, cacheName) {
   const cache = await caches.open(cacheName);
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 4500);
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { signal: controller.signal });
+    clearTimeout(timeoutId);
     if (response && response.ok) {
       cache.put(request, response.clone()).catch(() => undefined);
+      return response;
+    }
+    if (!response || response.status >= 500) {
+      const cached = await cache.match(request);
+      if (cached) {
+        return cached;
+      }
     }
     return response;
   } catch {
+    clearTimeout(timeoutId);
     const cached = await cache.match(request);
     if (cached) {
       return cached;
