@@ -1,0 +1,12 @@
+{
+  "exportedAt": "2026-12-27T06:47:06.396Z",
+  "source": "http://10.1.4.67:8086",
+  "counts": {
+    "stores": 3,
+    "products": 24,
+    "barcodes": 417,
+    "images": 48,
+    "certificates": 4,
+    "bonusCards": 6
+  }
+}

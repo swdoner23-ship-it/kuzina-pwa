@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "id": "store-nsk-mega",
+      "code": "NSK-03",
+      "name": "Кузина - СТЦ МЕГА",
+      "address": "г. Новосибирск, ул. Ватутина, 107",
+      "phone": "+7 (383) 200-10-03",
+      "working_hours": "10:00-22:00",
+      "is_active": true
+    },
+    {
+      "id": "store-nsk-aura",
+      "code": "NSK-02",
+      "name": "Кузина - ТРЦ Аура",
+      "address": "г. Новосибирск, ул. Военная, 5, 1 этаж",
+      "phone": "+7 (383) 200-10-02",
+      "working_hours": "10:00-22:00",
+      "is_active": true
+    },
+    {
+      "id": "store-nsk-gallery",
+      "code": "NSK-01",
+      "name": "Кузина - ТЦ Галерея",
+      "address": "г. Новосибирск, ул. Гоголя, 13, 2 этаж",
+      "phone": "+7 (383) 200-10-01",
+      "working_hours": "10:00-22:00",
+      "is_active": true
+    }
+  ],
+  "total": 3
+}

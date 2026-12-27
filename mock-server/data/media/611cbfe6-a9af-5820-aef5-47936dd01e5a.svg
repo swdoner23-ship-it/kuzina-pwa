@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#F1F5F9" rx="24"/>
+  <rect x="28" y="28" width="744" height="544" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2" rx="18"/>
+  <rect x="52" y="52" width="150" height="34" fill="#5C4033" rx="17"/>
+  <text x="127" y="74" font-family="Arial  sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">KZ-FW-102</text>
+  <text x="748" y="74" font-family="Arial  sans-serif" font-size="14" fill="#64748B" text-anchor="end">Женская / Зима</text>
+  <g transform="translate(170  155)">
+    <path d="M40 205 C45 140  110 95  165 80 L235 80 C260 115  315 145  395 162 C430 170  445 188  445 215 L445 232 L35 232 Z" fill="#5C4033" opacity="0.92"/>
+    <path d="M32 232 L448 232 C452 246  442 258  425 258 L52 258 C36 258  28 246  32 232 Z" fill="#0F172A"/>
+    <circle cx="215" cy="115" r="5" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="235" cy="127" r="5" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="255" cy="139" r="5" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+  <text x="52" y="485" font-family="Arial  sans-serif" font-size="24" font-weight="bold" fill="#0F172A">Сапоги высокие Sibirica</text>
+  <text x="52" y="520" font-family="Arial  sans-serif" font-size="16" fill="#64748B">KUZINA SHOES - Детали модели</text>
+  <text x="748" y="520" font-family="Arial  sans-serif" font-size="24" font-weight="bold" fill="#0F172A" text-anchor="end">16 490 RUB</text>
+</svg>

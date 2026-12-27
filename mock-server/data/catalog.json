@@ -1,0 +1,4780 @@
+{
+  "items": [
+    {
+      "id": "prod-005",
+      "article": "KZ-FD-201",
+      "name": "Челси кожаные Milano",
+      "brand": "Kuzina",
+      "gender": "female",
+      "season": "demi-season",
+      "color": "Черный",
+      "material": "Натуральная кожа / байка",
+      "price": 10990,
+      "old_price": 12990,
+      "description": "Базовые демисезонные челси с эластичными вставками.",
+      "images": [
+        {
+          "id": "0cf470aa-f6e9-5ebb-8b91-b6fc1053f330",
+          "url": "/api/v1/media/0cf470aa-f6e9-5ebb-8b91-b6fc1053f330",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "421cd9fd-cd28-5b15-947d-aa439c94b4e4",
+          "url": "/api/v1/media/421cd9fd-cd28-5b15-947d-aa439c94b4e4",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600053603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600053602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600053601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 5,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600053703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600053702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600053701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600053803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600053802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600053801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600053903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600053902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600053901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600054003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600054002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600054001001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "prod-006",
+      "article": "KZ-FD-202",
+      "name": "Лоферы классические Riva",
+      "brand": "Riva",
+      "gender": "female",
+      "season": "demi-season",
+      "color": "Бордовый",
+      "material": "Натуральная лаковая кожа",
+      "price": 8490,
+      "old_price": null,
+      "description": "Удобные лоферы на каждый день в офис и город.",
+      "images": [
+        {
+          "id": "622bcc31-29f9-58b5-8e7f-b304c2f458cc",
+          "url": "/api/v1/media/622bcc31-29f9-58b5-8e7f-b304c2f458cc",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "1d1c668c-3584-5159-a926-071a406fdcff",
+          "url": "/api/v1/media/1d1c668c-3584-5159-a926-071a406fdcff",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 5,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600063603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600063602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600063601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600063703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600063702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600063701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600063803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600063802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600063801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600063903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600063902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600063901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600064003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600064002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600064001001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "prod-007",
+      "article": "KZ-FD-203",
+      "name": "Ботильоны на каблуке Grace",
+      "brand": "Kuzina",
+      "gender": "female",
+      "season": "demi-season",
+      "color": "Карамель",
+      "material": "Натуральная замша / байка",
+      "price": 11490,
+      "old_price": 13490,
+      "description": "Женственные ботильоны с молнией с внутренней стороны.",
+      "images": [
+        {
+          "id": "ff9dd942-0003-5119-ab07-cd13fce3022c",
+          "url": "/api/v1/media/ff9dd942-0003-5119-ab07-cd13fce3022c",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "3227223b-225f-53ff-adfb-d8b7c82f0a2e",
+          "url": "/api/v1/media/3227223b-225f-53ff-adfb-d8b7c82f0a2e",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600073603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600073602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600073601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600073703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600073702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600073701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600073803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600073802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600073801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600073903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600073902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600073901001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39"
+      ]
+    },
+    {
+      "id": "prod-008",
+      "article": "KZ-FD-204",
+      "name": "Кроссовки городские Aura",
+      "brand": "Kuzina Sport",
+      "gender": "female",
+      "season": "demi-season",
+      "color": "Белый / пудра",
+      "material": "Кожа / дышащая сетка",
+      "price": 7990,
+      "old_price": null,
+      "description": "Легкие повседневные кроссовки с амортизирующей подошвой.",
+      "images": [
+        {
+          "id": "9f24cc8c-77a3-5b16-9f28-19a6a8b12e19",
+          "url": "/api/v1/media/9f24cc8c-77a3-5b16-9f28-19a6a8b12e19",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "45c95702-0278-55d1-b8e7-a77191543e2a",
+          "url": "/api/v1/media/45c95702-0278-55d1-b8e7-a77191543e2a",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600083603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600083602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600083601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600083703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600083702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600083701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600083803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600083802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600083801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 4,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600083903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600083902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600083901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600084003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600084002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600084001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600084103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600084102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600084101001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ]
+    },
+    {
+      "id": "prod-009",
+      "article": "KZ-FS-301",
+      "name": "Босоножки кожаные Sole",
+      "brand": "Riva",
+      "gender": "female",
+      "season": "summer",
+      "color": "Бежевый",
+      "material": "Натуральная кожа",
+      "price": 6490,
+      "old_price": 7990,
+      "description": "Летние босоножки с анатомической стелькой.",
+      "images": [
+        {
+          "id": "c1c30d9f-23e9-5d6f-9dd4-39178d3eae94",
+          "url": "/api/v1/media/c1c30d9f-23e9-5d6f-9dd4-39178d3eae94",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "06a3fa2e-5b99-51c5-bf13-cc8669ec2423",
+          "url": "/api/v1/media/06a3fa2e-5b99-51c5-bf13-cc8669ec2423",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600093603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600093602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600093601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600093703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600093702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600093701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 4,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600093803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600093802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600093801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600093903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600093902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600093901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600094003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600094002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600094001001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "prod-010",
+      "article": "KZ-FS-302",
+      "name": "Балетки мягкие Capri",
+      "brand": "Kuzina",
+      "gender": "female",
+      "season": "summer",
+      "color": "Пудровый",
+      "material": "Натуральная кожа наппа",
+      "price": 5990,
+      "old_price": null,
+      "description": "Невесомые кожаные балетки на гибкой подошве.",
+      "images": [
+        {
+          "id": "4d70ebfd-c8e9-50e7-8d16-12bb02fc1d46",
+          "url": "/api/v1/media/4d70ebfd-c8e9-50e7-8d16-12bb02fc1d46",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "760992c0-fe52-5529-857c-a41cbdf64048",
+          "url": "/api/v1/media/760992c0-fe52-5529-857c-a41cbdf64048",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600103603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600103602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600103601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 4,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600103703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600103702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600103701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600103803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600103802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600103801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600103903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600103902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600103901001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39"
+      ]
+    },
+    {
+      "id": "prod-011",
+      "article": "KZ-FS-303",
+      "name": "Сандалии спортивные Breeze",
+      "brand": "Kuzina Sport",
+      "gender": "female",
+      "season": "summer",
+      "color": "Оливковый",
+      "material": "Текстиль / ЭВА",
+      "price": 4990,
+      "old_price": 5990,
+      "description": "Удобные сандалии на липучках для долгих прогулок.",
+      "images": [
+        {
+          "id": "77d2b21f-4df0-52d2-a2c3-71368154b62d",
+          "url": "/api/v1/media/77d2b21f-4df0-52d2-a2c3-71368154b62d",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "74071dd6-3abe-53f3-9da2-864a849c5be6",
+          "url": "/api/v1/media/74071dd6-3abe-53f3-9da2-864a849c5be6",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 4,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600113603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600113602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600113601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600113703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600113702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600113701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600113803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600113802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600113801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600113903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600113902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600113901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600114003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600114002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600114001001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "prod-012",
+      "article": "KZ-FS-304",
+      "name": "Мюли на низком ходу Amalfi",
+      "brand": "Riva",
+      "gender": "female",
+      "season": "summer",
+      "color": "Белый",
+      "material": "Натуральная кожа",
+      "price": 6990,
+      "old_price": null,
+      "description": "Открытые кожаные мюли в минималистичном стиле.",
+      "images": [
+        {
+          "id": "47b8ba18-a739-50df-addb-7d5df489379e",
+          "url": "/api/v1/media/47b8ba18-a739-50df-addb-7d5df489379e",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "8cfa76d4-8917-593e-bea9-2890c5dcccc8",
+          "url": "/api/v1/media/8cfa76d4-8917-593e-bea9-2890c5dcccc8",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600123603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600123602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600123601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600123703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600123702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600123701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600123803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600123802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600123801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600123903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600123902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600123901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 7,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600124003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600124002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600124001001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "prod-001",
+      "article": "KZ-FW-101",
+      "name": "Ботинки зимние Kuzina Nord",
+      "brand": "Kuzina",
+      "gender": "female",
+      "season": "winter",
+      "color": "Черный",
+      "material": "Натуральная кожа / натуральный мех",
+      "price": 12990,
+      "old_price": 15990,
+      "description": "Теплые зимние ботинки на рифленой нескользящей подошве.",
+      "images": [
+        {
+          "id": "2968e765-5dee-5887-b391-8bbcf277a3c7",
+          "url": "/api/v1/media/2968e765-5dee-5887-b391-8bbcf277a3c7",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "b8521a77-3fdf-5dcb-b55e-82afed226d19",
+          "url": "/api/v1/media/b8521a77-3fdf-5dcb-b55e-82afed226d19",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 2,
+          "total_free": 1,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600013603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600013602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600013601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600013703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600013702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600013701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600013803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600013802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600013801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600013903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600013902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600013901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600014003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600014002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600014001001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40"
+      ]
+    },
+    {
+      "id": "prod-002",
+      "article": "KZ-FW-102",
+      "name": "Сапоги высокие Sibirica",
+      "brand": "Kuzina",
+      "gender": "female",
+      "season": "winter",
+      "color": "Шоколад",
+      "material": "Натуральная замша / евромех",
+      "price": 16490,
+      "old_price": 19990,
+      "description": "Элегантные зимние сапоги с устойчивым каблуком 4 см.",
+      "images": [
+        {
+          "id": "ff01390b-7b26-5069-b198-5505a76e58d0",
+          "url": "/api/v1/media/ff01390b-7b26-5069-b198-5505a76e58d0",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "611cbfe6-a9af-5820-aef5-47936dd01e5a",
+          "url": "/api/v1/media/611cbfe6-a9af-5820-aef5-47936dd01e5a",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600023603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600023602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600023601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600023703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600023702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600023701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600023803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600023802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600023801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600023903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600023902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600023901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 5,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600024003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600024002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600024001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600024103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600024102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600024101001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ]
+    },
+    {
+      "id": "prod-003",
+      "article": "KZ-FW-103",
+      "name": "Угги классические SoftStep",
+      "brand": "SoftStep",
+      "gender": "female",
+      "season": "winter",
+      "color": "Бежевый",
+      "material": "Натуральная овчина / замша",
+      "price": 8990,
+      "old_price": null,
+      "description": "Мягкие зимние угги для сухой морозной погоды.",
+      "images": [
+        {
+          "id": "89e60f33-ab9a-5840-84ff-62067bc64032",
+          "url": "/api/v1/media/89e60f33-ab9a-5840-84ff-62067bc64032",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "b12f8cc1-6bcc-58c1-816c-f010f68628c8",
+          "url": "/api/v1/media/b12f8cc1-6bcc-58c1-816c-f010f68628c8",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600033603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600033602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600033601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600033703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600033702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600033701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600033803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600033802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600033801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 5,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600033903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600033902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600033901001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39"
+      ]
+    },
+    {
+      "id": "prod-004",
+      "article": "KZ-FW-104",
+      "name": "Дутики зимние Arctic Walk",
+      "brand": "NordLine",
+      "gender": "female",
+      "season": "winter",
+      "color": "Молочный",
+      "material": "Влагостойкий текстиль / шерсть",
+      "price": 7490,
+      "old_price": 8990,
+      "description": "Легкие утепленные дутики с защитой от слякоти.",
+      "images": [
+        {
+          "id": "7343128c-a2ce-547e-8e20-c315988709f7",
+          "url": "/api/v1/media/7343128c-a2ce-547e-8e20-c315988709f7",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "c3c2872e-a926-5ac0-885c-218031c7678a",
+          "url": "/api/v1/media/c3c2872e-a926-5ac0-885c-218031c7678a",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "37",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600043703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600043702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600043701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600043803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600043802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600043801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 5,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600043903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600043902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600043901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600044003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600044002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600044001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600044103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600044102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600044101001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "37",
+        "38",
+        "39",
+        "40",
+        "41"
+      ]
+    },
+    {
+      "id": "prod-016",
+      "article": "KZ-MD-501",
+      "name": "Дерби кожаные Classic",
+      "brand": "Kuzina Men",
+      "gender": "male",
+      "season": "demi-season",
+      "color": "Черный",
+      "material": "Натуральная кожа",
+      "price": 9990,
+      "old_price": null,
+      "description": "Деловые мужские дерби на износостойкой подошве.",
+      "images": [
+        {
+          "id": "aa0904db-5624-5789-8e73-80e415b29966",
+          "url": "/api/v1/media/aa0904db-5624-5789-8e73-80e415b29966",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "9aca206e-eef6-5ae8-a6a1-570f74ad4a0c",
+          "url": "/api/v1/media/9aca206e-eef6-5ae8-a6a1-570f74ad4a0c",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "40",
+          "total_available": 7,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600164003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600164002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600164001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600164103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600164102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600164101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600164203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600164202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600164201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600164303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600164302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600164301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600164403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600164402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600164401001"
+            }
+          ]
+        },
+        {
+          "size": "45",
+          "total_available": 2,
+          "total_free": 1,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600164503001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600164502001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600164501001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "prod-017",
+      "article": "KZ-MD-502",
+      "name": "Челси мужские Bristol",
+      "brand": "Kuzina Men",
+      "gender": "male",
+      "season": "demi-season",
+      "color": "Коньячный",
+      "material": "Натуральная кожа / байка",
+      "price": 11490,
+      "old_price": 13490,
+      "description": "Стильные демисезонные челси для smart casual образа.",
+      "images": [
+        {
+          "id": "55dac54e-8a5c-5dd5-84a9-7cb577155244",
+          "url": "/api/v1/media/55dac54e-8a5c-5dd5-84a9-7cb577155244",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "d09b497e-5f2e-50b9-8e4f-1978c00046ba",
+          "url": "/api/v1/media/d09b497e-5f2e-50b9-8e4f-1978c00046ba",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "40",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600174003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600174002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600174001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600174103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600174102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600174101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600174203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600174202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600174201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600174303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600174302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600174301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 2,
+          "total_free": 1,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600174403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600174402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600174401001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ]
+    },
+    {
+      "id": "prod-018",
+      "article": "KZ-MD-503",
+      "name": "Кроссовки мужские Stride",
+      "brand": "Kuzina Sport",
+      "gender": "male",
+      "season": "demi-season",
+      "color": "Темно-синий",
+      "material": "Замша / текстиль",
+      "price": 8490,
+      "old_price": 9990,
+      "description": "Универсальные демисезонные кроссовки с поддержкой пятки.",
+      "images": [
+        {
+          "id": "f1550afd-4374-5dbd-8477-032942f1534f",
+          "url": "/api/v1/media/f1550afd-4374-5dbd-8477-032942f1534f",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "a655efde-7636-5d2c-bca3-0c9da9f0ab8f",
+          "url": "/api/v1/media/a655efde-7636-5d2c-bca3-0c9da9f0ab8f",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "40",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600184003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600184002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600184001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600184103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600184102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600184101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600184203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600184202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600184201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 2,
+          "total_free": 1,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600184303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600184302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600184301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600184403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600184402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600184401001"
+            }
+          ]
+        },
+        {
+          "size": "45",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600184503001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600184502001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600184501001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "prod-019",
+      "article": "KZ-MS-601",
+      "name": "Мокасины перфорированные Porto",
+      "brand": "Kuzina Men",
+      "gender": "male",
+      "season": "summer",
+      "color": "Синий",
+      "material": "Натуральная кожа с перфорацией",
+      "price": 7490,
+      "old_price": null,
+      "description": "Дышащие летние мокасины на мягкой подошве.",
+      "images": [
+        {
+          "id": "afed79b9-81d7-5846-9b4b-dce495585221",
+          "url": "/api/v1/media/afed79b9-81d7-5846-9b4b-dce495585221",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "9497005d-2fd0-5cc6-b544-893da1921b23",
+          "url": "/api/v1/media/9497005d-2fd0-5cc6-b544-893da1921b23",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "40",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600194003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600194002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600194001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600194103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600194102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600194101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 2,
+          "total_free": 1,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600194203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600194202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600194201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600194303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600194302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600194301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600194403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600194402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600194401001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ]
+    },
+    {
+      "id": "prod-020",
+      "article": "KZ-MS-602",
+      "name": "Сандалии кожаные Canyon",
+      "brand": "Kuzina Men",
+      "gender": "male",
+      "season": "summer",
+      "color": "Коричневый",
+      "material": "Натуральная кожа / полиуретан",
+      "price": 5990,
+      "old_price": 6990,
+      "description": "Летние сандалии с регулируемым ремешком.",
+      "images": [
+        {
+          "id": "d9b0504a-073e-5973-a5d1-457c2bfbe0fb",
+          "url": "/api/v1/media/d9b0504a-073e-5973-a5d1-457c2bfbe0fb",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "9a76f79a-3589-58c8-8e2d-7b014287a06b",
+          "url": "/api/v1/media/9a76f79a-3589-58c8-8e2d-7b014287a06b",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "40",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600204003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600204002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600204001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 2,
+          "total_free": 1,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600204103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600204102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600204101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600204203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600204202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600204201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600204303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600204302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600204301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600204403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600204402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600204401001"
+            }
+          ]
+        },
+        {
+          "size": "45",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600204503001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600204502001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600204501001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "prod-013",
+      "article": "KZ-MW-401",
+      "name": "Ботинки зимние Taiga Pro",
+      "brand": "NordLine",
+      "gender": "male",
+      "season": "winter",
+      "color": "Черный",
+      "material": "Натуральная кожа / натуральный мех",
+      "price": 13990,
+      "old_price": 16990,
+      "description": "Морозостойкие мужские ботинки с глубоким протектором.",
+      "images": [
+        {
+          "id": "f21f3cbb-d536-5e2f-b9d8-3c85e15dabdc",
+          "url": "/api/v1/media/f21f3cbb-d536-5e2f-b9d8-3c85e15dabdc",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "6283af73-35d2-5d47-a5f3-6fae77e51e3a",
+          "url": "/api/v1/media/6283af73-35d2-5d47-a5f3-6fae77e51e3a",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "40",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600134003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600134002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600134001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600134103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600134102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600134101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600134203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600134202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600134201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 7,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600134303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600134302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600134301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600134403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600134402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600134401001"
+            }
+          ]
+        },
+        {
+          "size": "45",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600134503001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600134502001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600134501001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "prod-014",
+      "article": "KZ-MW-402",
+      "name": "Полуботинки зимние Urban Frost",
+      "brand": "Kuzina Men",
+      "gender": "male",
+      "season": "winter",
+      "color": "Темно-коричневый",
+      "material": "Нубук / шерстяной мех",
+      "price": 11990,
+      "old_price": null,
+      "description": "Классические зимние полуботинки для города и автомобиля.",
+      "images": [
+        {
+          "id": "985b3032-7f43-5db5-86a1-b5ee646c7c8d",
+          "url": "/api/v1/media/985b3032-7f43-5db5-86a1-b5ee646c7c8d",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "74782336-83d0-5324-ad5a-7e24f4e70a8e",
+          "url": "/api/v1/media/74782336-83d0-5324-ad5a-7e24f4e70a8e",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "40",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600144003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600144002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600144001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600144103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600144102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600144101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 7,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600144203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600144202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600144201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600144303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600144302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600144301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600144403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600144402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600144401001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ]
+    },
+    {
+      "id": "prod-015",
+      "article": "KZ-MW-403",
+      "name": "Берцы утепленные Ridge",
+      "brand": "NordLine",
+      "gender": "male",
+      "season": "winter",
+      "color": "Хаки",
+      "material": "Промасленный нубук / мех",
+      "price": 14990,
+      "old_price": 17490,
+      "description": "Высокие зимние ботинки на шнуровке и боковой молнии.",
+      "images": [
+        {
+          "id": "e9b4463c-bace-5781-a914-06bd57d39d8e",
+          "url": "/api/v1/media/e9b4463c-bace-5781-a914-06bd57d39d8e",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "0bc766b3-b227-5be6-bff8-efe09a0b23c5",
+          "url": "/api/v1/media/0bc766b3-b227-5be6-bff8-efe09a0b23c5",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "41",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600154103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600154102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600154101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 7,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600154203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600154202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600154201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600154303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600154302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600154301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600154403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600154402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600154401001"
+            }
+          ]
+        },
+        {
+          "size": "45",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600154503001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600154502001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600154501001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "prod-021",
+      "article": "KZ-UX-701",
+      "name": "Кеды базовые Street One",
+      "brand": "Kuzina Sport",
+      "gender": "unisex",
+      "season": "demi-season",
+      "color": "Белый",
+      "material": "Натуральная кожа",
+      "price": 6990,
+      "old_price": 7990,
+      "description": "Минималистичные кожаные кеды на каждый день.",
+      "images": [
+        {
+          "id": "d84a82c4-667e-5f27-8a0c-5509e0b8e65f",
+          "url": "/api/v1/media/d84a82c4-667e-5f27-8a0c-5509e0b8e65f",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "2079d887-1d8c-5d76-a097-4f73b8f59842",
+          "url": "/api/v1/media/2079d887-1d8c-5d76-a097-4f73b8f59842",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 2,
+          "total_free": 1,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600213603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600213602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600213601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600213703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600213702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600213701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600213803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600213802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600213801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600213903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600213902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600213901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600214003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600214002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600214001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 5,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600214103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600214102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600214101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600214203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600214202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600214201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600214303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600214302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600214301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600214403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600214402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600214401001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ]
+    },
+    {
+      "id": "prod-022",
+      "article": "KZ-UX-702",
+      "name": "Кроссовки треккинговые Trail X",
+      "brand": "NordLine",
+      "gender": "unisex",
+      "season": "demi-season",
+      "color": "Графит",
+      "material": "Мембрана / нубук",
+      "price": 10990,
+      "old_price": null,
+      "description": "Водоотталкивающие кроссовки для активных прогулок.",
+      "images": [
+        {
+          "id": "36a1c765-22ee-5523-9ad8-19769b547bb9",
+          "url": "/api/v1/media/36a1c765-22ee-5523-9ad8-19769b547bb9",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "3ef0dab7-eadc-5267-9d41-4aba0481b057",
+          "url": "/api/v1/media/3ef0dab7-eadc-5267-9d41-4aba0481b057",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "37",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600223703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600223702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600223701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600223803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600223802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600223801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600223903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600223902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600223901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600224003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600224002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600224001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 5,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600224103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600224102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600224101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600224203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600224202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600224201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600224303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600224302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600224301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600224403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600224402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600224401001"
+            }
+          ]
+        },
+        {
+          "size": "45",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600224503001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600224502001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600224501001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ]
+    },
+    {
+      "id": "prod-023",
+      "article": "KZ-UX-703",
+      "name": "Кеды летние Canvas Air",
+      "brand": "Kuzina Sport",
+      "gender": "unisex",
+      "season": "summer",
+      "color": "Светло-серый",
+      "material": "Хлопковый канвас / резина",
+      "price": 4490,
+      "old_price": null,
+      "description": "Легкие дышащие кеды для жаркой погоды.",
+      "images": [
+        {
+          "id": "f75eb222-8224-54f9-ad88-5bb1beddb2dd",
+          "url": "/api/v1/media/f75eb222-8224-54f9-ad88-5bb1beddb2dd",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "70607114-c48c-5fae-bf5f-b289e8c56d9b",
+          "url": "/api/v1/media/70607114-c48c-5fae-bf5f-b289e8c56d9b",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600233603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600233602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600233601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600233703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600233702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600233701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600233803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600233802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600233801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 5,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600233903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600233902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600233901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600234003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600234002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600234001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600234103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600234102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600234101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600234203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600234202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600234201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600234303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600234302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600234301001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43"
+      ]
+    },
+    {
+      "id": "prod-024",
+      "article": "KZ-UX-704",
+      "name": "Ботинки зимние Timber Унисекс",
+      "brand": "NordLine",
+      "gender": "unisex",
+      "season": "winter",
+      "color": "Рыжий нубук",
+      "material": "Натуральный нубук / мех",
+      "price": 13490,
+      "old_price": 15490,
+      "description": "Культовый силуэт зимних ботинок с теплым мехом.",
+      "images": [
+        {
+          "id": "388a0b5c-aa15-59f6-8df5-7b1d4e728405",
+          "url": "/api/v1/media/388a0b5c-aa15-59f6-8df5-7b1d4e728405",
+          "is_main": true,
+          "sort_order": 0
+        },
+        {
+          "id": "6308b2be-7aab-5af0-8218-9b89991ddd30",
+          "url": "/api/v1/media/6308b2be-7aab-5af0-8218-9b89991ddd30",
+          "is_main": false,
+          "sort_order": 1
+        }
+      ],
+      "sizes": [
+        {
+          "size": "36",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600243603001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600243602001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600243601001"
+            }
+          ]
+        },
+        {
+          "size": "37",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600243703001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600243702001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600243701001"
+            }
+          ]
+        },
+        {
+          "size": "38",
+          "total_available": 5,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600243803001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 2,
+              "barcode": "4600243802001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 0,
+              "barcode": "4600243801001"
+            }
+          ]
+        },
+        {
+          "size": "39",
+          "total_available": 4,
+          "total_free": 4,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600243903001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600243902001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600243901001"
+            }
+          ]
+        },
+        {
+          "size": "40",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600244003001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600244002001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600244001001"
+            }
+          ]
+        },
+        {
+          "size": "41",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600244103001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600244102001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600244101001"
+            }
+          ]
+        },
+        {
+          "size": "42",
+          "total_available": 5,
+          "total_free": 5,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600244203001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600244202001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600244201001"
+            }
+          ]
+        },
+        {
+          "size": "43",
+          "total_available": 4,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600244303001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600244302001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 2,
+              "qty_free": 1,
+              "barcode": "4600244301001"
+            }
+          ]
+        },
+        {
+          "size": "44",
+          "total_available": 7,
+          "total_free": 7,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600244403001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 1,
+              "qty_free": 1,
+              "barcode": "4600244402001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 3,
+              "qty_free": 3,
+              "barcode": "4600244401001"
+            }
+          ]
+        },
+        {
+          "size": "45",
+          "total_available": 2,
+          "total_free": 2,
+          "stores": [
+            {
+              "store_id": "store-nsk-mega",
+              "store_name": "Кузина - СТЦ МЕГА",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600244503001"
+            },
+            {
+              "store_id": "store-nsk-aura",
+              "store_name": "Кузина - ТРЦ Аура",
+              "qty_available": 2,
+              "qty_free": 2,
+              "barcode": "4600244502001"
+            },
+            {
+              "store_id": "store-nsk-gallery",
+              "store_name": "Кузина - ТЦ Галерея",
+              "qty_available": 0,
+              "qty_free": 0,
+              "barcode": "4600244501001"
+            }
+          ]
+        }
+      ],
+      "available_sizes": [
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ]
+    }
+  ],
+  "total": 24
+}

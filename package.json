@@ -6,6 +6,10 @@
   "scripts": {
     "dev": "vite",
     "dev:http": "vite --mode http",
+    "dev:local": "node mock-server/dev-local.mjs",
+    "dev:local:https": "node mock-server/dev-local.mjs --https",
+    "mock:api": "node mock-server/server.mjs",
+    "mock:export": "node mock-server/export-from-gateway.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",

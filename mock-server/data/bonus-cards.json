@@ -1,0 +1,68 @@
+[
+  {
+    "found": true,
+    "mode": "mock",
+    "query": "KZ-100001",
+    "card_number": "KZ-100001",
+    "barcode": "2900000100001",
+    "phone": "+79131002030",
+    "client_name": "Иванова Анна Сергеевна",
+    "balance": 1450,
+    "tier": "Gold"
+  },
+  {
+    "found": true,
+    "mode": "mock",
+    "query": "KZ-100002",
+    "card_number": "KZ-100002",
+    "barcode": "2900000100002",
+    "phone": "+79131002031",
+    "client_name": "Петров Дмитрий Алексеевич",
+    "balance": 3200,
+    "tier": "Gold"
+  },
+  {
+    "found": true,
+    "mode": "mock",
+    "query": "KZ-100003",
+    "card_number": "KZ-100003",
+    "barcode": "2900000100003",
+    "phone": "+79131002032",
+    "client_name": "Сидорова Елена Викторовна",
+    "balance": 500,
+    "tier": "Silver"
+  },
+  {
+    "found": true,
+    "mode": "mock",
+    "query": "KZ-100004",
+    "card_number": "KZ-100004",
+    "barcode": "2900000100004",
+    "phone": "+79131002033",
+    "client_name": "Козлов Михаил Андреевич",
+    "balance": 0,
+    "tier": "Standard"
+  },
+  {
+    "found": true,
+    "mode": "mock",
+    "query": "KZ-100005",
+    "card_number": "KZ-100005",
+    "barcode": "2900000100005",
+    "phone": "+79131002034",
+    "client_name": "Морозова Ольга Игоревна",
+    "balance": 890,
+    "tier": "Silver"
+  },
+  {
+    "found": true,
+    "mode": "mock",
+    "query": "KZ-100006",
+    "card_number": "KZ-100006",
+    "barcode": "2900000100006",
+    "phone": "+79131002035",
+    "client_name": "Новиков Артем Павлович",
+    "balance": 5120,
+    "tier": "Platinum"
+  }
+]
