@@ -1,0 +1,194 @@
+/* Urbera Minimalist Auth Screen (prefix: kz-auth-) */
+
+.kz-auth-screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #f4f6fa;
+  color: #0f172a;
+}
+
+.kz-auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 8px;
+}
+
+.kz-auth-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.kz-auth-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+.kz-auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  padding: 24px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kz-auth-title {
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 750;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.kz-auth-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 15.5px;
+  font-weight: 600;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.kz-auth-select:focus {
+  border-color: #1e6bf1;
+  background: #ffffff;
+}
+
+/* Non-interactive PIN display — never opens mobile OS keyboard */
+.kz-auth-pin-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.kz-auth-pin-slot {
+  height: 52px;
+  border-radius: 14px;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.kz-auth-pin-slot.is-filled {
+  border-color: #1e6bf1;
+  background: #eff6ff;
+}
+
+.kz-auth-pin-slot.is-active {
+  border-color: #1e6bf1;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(30, 107, 241, 0.14);
+}
+
+.kz-auth-pin-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1557cc;
+}
+
+.kz-auth-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.kz-auth-key {
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 100ms ease, transform 80ms ease;
+}
+
+.kz-auth-key:active {
+  background: #dbeafe;
+  color: #1557cc;
+  transform: scale(0.97);
+}
+
+.kz-auth-key--muted {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.kz-auth-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.kz-auth-submit {
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 14px;
+  background: #1e6bf1;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+
+.kz-auth-submit:hover:not(:disabled) {
+  background: #1557cc;
+}
+
+.kz-auth-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

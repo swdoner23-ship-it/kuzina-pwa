@@ -1,0 +1,1128 @@
+/* Kuzina Scanner Feature — scoped prefix: kz-scan- */
+
+.kz-scan-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px 16px 28px;
+  background: #f4f6fa;
+  color: #0f172a;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.kz-scan-root *,
+.kz-scan-root *::before,
+.kz-scan-root *::after {
+  box-sizing: border-box;
+}
+
+/* Segmented Mode Control */
+.kz-scan-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #e8edf5;
+  border-radius: 16px;
+}
+
+.kz-scan-mode-btn {
+  min-height: 44px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.kz-scan-mode-btn--active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.kz-scan-mode-btn:active {
+  transform: scale(0.98);
+}
+
+/* Camera Viewfinder Card */
+.kz-scan-camera-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kz-scan-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kz-scan-viewport--idle {
+  aspect-ratio: 16 / 8;
+  background: linear-gradient(135deg, #f8fafc 0%, #eef2f9 100%);
+  border: 1.5px dashed #cbd5e1;
+}
+
+.kz-scan-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.kz-scan-video--hidden {
+  display: none;
+}
+
+.kz-scan-idle-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  color: #475569;
+}
+
+.kz-scan-idle-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #e8f0fe;
+  color: #1e6bf1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kz-scan-idle-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.kz-scan-idle-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #64748b;
+  max-width: 280px;
+}
+
+/* Viewfinder overlay */
+.kz-scan-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kz-scan-frame {
+  position: relative;
+  width: 72%;
+  height: 54%;
+  border-radius: 12px;
+  box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.34);
+}
+
+.kz-scan-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: #ffffff;
+  border-style: solid;
+  border-width: 0;
+}
+
+.kz-scan-corner--tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 3.5px;
+  border-left-width: 3.5px;
+  border-top-left-radius: 10px;
+}
+
+.kz-scan-corner--tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 3.5px;
+  border-right-width: 3.5px;
+  border-top-right-radius: 10px;
+}
+
+.kz-scan-corner--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 3.5px;
+  border-left-width: 3.5px;
+  border-bottom-left-radius: 10px;
+}
+
+.kz-scan-corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 3.5px;
+  border-right-width: 3.5px;
+  border-bottom-right-radius: 10px;
+}
+
+.kz-scan-laser {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #1e6bf1, #38bdf8, transparent);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.85);
+  animation: kz-scan-sweep 2s ease-in-out infinite;
+}
+
+@keyframes kz-scan-sweep {
+  0%,
+  100% {
+    top: 14%;
+  }
+  50% {
+    top: 84%;
+  }
+}
+
+.kz-scan-status-pill {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+
+.kz-scan-camera-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.kz-scan-camera-error svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #d97706;
+}
+
+.kz-scan-camera-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+@media (max-width: 420px) {
+  .kz-scan-camera-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kz-scan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.kz-scan-btn:active {
+  transform: scale(0.985);
+}
+
+.kz-scan-btn:disabled,
+.kz-scan-btn--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.kz-scan-btn--primary {
+  background: #1e6bf1;
+  color: #ffffff;
+}
+
+.kz-scan-btn--primary:hover:not(:disabled) {
+  background: #1558d0;
+}
+
+.kz-scan-btn--secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.kz-scan-btn--secondary:hover:not(:disabled) {
+  background: #e2e8f0;
+}
+
+.kz-scan-btn--danger-soft {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.kz-scan-btn--full {
+  width: 100%;
+}
+
+.kz-scan-file-label {
+  position: relative;
+  overflow: hidden;
+}
+
+.kz-scan-file-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Manual Input Card */
+.kz-scan-input-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kz-scan-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.kz-scan-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.kz-scan-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 42px 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.kz-scan-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.kz-scan-input:focus {
+  border-color: #1e6bf1;
+  background: #ffffff;
+}
+
+.kz-scan-clear-btn {
+  position: absolute;
+  right: 4px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.kz-scan-clear-btn:active {
+  background: #e2e8f0;
+}
+
+.kz-scan-submit-btn {
+  min-height: 46px;
+  padding: 0 18px;
+  flex-shrink: 0;
+}
+
+/* Collapsible Examples */
+.kz-scan-examples-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.kz-scan-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kz-scan-chip {
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kz-scan-chip:active {
+  background: #e8f0fe;
+  border-color: #93c5fd;
+  color: #1e6bf1;
+}
+
+.kz-scan-chip-tag {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* Notice banner (photo decode fail / loading) */
+.kz-scan-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.kz-scan-notice--warn {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.kz-scan-notice--info {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+}
+
+.kz-scan-loading-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #475569;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.kz-scan-spin {
+  animation: kz-scan-rotate 0.85s linear infinite;
+}
+
+@keyframes kz-scan-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Result Cards */
+.kz-scan-result-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kz-scan-mismatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.kz-scan-result-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 18px 16px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid #eef2f6;
+}
+
+.kz-scan-result-card--cert {
+  border-color: #bbf7d0;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%);
+}
+
+.kz-scan-result-card--bonus {
+  border-color: #dbeafe;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 40%);
+}
+
+.kz-scan-result-card--error {
+  border-color: #fecaca;
+  background: linear-gradient(180deg, #fef2f2 0%, #ffffff 48%);
+}
+
+.kz-scan-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kz-scan-type-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.kz-scan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.kz-scan-badge--success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.kz-scan-badge--gold {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}
+
+.kz-scan-badge--slate {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.kz-scan-badge--blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.kz-scan-badge--warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.kz-scan-big-value {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.kz-scan-big-value--green {
+  color: #15803d;
+}
+
+.kz-scan-big-unit {
+  font-size: 20px;
+  font-weight: 700;
+  color: #475569;
+  margin-left: 6px;
+}
+
+.kz-scan-client-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.kz-scan-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #eef2f6;
+}
+
+.kz-scan-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef2f6;
+  font-size: 13.5px;
+}
+
+.kz-scan-meta-row:last-child {
+  border-bottom: none;
+}
+
+.kz-scan-meta-key {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.kz-scan-meta-val {
+  color: #0f172a;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.kz-scan-meta-val--strong {
+  font-weight: 700;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.kz-scan-meta-val--price {
+  font-weight: 800;
+  font-size: 15.5px;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.kz-scan-meta-old-price {
+  font-size: 12px;
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.kz-scan-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+}
+
+.kz-scan-zero-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Product Match Card */
+.kz-scan-product-hero {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 230px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.kz-scan-product-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.kz-scan-product-hero-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kz-scan-result-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.kz-scan-result-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+/* History Section */
+.kz-scan-history-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kz-scan-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kz-scan-history-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kz-scan-history-clear {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.kz-scan-history-clear:active {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.kz-scan-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kz-scan-history-item {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #f1f5f9;
+  border-radius: 14px;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease;
+}
+
+.kz-scan-history-item:active {
+  background: #eef2ff;
+}
+
+.kz-scan-history-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kz-scan-history-icon--certificate {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.kz-scan-history-icon--bonus {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.kz-scan-history-icon--product {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.kz-scan-history-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kz-scan-history-main {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kz-scan-history-sub {
+  font-size: 12.5px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Test scan button & hint */
+.kz-scan-btn--test {
+  background: #edf3ff;
+  color: #1557cc;
+  border: 1.5px dashed #60a5fa;
+}
+
+.kz-scan-btn--test:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.kz-scan-test-hint {
+  font-size: 12.5px;
+  color: #1e40af;
+  background: #eff6ff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+/* My store summary box & warehouse x sizes matrix */
+.kz-scan-mystore-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.kz-scan-mystore-box.is-free {
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #86efac;
+}
+
+.kz-scan-mystore-box.is-reserve {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.kz-scan-mystore-box.is-none {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.kz-scan-mystore-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.kz-scan-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.kz-scan-matrix-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.kz-scan-matrix-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kz-scan-wh-card {
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kz-scan-wh-card.is-mine {
+  background: #f7fef9;
+  border: 1.5px solid #22c55e;
+}
+
+.kz-scan-wh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.kz-scan-wh-card.is-mine .kz-scan-wh-head {
+  border-bottom-color: #bbf7d0;
+}
+
+.kz-scan-wh-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 0;
+}
+
+.kz-scan-wh-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.kz-scan-wh-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid #86efac;
+  background: #ecfdf3;
+  color: #15803d;
+  font-size: 11.5px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.kz-scan-wh-meta {
+  font-size: 11.5px;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.kz-scan-size-matrix {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.kz-scan-size-cell {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.kz-scan-size-cell.is-free {
+  background: #dcfce7;
+  color: #14532d;
+  border-color: #86efac;
+}
+
+.kz-scan-size-cell.is-reserve {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.kz-scan-size-cell.is-none {
+  background: #e2e8f0;
+  color: #64748b;
+  border-color: #cbd5e1;
+}
+
+.kz-scan-size-cell.is-scanned {
+  box-shadow: 0 0 0 2px #1e6bf1;
+  border-color: #1e6bf1;
+}
+
+.kz-scan-size-num {
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.kz-scan-size-qty {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.kz-scan-matrix-legend {
+  margin: 0;
+  font-size: 11.5px;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.kz-scan-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kz-scan-btn--fitting-added {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+/* Live detected input type badge */
+.kz-scan-detected-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.kz-scan-detected-pill.is-gift_barcode {
+  background: #ecfdf3;
+  color: #15803d;
+  border-color: #86efac;
+}
+
+.kz-scan-detected-pill.is-bonus_code,
+.kz-scan-detected-pill.is-bonus_barcode {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+.kz-scan-detected-pill.is-shoe_barcode {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: #cbd5e1;
+}
