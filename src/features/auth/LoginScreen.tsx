@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, Delete, Loader2 } from 'lucide-react';
+import { AlertCircle, Boxes, Delete, Loader2 } from 'lucide-react';
 import type { StoreOut } from '../../api/types.ts';
 import {
   ConnectionBadge,
@@ -121,11 +121,12 @@ export function LoginScreen({
   return (
     <div className="kz-auth-screen">
       <header className="kz-auth-header">
-        <img
-          src="/urbera-logo.png"
-          alt="Urbera"
-          className="kz-auth-logo"
-        />
+        <span className="kz-brand-mark kz-brand-mark--auth">
+          <span className="kz-brand-mark__icon" aria-hidden="true">
+            <Boxes size={19} strokeWidth={2.2} />
+          </span>
+          <span className="kz-brand-mark__text">Складариум</span>
+        </span>
         <ConnectionBadge
           state={connectionState}
           checking={checkingConnection}

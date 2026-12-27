@@ -12,7 +12,7 @@ import {
   DEFAULT_TIMEOUT_MS,
   fetchCatalog,
   fetchProductById,
-} from '../../api/kuzinaApi.ts';
+} from '../../api/skladariumApi.ts';
 import { initOfflineCache, loadCatalogCache } from '../../api/offlineCache.ts';
 import type { ProductOut, StoreOut } from '../../api/types.ts';
 import {

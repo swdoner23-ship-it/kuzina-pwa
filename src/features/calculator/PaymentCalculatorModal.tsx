@@ -7,7 +7,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { checkBonusBalance, checkGiftCardNominal } from '../../api/kuzinaApi.ts';
+import { checkBonusBalance, checkGiftCardNominal } from '../../api/skladariumApi.ts';
 import './calculator.css';
 
 export interface CalculatorPrefill {

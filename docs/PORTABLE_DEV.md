@@ -69,4 +69,4 @@ npm run mock:api
 
 ## Работа с Git после распаковки переносимого архива
 
-В полном архиве `kuzina-pwa-portable.zip` сохранена папка `.git` с историей коммитов ветки `main`. После распаковки можно сразу выполнять `git status`, `git log`, `git commit` и `git push -u origin main`.
+В полном архиве `skladarium-portable.zip` сохранена папка `.git` с историей коммитов ветки `main`. После распаковки можно сразу выполнять `git status`, `git log`, `git commit` и `git push -u origin main`.

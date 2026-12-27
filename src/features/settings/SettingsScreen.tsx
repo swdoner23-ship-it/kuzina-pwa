@@ -37,7 +37,7 @@ import {
   fetchAllCatalogForCache,
   fetchStores,
   type GatewayHealthResult,
-} from '../../api/kuzinaApi.ts';
+} from '../../api/skladariumApi.ts';
 import {
   clearOfflineCache,
   getCacheMeta,
@@ -1287,6 +1287,11 @@ export function SettingsScreen({
           </div>
         </div>
       </SettingsAccordion>
+
+      <footer className="kz-set-about">
+        <strong>Складариум</strong>
+        <span>Авторы: Доненко Илья и Gemini</span>
+      </footer>
     </div>
   );
 }

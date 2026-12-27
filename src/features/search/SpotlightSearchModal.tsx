@@ -15,7 +15,7 @@ import { resolveMediaUrl } from '../../api/config.ts';
 import {
   fetchAllCatalogForCache,
   fetchCatalog,
-} from '../../api/kuzinaApi.ts';
+} from '../../api/skladariumApi.ts';
 import { initOfflineCache, loadCatalogCache } from '../../api/offlineCache.ts';
 import type { ProductOut, StoreOut } from '../../api/types.ts';
 import { formatRub, formatSeason, getSortedImages } from '../catalog/catalogLabels.ts';

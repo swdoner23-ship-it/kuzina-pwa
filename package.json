@@ -1,7 +1,9 @@
 {
-  "name": "kuzina-pwa",
+  "name": "skladarium",
+  "description": "Складариум — мобильное веб-приложение (PWA) для работы со складом и торговым залом",
+  "author": "Доненко Илья и Gemini",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

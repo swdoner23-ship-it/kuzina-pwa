@@ -7,7 +7,7 @@ export interface ApiConfig {
   customUrl: string;
 }
 
-const STORAGE_KEY = 'kuzina_api_config_v1';
+const STORAGE_KEY = 'skladarium_api_config_v1';
 
 const DEFAULT_CONFIG: ApiConfig = {
   mode: 'proxy',

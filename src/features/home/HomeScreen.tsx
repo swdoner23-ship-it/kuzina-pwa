@@ -1,5 +1,6 @@
 import {
   Award,
+  Boxes,
   Calculator,
   ChevronRight,
   Database,
@@ -308,13 +309,14 @@ export function HomeScreen({
           className="kz-home-brand"
           role="heading"
           aria-level={1}
-          aria-label="Urbera"
+          aria-label="Складариум"
         >
-          <img
-            src="/urbera-logo.png"
-            alt="Urbera"
-            className="kz-brand-logo kz-brand-logo--home"
-          />
+          <span className="kz-brand-mark kz-brand-mark--header">
+            <span className="kz-brand-mark__icon" aria-hidden="true">
+              <Boxes size={17} strokeWidth={2.2} />
+            </span>
+            <span className="kz-brand-mark__text">Складариум</span>
+          </span>
         </div>
         <div className="kz-home-actions-right">
           <button

@@ -1,11 +1,11 @@
 import { getActiveUserKey } from './authStore.ts';
 
-export const MY_STORE_BASE_KEY = 'urbera_my_store_id_v1';
-export const HOME_LAYOUT_BASE_KEY = 'urbera_home_layout_v3';
-export const UI_CONFIG_BASE_KEY = 'urbera_ui_config_v1';
-export const SYNC_CONFIG_BASE_KEY = 'urbera_1c_sync_config_v1';
-export const FITTING_BASKET_BASE_KEY = 'urbera_fitting_basket_v1';
-export const SCAN_HISTORY_BASE_KEY = 'kuzina_scan_history_v1';
+export const MY_STORE_BASE_KEY = 'skladarium_my_store_id_v1';
+export const HOME_LAYOUT_BASE_KEY = 'skladarium_home_layout_v3';
+export const UI_CONFIG_BASE_KEY = 'skladarium_ui_config_v1';
+export const SYNC_CONFIG_BASE_KEY = 'skladarium_1c_sync_config_v1';
+export const FITTING_BASKET_BASE_KEY = 'skladarium_fitting_basket_v1';
+export const SCAN_HISTORY_BASE_KEY = 'skladarium_scan_history_v1';
 
 export function scopedStorageKey(baseKey: string, userId?: string | null): string {
   const uid = userId !== undefined ? userId : getActiveUserKey();

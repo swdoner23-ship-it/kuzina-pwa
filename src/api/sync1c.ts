@@ -4,7 +4,7 @@ import {
   fetchAllCatalogForCache,
   fetchStores,
   fetchWithTimeout,
-} from './kuzinaApi.ts';
+} from './skladariumApi.ts';
 import { saveCatalogCache, saveStoresCache } from './offlineCache.ts';
 import type { ProductOut, StoreOut } from './types.ts';
 import { SYNC_CONFIG_BASE_KEY, scopedStorageKey } from '../features/auth/userSettings.ts';
@@ -48,8 +48,8 @@ export interface Sync1CRunResult {
 }
 
 const SYNC_CONFIG_STORAGE_KEY = SYNC_CONFIG_BASE_KEY;
-const SYNC_LOG_STORAGE_KEY = 'urbera_1c_sync_log_v1';
-const RUNTIME_TOKEN_SESSION_KEY = 'urbera_1c_runtime_token';
+const SYNC_LOG_STORAGE_KEY = 'skladarium_1c_sync_log_v1';
+const RUNTIME_TOKEN_SESSION_KEY = 'skladarium_1c_runtime_token';
 const MAX_LOG_ENTRIES = 5;
 
 export const DEFAULT_SYNC_1C_CONFIG: Sync1CConfig = {
@@ -63,7 +63,7 @@ export const DEFAULT_SYNC_1C_CONFIG: Sync1CConfig = {
   webServerLogin: '',
   yandexMode: 'public_link',
   yandexPublicUrl: '',
-  yandexFolderPath: '/Urbera/1C_Exchange',
+  yandexFolderPath: '/Skladarium/1C_Exchange',
   yandexFileName: 'catalog.json',
 };
 
@@ -579,7 +579,7 @@ export async function run1CSync(
   }
 
   try {
-    const cleanFolder = cfg.yandexFolderPath.trim() || '/Urbera/1C_Exchange';
+    const cleanFolder = cfg.yandexFolderPath.trim() || '/Skladarium/1C_Exchange';
     const listUrl = `https://cloud-api.yandex.net/v1/disk/resources?path=${encodeURIComponent(cleanFolder)}`;
     const res = await fetchWithTimeout(
       listUrl,

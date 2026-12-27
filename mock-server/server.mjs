@@ -418,6 +418,6 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   console.log(
-    `[mock-api] Urbera local gateway running at http://127.0.0.1:${PORT} (stores=${stores.length}, products=${products.length}, certs=${certificates.length}, bonus=${bonusCards.length}, media=${Object.keys(mediaIndex).length})`,
+    `[mock-api] Складариум local gateway running at http://127.0.0.1:${PORT} (stores=${stores.length}, products=${products.length}, certs=${certificates.length}, bonus=${bonusCards.length}, media=${Object.keys(mediaIndex).length})`,
   );
 });

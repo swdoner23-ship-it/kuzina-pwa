@@ -1,5 +1,5 @@
-const APP_CACHE = 'urbera-shell-v4';
-const API_CACHE = 'urbera-api-v4';
+const APP_CACHE = 'skladarium-shell-v1';
+const API_CACHE = 'skladarium-api-v1';
 
 const APP_SHELL_URLS = [
   '/',
@@ -20,7 +20,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  // Automatically removes legacy urbera-media-* caches (images are session-only)
+  // Automatically removes legacy caches (images are session-only)
   const validCaches = new Set([APP_CACHE, API_CACHE]);
   event.waitUntil(
     caches

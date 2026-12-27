@@ -39,8 +39,8 @@ export const HOME_ITEMS: HomeItemMeta[] = [
 
 const VALID_IDS = new Set<HomeItemId>(HOME_ITEMS.map((i) => i.id));
 const HOME_LAYOUT_STORAGE_KEY = HOME_LAYOUT_BASE_KEY;
-const LEGACY_LAYOUT_V2_KEY = 'urbera_home_layout_v2';
-const LEGACY_WIDGETS_KEY = 'urbera_home_widgets_v1';
+const LEGACY_LAYOUT_V2_KEY = 'skladarium_home_layout_v2';
+const LEGACY_WIDGETS_KEY = 'skladarium_home_widgets_v1';
 
 export const DEFAULT_HOME_LAYOUT: HomeLayoutConfig = {
   enabledItems: ['scanner', 'bonus', 'catalog', 'settings'],

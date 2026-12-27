@@ -5,7 +5,7 @@ import {
   fetchAllCatalogForCache,
   fetchProductById,
   normalizePhoneInput,
-} from '../../api/kuzinaApi.ts';
+} from '../../api/skladariumApi.ts';
 import {
   findProductByBarcode,
   initOfflineCache,

@@ -1,6 +1,8 @@
-# Модель данных и процесс синхронизации с 1С (Urbera PWA)
+# Модель данных и процесс синхронизации с 1С (Складариум PWA)
 
-Документ описывает состав данных, последовательность обмена и отказоустойчивость между **1С:Управление торговлей 11.5**, корпоративным шлюзом **Mobile Gateway** (PostgreSQL 16 + FastAPI) и мобильным приложением продавца **Urbera PWA**.
+Документ описывает состав данных, последовательность обмена и отказоустойчивость между **1С:Управление торговлей 11.5**, корпоративным шлюзом **Mobile Gateway** (PostgreSQL 16 + FastAPI) и мобильным приложением **Складариум PWA**.
+
+Авторы: **Доненко Илья** и **Gemini**.
 
 Все контракты ниже соответствуют схеме `openapi.json` мобильного API-шлюза.
 
@@ -38,7 +40,7 @@ flowchart LR
   OneC["1С УТ 11.5 (План обмена)"]
   GW["Mobile Gateway (FastAPI + PostgreSQL 16)"]
   SW["Service Worker (Медиа-кэш)"]
-  PWA["Urbera PWA (Телефон продавца)"]
+  PWA["Складариум PWA (Телефон продавца)"]
   LS["localStorage (Каталог + магазины)"]
 
   OneC -->|"POST /api/v1/webhooks/1c/sync (дельта каждые 1-5 мин)"| GW
@@ -58,7 +60,7 @@ flowchart LR
 sequenceDiagram
   participant OneC as 1С УТ 11.5
   participant GW as Mobile Gateway (БД)
-  participant PWA as Urbera PWA
+  participant PWA as Складариум PWA
 
   Note over OneC,GW: 1. Инкрементальный дельта-обмен (каждые 1-5 мин)
   OneC->>GW: POST /api/v1/webhooks/1c/sync (batch_id, изменения)

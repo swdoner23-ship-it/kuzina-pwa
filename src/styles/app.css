@@ -801,7 +801,52 @@ button {
   min-width: 60px;
 }
 
-/* Left-corner Urbera brand logo */
+/* Left-corner Складариум brand mark */
+.kz-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--kz-text);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.kz-brand-mark__icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--kz-primary) 0%, var(--kz-primary-active) 100%);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+  flex-shrink: 0;
+}
+
+.kz-brand-mark__text {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.kz-brand-mark--auth .kz-brand-mark__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+
+.kz-brand-mark--auth .kz-brand-mark__text {
+  font-size: 19px;
+}
+
+@media (max-width: 370px) {
+  .kz-brand-mark--header .kz-brand-mark__text {
+    font-size: 15px;
+  }
+}
+
 .kz-home-brand {
   display: inline-flex;
   align-items: center;

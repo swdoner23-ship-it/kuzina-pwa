@@ -289,7 +289,7 @@ export function Sync1CSection({
               className="kz-set-input"
               value={draft.webServerUrl}
               onChange={(e) => updateDraft({ webServerUrl: e.target.value })}
-              placeholder="https://1c.company.local/ut11/hs/urbera"
+              placeholder="https://1c.company.local/ut11/hs/skladarium"
             />
           </div>
 
@@ -435,7 +435,7 @@ export function Sync1CSection({
                   onChange={(e) =>
                     updateDraft({ yandexFolderPath: e.target.value })
                   }
-                  placeholder="/Urbera/1C_Exchange"
+                  placeholder="/Skladarium/1C_Exchange"
                 />
               </div>
               <div className="kz-set-field">
@@ -505,7 +505,7 @@ export function Sync1CSection({
         {schemaOpen && (
           <div className="kz-set-schema-body">
             <div className="kz-set-schema-flow">
-              1С УТ 11.5 → Webhook дельта (batch_id) → Шлюз PostgreSQL → Urbera PWA
+              1С УТ 11.5 → Webhook дельта (batch_id) → Шлюз PostgreSQL → Складариум PWA
             </div>
             <ul className="kz-set-schema-list">
               <li><strong>Магазины</strong> (<code>stores</code>): код, название, адрес, телефон, график</li>

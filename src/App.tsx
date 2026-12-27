@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ShoppingBasket } from 'lucide-react';
+import { Boxes, ShoppingBasket } from 'lucide-react';
 import './styles/tokens.css';
 import './styles/app.css';
 import {
   checkHealth,
   fetchAllCatalogForCache,
   fetchStores,
-} from './api/kuzinaApi.ts';
+} from './api/skladariumApi.ts';
 import {
   getCacheMeta,
   initOfflineCache,
@@ -68,7 +68,7 @@ import {
   type UiConfig,
 } from './features/settings/uiConfig.ts';
 
-const MY_STORE_STORAGE_KEY = 'kuzina_my_store_id_v1';
+const MY_STORE_STORAGE_KEY = 'skladarium_my_store_id_v1';
 const HIGH_LATENCY_MS = 1500;
 
 const SCREEN_TITLES: Record<AppScreen, string> = {
@@ -572,13 +572,14 @@ export default function App() {
           type="button"
           className="kz-header-logo-btn"
           onClick={() => navigate(uiConfig.startScreen)}
-          aria-label="Urbera — на стартовый экран"
+          aria-label="Складариум — на стартовый экран"
         >
-          <img
-            src="/urbera-logo.png"
-            alt="Urbera"
-            className="kz-brand-logo kz-brand-logo--header"
-          />
+          <span className="kz-brand-mark kz-brand-mark--header">
+            <span className="kz-brand-mark__icon" aria-hidden="true">
+              <Boxes size={17} strokeWidth={2.2} />
+            </span>
+            <span className="kz-brand-mark__text">Складариум</span>
+          </span>
         </button>
 
         <h1 className="kz-inner-header__title">{SCREEN_TITLES[screen]}</h1>

@@ -34,8 +34,8 @@ export interface EmployeeRecord {
   isSystemAdmin?: boolean;
 }
 
-export const AUTH_SESSION_KEY = 'urbera_auth_session_v1';
-export const EMPLOYEES_STORAGE_KEY = 'urbera_employees_v1';
+export const AUTH_SESSION_KEY = 'skladarium_auth_session_v1';
+export const EMPLOYEES_STORAGE_KEY = 'skladarium_employees_v1';
 
 export const DEFAULT_ADMIN_EMPLOYEE: EmployeeRecord = {
   id: 'emp-admin',

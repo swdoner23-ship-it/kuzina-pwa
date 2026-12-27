@@ -1,6 +1,6 @@
 import type { ProductOut, StoreOut } from './types.ts';
 
-const DB_NAME = 'urbera_offline_db';
+const DB_NAME = 'skladarium_offline_db';
 const DB_VERSION = 1;
 
 const STORES_STORE = 'stores';
