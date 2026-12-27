@@ -69,7 +69,7 @@ export function ScannerScreen({
   onClearInitialQuery,
 }: ScannerScreenProps) {
   const [inputValue, setInputValue] = useState('');
-  const [cameraActive, setCameraActive] = useState(() => !initialQuery?.trim());
+  const [cameraActive, setCameraActive] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoNotice, setPhotoNotice] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
