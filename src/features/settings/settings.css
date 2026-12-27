@@ -1259,3 +1259,219 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* Admin context target bar & User management */
+.kz-admin-target-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.kz-admin-target-bar.is-editing-other {
+  border-color: var(--kz-primary, #1e6bf1);
+  background: var(--kz-primary-soft, #ebf2fe);
+}
+
+.kz-admin-target-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kz-admin-target-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.kz-admin-target-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kz-admin-target-select {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.kz-admin-target-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kz-admin-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kz-admin-users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kz-admin-user-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.kz-admin-user-card.is-managed {
+  border-color: var(--kz-primary, #1e6bf1);
+  background: var(--kz-primary-soft, #ebf2fe);
+}
+
+.kz-admin-user-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kz-admin-user-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.kz-admin-user-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kz-admin-user-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.kz-admin-role-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.kz-admin-role-badge.is-admin {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.kz-admin-role-badge.is-manager {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.kz-admin-role-badge.is-seller {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.kz-admin-user-meta {
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.kz-admin-pin-eye {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  padding: 2px 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.kz-admin-user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kz-admin-sm-btn {
+  min-height: 36px !important;
+  padding: 0 11px !important;
+  font-size: 12.5px !important;
+  border-radius: 10px !important;
+}
+
+.kz-admin-del-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.kz-admin-del-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.kz-admin-create-box,
+.kz-admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  border-radius: 13px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.kz-admin-form-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.kz-admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}

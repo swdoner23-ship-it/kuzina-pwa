@@ -6,13 +6,15 @@ import {
   type ConnectionState,
 } from '../../components/ConnectionBadge.tsx';
 import {
-  EMPLOYEES,
   authenticateSeller,
+  loadEmployees,
   type AuthSession,
+  type EmployeeRecord,
 } from './authStore.ts';
 import './auth.css';
 
 export interface LoginScreenProps {
+  employees?: EmployeeRecord[];
   stores: StoreOut[];
   connectionState: ConnectionState;
   checkingConnection: boolean;
@@ -24,21 +26,32 @@ const KEYPAD_DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const PIN_LENGTH = 4;
 
 export function LoginScreen({
+  employees: employeesProp,
   stores,
   connectionState,
   checkingConnection,
   onCheckConnection,
   onLogin,
 }: LoginScreenProps) {
+  const employees =
+    employeesProp && employeesProp.length > 0 ? employeesProp : loadEmployees();
   const [selectedEmployeeId, setSelectedEmployeeId] = useState<string>(
-    EMPLOYEES[0].id,
+    () => employees[0].id,
   );
   const [pin, setPin] = useState<string>('');
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const selectedEmployee =
-    EMPLOYEES.find((emp) => emp.id === selectedEmployeeId) ?? EMPLOYEES[0];
+    employees.find((emp) => emp.id === selectedEmployeeId) ?? employees[0];
+
+  useEffect(() => {
+    if (!employees.some((emp) => emp.id === selectedEmployeeId)) {
+      setSelectedEmployeeId(employees[0].id);
+      setPin('');
+      setError(null);
+    }
+  }, [employees, selectedEmployeeId]);
 
   const canSubmit = pin.length === PIN_LENGTH && !submitting;
 
@@ -138,7 +151,7 @@ export function LoginScreen({
               e.currentTarget.blur();
             }}
           >
-            {EMPLOYEES.map((emp) => (
+            {employees.map((emp) => (
               <option key={emp.id} value={emp.id}>
                 {emp.name}
               </option>

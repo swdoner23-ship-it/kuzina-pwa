@@ -15,11 +15,13 @@ import {
   RefreshCw,
   RotateCcw,
   Server,
+  ShieldCheck,
   Smartphone,
   Star,
   Store,
   Trash2,
   UserCheck,
+  Users,
   X,
 } from 'lucide-react';
 import {
@@ -43,9 +45,27 @@ import {
   type CacheMeta,
   type OfflineStorageStats,
 } from '../../api/offlineCache.ts';
-import { getProviderLabel, type Sync1CConfig } from '../../api/sync1c.ts';
+import {
+  DEFAULT_SYNC_1C_CONFIG,
+  getProviderLabel,
+  getSync1CConfig,
+  saveSync1CConfig,
+  type Sync1CConfig,
+} from '../../api/sync1c.ts';
 import type { StoreOut } from '../../api/types.ts';
-import type { AuthSession } from '../auth/authStore.ts';
+import {
+  ROLE_LABELS,
+  isAdminSession,
+  updateEmployee,
+  type AuthSession,
+  type EmployeeRecord,
+} from '../auth/authStore.ts';
+import {
+  loadUserStoreId,
+  resetUserPersonalSettings,
+  saveUserStoreId,
+} from '../auth/userSettings.ts';
+import { AdminUsersSection } from './AdminUsersSection.tsx';
 import { Sync1CSection } from './Sync1CSection.tsx';
 import {
   ACCENT_OPTIONS,
@@ -56,6 +76,8 @@ import {
   NAV_STYLE_OPTIONS,
   START_SCREEN_OPTIONS,
   getNavActionLabel,
+  loadUiConfig,
+  saveUiConfig,
   type NavActionId,
   type UiConfig,
 } from './uiConfig.ts';
@@ -70,6 +92,8 @@ export interface SettingsScreenProps {
   sync1CConfig: Sync1CConfig;
   onChangeSync1CConfig: (next: Sync1CConfig) => void;
   authSession?: AuthSession | null;
+  employees: EmployeeRecord[];
+  onEmployeesChanged: (next: EmployeeRecord[]) => void;
   onResetMySettings?: () => void;
   onLogout?: () => void;
   onStoresUpdated?: (stores: StoreOut[]) => void;
@@ -78,6 +102,7 @@ export interface SettingsScreenProps {
 
 type SettingsSectionId =
   | 'account'
+  | 'users'
   | 'interface'
   | 'store'
   | 'sync1c'
@@ -172,16 +197,108 @@ export function SettingsScreen({
   sync1CConfig,
   onChangeSync1CConfig,
   authSession,
+  employees,
+  onEmployeesChanged,
   onResetMySettings,
   onLogout,
   onStoresUpdated,
   onCacheRefreshed,
 }: SettingsScreenProps) {
+  const isAdmin = isAdminSession(authSession);
+  const isManagerOrAdmin = isAdmin || authSession?.roleKey === 'manager';
+
+  const [managingUserId, setManagingUserId] = useState<string>(
+    () => authSession?.employeeId ?? '',
+  );
+  const effectiveManagingUserId =
+    isAdmin && employees.some((e) => e.id === managingUserId)
+      ? managingUserId
+      : authSession?.employeeId ?? '';
+  const managedEmployee =
+    employees.find((e) => e.id === effectiveManagingUserId) ?? null;
+  const isManagingOther = Boolean(
+    isAdmin &&
+      authSession &&
+      effectiveManagingUserId &&
+      effectiveManagingUserId !== authSession.employeeId,
+  );
+
+  // Isolated draft state when Admin edits another user's personal settings
+  const [otherUiConfig, setOtherUiConfig] = useState<UiConfig>(() =>
+    loadUiConfig(effectiveManagingUserId),
+  );
+  const [otherStoreId, setOtherStoreId] = useState<string>(() =>
+    loadUserStoreId(effectiveManagingUserId) || managedEmployee?.storeId || myStoreId,
+  );
+  const [otherSync1C, setOtherSync1C] = useState<Sync1CConfig>(() =>
+    getSync1CConfig(effectiveManagingUserId),
+  );
+  const [adminNotice, setAdminNotice] = useState<string | null>(null);
+
+  const selectManageUser = (userId: string) => {
+    setManagingUserId(userId);
+    setAdminNotice(null);
+    const targetEmp = employees.find((e) => e.id === userId);
+    if (authSession && userId !== authSession.employeeId) {
+      setOtherUiConfig(loadUiConfig(userId));
+      setOtherStoreId(loadUserStoreId(userId) || targetEmp?.storeId || myStoreId);
+      setOtherSync1C(getSync1CConfig(userId));
+      if (targetEmp) {
+        setAdminNotice(`Выбраны настройки пользователя «${targetEmp.name}».`);
+      }
+    }
+  };
+
+  const targetUiConfig = isManagingOther ? otherUiConfig : uiConfig;
+  const targetStoreId = isManagingOther ? otherStoreId : myStoreId;
+  const targetSync1CConfig = isManagingOther ? otherSync1C : sync1CConfig;
+
+  const updateTargetUiConfig = (next: UiConfig) => {
+    if (isManagingOther) {
+      setOtherUiConfig(saveUiConfig(next, effectiveManagingUserId));
+    } else {
+      onChangeUiConfig(next);
+    }
+  };
+
+  const updateTargetStoreId = (storeId: string) => {
+    if (isManagingOther) {
+      setOtherStoreId(storeId);
+      saveUserStoreId(effectiveManagingUserId, storeId);
+      const updated = updateEmployee(effectiveManagingUserId, { storeId });
+      if (updated.ok) {
+        onEmployeesChanged(updated.employees);
+      }
+    } else {
+      onChangeMyStore(storeId);
+    }
+  };
+
+  const updateTargetSync1C = (next: Sync1CConfig) => {
+    if (isManagingOther) {
+      setOtherSync1C(saveSync1CConfig(next, effectiveManagingUserId));
+    } else {
+      onChangeSync1CConfig(next);
+    }
+  };
+
+  const handleResetTargetUser = () => {
+    if (!isManagingOther || !managedEmployee) return;
+    resetUserPersonalSettings(effectiveManagingUserId);
+    const defaultStore = managedEmployee.storeId || stores[0]?.id || myStoreId;
+    saveUserStoreId(effectiveManagingUserId, defaultStore);
+    setOtherUiConfig({ ...DEFAULT_UI_CONFIG, navItems: [...DEFAULT_UI_CONFIG.navItems] });
+    setOtherStoreId(defaultStore);
+    setOtherSync1C({ ...DEFAULT_SYNC_1C_CONFIG });
+    setAdminNotice(`Настройки «${managedEmployee.name}» сброшены к значениям по умолчанию.`);
+  };
+
   // All sections start COLLAPSED by default
   const [openSections, setOpenSections] = useState<
     Record<SettingsSectionId, boolean>
   >({
     account: false,
+    users: false,
     interface: false,
     store: false,
     sync1c: false,
@@ -209,25 +326,25 @@ export function SettingsScreen({
 
   const moveNavItem = (index: number, delta: -1 | 1) => {
     const target = index + delta;
-    if (target < 0 || target >= uiConfig.navItems.length) return;
-    const nextItems = [...uiConfig.navItems];
+    if (target < 0 || target >= targetUiConfig.navItems.length) return;
+    const nextItems = [...targetUiConfig.navItems];
     const [moved] = nextItems.splice(index, 1);
     nextItems.splice(target, 0, moved);
-    onChangeUiConfig({ ...uiConfig, navItems: nextItems });
+    updateTargetUiConfig({ ...targetUiConfig, navItems: nextItems });
   };
 
   const removeNavItem = (id: NavActionId) => {
     if (id === 'settings') return;
-    if (uiConfig.navItems.length <= 3) {
+    if (targetUiConfig.navItems.length <= 3) {
       setLayoutNotice({ kind: 'info', text: 'В нижней панели должно быть минимум 3 кнопки.' });
       return;
     }
-    const nextItems = uiConfig.navItems.filter((item) => item !== id);
-    const nextPrimary = nextItems.includes(uiConfig.primaryNavItem)
-      ? uiConfig.primaryNavItem
+    const nextItems = targetUiConfig.navItems.filter((item) => item !== id);
+    const nextPrimary = nextItems.includes(targetUiConfig.primaryNavItem)
+      ? targetUiConfig.primaryNavItem
       : nextItems[Math.floor(nextItems.length / 2)];
-    onChangeUiConfig({
-      ...uiConfig,
+    updateTargetUiConfig({
+      ...targetUiConfig,
       navItems: nextItems,
       primaryNavItem: nextPrimary,
     });
@@ -235,20 +352,20 @@ export function SettingsScreen({
   };
 
   const addNavItem = (id: NavActionId) => {
-    if (uiConfig.navItems.includes(id)) return;
-    if (uiConfig.navItems.length >= 5) {
+    if (targetUiConfig.navItems.includes(id)) return;
+    if (targetUiConfig.navItems.length >= 5) {
       setLayoutNotice({ kind: 'info', text: 'Максимум 5 кнопок. Сначала уберите одну лишнюю.' });
       return;
     }
-    onChangeUiConfig({
-      ...uiConfig,
-      navItems: [...uiConfig.navItems, id],
+    updateTargetUiConfig({
+      ...targetUiConfig,
+      navItems: [...targetUiConfig.navItems, id],
     });
     setLayoutNotice({ kind: 'success', text: `«${getNavActionLabel(id)}» добавлена в панель.` });
   };
 
   const inactiveNavActions = NAV_ACTION_CATALOG.filter(
-    (item) => !uiConfig.navItems.includes(item.id),
+    (item) => !targetUiConfig.navItems.includes(item.id),
   );
 
   const initialCfg = getApiConfig();
@@ -279,7 +396,7 @@ export function SettingsScreen({
 
   const activeStores = stores.filter((s) => s.is_active !== false);
   const currentStore =
-    activeStores.find((s) => s.id === myStoreId) ?? activeStores[0] ?? null;
+    activeStores.find((s) => s.id === targetStoreId) ?? activeStores[0] ?? null;
 
   const handleApplyConfig = () => {
     const trimmed = customUrl.trim();
@@ -387,12 +504,79 @@ export function SettingsScreen({
 
   return (
     <div className="kz-set-screen">
+      {/* Admin target-user context bar */}
+      {isAdmin && authSession && (
+        <div
+          className={`kz-admin-target-bar${isManagingOther ? ' is-editing-other' : ''}`}
+          data-admin-target-bar
+        >
+          <div className="kz-admin-target-top">
+            <span className="kz-admin-target-title">
+              <ShieldCheck size={16} aria-hidden="true" />
+              <span>
+                {isManagingOther && managedEmployee
+                  ? `Режим админа: настройки «${managedEmployee.name}»`
+                  : 'Режим администратора (полный доступ)'}
+              </span>
+            </span>
+            {isManagingOther && (
+              <span className="kz-admin-role-badge is-admin">Чужой профиль</span>
+            )}
+          </div>
+
+          <div className="kz-admin-target-row">
+            <select
+              className="kz-admin-target-select"
+              aria-label="Чьи настройки редактировать"
+              data-admin-target-select
+              value={effectiveManagingUserId}
+              onChange={(e) => selectManageUser(e.target.value)}
+            >
+              {employees.map((emp) => (
+                <option key={emp.id} value={emp.id}>
+                  {emp.id === authSession.employeeId
+                    ? `${emp.name} (вы)`
+                    : `${emp.name} · ${ROLE_LABELS[emp.roleKey]}`}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {isManagingOther && managedEmployee && (
+            <div className="kz-admin-target-actions">
+              <button
+                type="button"
+                className="kz-set-btn kz-admin-sm-btn"
+                onClick={() => selectManageUser(authSession.employeeId)}
+              >
+                К своим настройкам
+              </button>
+              <button
+                type="button"
+                className="kz-set-btn is-danger kz-admin-sm-btn"
+                onClick={handleResetTargetUser}
+              >
+                <RotateCcw size={14} aria-hidden="true" />
+                <span>Сбросить настройки профиля</span>
+              </button>
+            </div>
+          )}
+
+          {adminNotice && (
+            <div className="kz-set-status is-info" role="status">
+              <AlertCircle size={15} aria-hidden="true" />
+              <span>{adminNotice}</span>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* 0. Active seller account & shift logout */}
       {authSession && (
         <SettingsAccordion
           id="account"
           title="Сотрудник и смена"
-          subtitle={`${authSession.employeeName} · ${authSession.authMode === 'api' ? 'Сервер' : 'Локальная смена'}`}
+          subtitle={`${authSession.employeeName} · ${ROLE_LABELS[authSession.roleKey]}`}
           icon={<UserCheck size={19} />}
           open={openSections.account}
           onToggle={toggleSection}
@@ -471,18 +655,51 @@ export function SettingsScreen({
         </SettingsAccordion>
       )}
 
+      {/* 0b. Admin-only: Users & Roles management */}
+      {isAdmin && authSession && (
+        <SettingsAccordion
+          id="users"
+          title="Пользователи и роли"
+          subtitle={`Сотрудников: ${employees.length} · Создание, удаление, доступ ко всем профилям`}
+          icon={<Users size={19} />}
+          open={openSections.users}
+          onToggle={toggleSection}
+        >
+          <AdminUsersSection
+            employees={employees}
+            stores={activeStores}
+            activeAdminId={authSession.employeeId}
+            managingUserId={effectiveManagingUserId}
+            onSelectManageUser={(id) => {
+              selectManageUser(id);
+              setOpenSections((prev) => ({ ...prev, interface: true }));
+            }}
+            onEmployeesChanged={onEmployeesChanged}
+          />
+        </SettingsAccordion>
+      )}
+
       {/* 1. Interface & Button Variations editor */}
       <SettingsAccordion
         id="interface"
         title="Интерфейс и кнопки"
-        subtitle={`Стиль: ${BUTTON_STYLE_OPTIONS.find((s) => s.id === uiConfig.buttonStyle)?.label ?? 'Классический'} · Кнопок: ${uiConfig.navItems.length}`}
+        subtitle={`Стиль: ${BUTTON_STYLE_OPTIONS.find((s) => s.id === targetUiConfig.buttonStyle)?.label ?? 'Классический'} · Кнопок: ${targetUiConfig.navItems.length}${isManagingOther && managedEmployee ? ` (${managedEmployee.name})` : ''}`}
         icon={<LayoutGrid size={19} />}
         open={openSections.interface}
         onToggle={toggleSection}
       >
         <p className="kz-set-card-desc">
-          Настройте вид кнопок, акцентный цвет и состав нижней панели — изменения
-          сохраняются персонально для вашего профиля.
+          {isManagingOther && managedEmployee ? (
+            <>
+              Редактируется оформление профиля <strong>{managedEmployee.name}</strong>.
+              Изменения применятся при входе этого пользователя.
+            </>
+          ) : (
+            <>
+              Настройте вид кнопок, акцентный цвет и состав нижней панели —
+              изменения сохраняются персонально для вашего профиля.
+            </>
+          )}
         </p>
 
         <div className="kz-ui-group">
@@ -492,9 +709,9 @@ export function SettingsScreen({
               <button
                 key={opt.id}
                 type="button"
-                className={`kz-ui-style-card${uiConfig.buttonStyle === opt.id ? ' is-selected' : ''}`}
+                className={`kz-ui-style-card${targetUiConfig.buttonStyle === opt.id ? ' is-selected' : ''}`}
                 data-btn-style-opt={opt.id}
-                onClick={() => onChangeUiConfig({ ...uiConfig, buttonStyle: opt.id })}
+                onClick={() => updateTargetUiConfig({ ...targetUiConfig, buttonStyle: opt.id })}
               >
                 <span
                   className="kz-ui-style-preview"
@@ -518,8 +735,8 @@ export function SettingsScreen({
               <button
                 key={opt.id}
                 type="button"
-                className={`kz-ui-seg-btn${uiConfig.buttonSize === opt.id ? ' is-selected' : ''}`}
-                onClick={() => onChangeUiConfig({ ...uiConfig, buttonSize: opt.id })}
+                className={`kz-ui-seg-btn${targetUiConfig.buttonSize === opt.id ? ' is-selected' : ''}`}
+                onClick={() => updateTargetUiConfig({ ...targetUiConfig, buttonSize: opt.id })}
               >
                 {opt.label}
               </button>
@@ -534,9 +751,9 @@ export function SettingsScreen({
               <button
                 key={opt.id}
                 type="button"
-                className={`kz-ui-accent-btn${uiConfig.accent === opt.id ? ' is-selected' : ''}`}
+                className={`kz-ui-accent-btn${targetUiConfig.accent === opt.id ? ' is-selected' : ''}`}
                 data-accent-opt={opt.id}
-                onClick={() => onChangeUiConfig({ ...uiConfig, accent: opt.id })}
+                onClick={() => updateTargetUiConfig({ ...targetUiConfig, accent: opt.id })}
               >
                 <span
                   className="kz-ui-accent-dot"
@@ -556,9 +773,9 @@ export function SettingsScreen({
               <button
                 key={opt.id}
                 type="button"
-                className={`kz-ui-seg-btn${uiConfig.navStyle === opt.id ? ' is-selected' : ''}`}
+                className={`kz-ui-seg-btn${targetUiConfig.navStyle === opt.id ? ' is-selected' : ''}`}
                 data-nav-style-opt={opt.id}
-                onClick={() => onChangeUiConfig({ ...uiConfig, navStyle: opt.id })}
+                onClick={() => updateTargetUiConfig({ ...targetUiConfig, navStyle: opt.id })}
               >
                 {opt.label}
               </button>
@@ -569,11 +786,11 @@ export function SettingsScreen({
         <div className="kz-ui-group">
           <div className="kz-ui-label">
             <span>Кнопки нижней панели</span>
-            <span className="kz-ui-label-hint">{uiConfig.navItems.length} из 5</span>
+            <span className="kz-ui-label-hint">{targetUiConfig.navItems.length} из 5</span>
           </div>
           <div className="kz-ui-nav-list">
-            {uiConfig.navItems.map((id, idx) => {
-              const isPrimary = uiConfig.primaryNavItem === id;
+            {targetUiConfig.navItems.map((id, idx) => {
+              const isPrimary = targetUiConfig.primaryNavItem === id;
               const isLocked = id === 'settings';
               return (
                 <div
@@ -582,7 +799,7 @@ export function SettingsScreen({
                 >
                   <span className="kz-ui-nav-name">
                     <span>{getNavActionLabel(id)}</span>
-                    {isPrimary && uiConfig.navStyle === 'bump' && (
+                    {isPrimary && targetUiConfig.navStyle === 'bump' && (
                       <span className="kz-ui-nav-badge">Главная</span>
                     )}
                     {isLocked && (
@@ -603,7 +820,7 @@ export function SettingsScreen({
                       type="button"
                       className="kz-ui-mini-btn"
                       onClick={() => moveNavItem(idx, 1)}
-                      disabled={idx === uiConfig.navItems.length - 1}
+                      disabled={idx === targetUiConfig.navItems.length - 1}
                       aria-label={`Сдвинуть «${getNavActionLabel(id)}» правее`}
                     >
                       <ArrowRight size={14} aria-hidden="true" />
@@ -612,7 +829,7 @@ export function SettingsScreen({
                       type="button"
                       className={`kz-ui-mini-btn${isPrimary ? ' is-active' : ''}`}
                       onClick={() => {
-                        onChangeUiConfig({ ...uiConfig, primaryNavItem: id });
+                        updateTargetUiConfig({ ...targetUiConfig, primaryNavItem: id });
                         setLayoutNotice({
                           kind: 'success',
                           text: `«${getNavActionLabel(id)}» выделена главной кнопкой.`,
@@ -647,7 +864,7 @@ export function SettingsScreen({
                   key={item.id}
                   type="button"
                   className="kz-ui-add-chip"
-                  disabled={uiConfig.navItems.length >= 5}
+                  disabled={targetUiConfig.navItems.length >= 5}
                   onClick={() => addNavItem(item.id)}
                 >
                   <Plus size={13} aria-hidden="true" />
@@ -665,8 +882,8 @@ export function SettingsScreen({
               <button
                 key={opt.id}
                 type="button"
-                className={`kz-ui-seg-btn${uiConfig.startScreen === opt.id ? ' is-selected' : ''}`}
-                onClick={() => onChangeUiConfig({ ...uiConfig, startScreen: opt.id })}
+                className={`kz-ui-seg-btn${targetUiConfig.startScreen === opt.id ? ' is-selected' : ''}`}
+                onClick={() => updateTargetUiConfig({ ...targetUiConfig, startScreen: opt.id })}
               >
                 {opt.label}
               </button>
@@ -678,7 +895,7 @@ export function SettingsScreen({
           type="button"
           className="kz-set-btn is-full"
           onClick={() => {
-            onChangeUiConfig({
+            updateTargetUiConfig({
               ...DEFAULT_UI_CONFIG,
               navItems: [...DEFAULT_UI_CONFIG.navItems],
             });
@@ -704,10 +921,11 @@ export function SettingsScreen({
         ) : null}
       </SettingsAccordion>
 
-      {/* 2. My Store */}
+      {/* 2. My Store (Admin & Manager) */}
+      {isManagerOrAdmin && (
       <SettingsAccordion
         id="store"
-        title="Мой магазин"
+        title={isManagingOther && managedEmployee ? `Магазин (${managedEmployee.name})` : 'Мой магазин'}
         subtitle={currentStore?.name ?? 'Магазин не выбран'}
         icon={<Store size={19} />}
         open={openSections.store}
@@ -760,7 +978,7 @@ export function SettingsScreen({
         ) : (
           <div className="kz-set-store-list" role="radiogroup">
             {activeStores.map((store) => {
-              const isSelected = store.id === myStoreId;
+              const isSelected = store.id === targetStoreId;
               return (
                 <button
                   key={store.id}
@@ -770,7 +988,7 @@ export function SettingsScreen({
                   className={`kz-set-store-option${
                     isSelected ? ' is-selected' : ''
                   }`}
-                  onClick={() => onChangeMyStore(store.id)}
+                  onClick={() => updateTargetStoreId(store.id)}
                 >
                   <span className="kz-set-radio" aria-hidden="true">
                     {isSelected && <span className="kz-set-radio-dot" />}
@@ -792,20 +1010,22 @@ export function SettingsScreen({
           </div>
         )}
       </SettingsAccordion>
+      )}
 
-      {/* 3. 1C Synchronization */}
+      {/* 3. 1C Synchronization (Admin only) */}
+      {isAdmin && (
       <SettingsAccordion
         id="sync1c"
         title="Синхронизация с 1С"
-        subtitle={getProviderLabel(sync1CConfig.provider)}
+        subtitle={`${getProviderLabel(targetSync1CConfig.provider)}${isManagingOther && managedEmployee ? ` (${managedEmployee.name})` : ''}`}
         icon={<ArrowLeftRight size={19} />}
         open={openSections.sync1c}
         onToggle={toggleSection}
       >
         <Sync1CSection
           embedded
-          config={sync1CConfig}
-          onSaveConfig={onChangeSync1CConfig}
+          config={targetSync1CConfig}
+          onSaveConfig={updateTargetSync1C}
           onStoresUpdated={onStoresUpdated}
           onCacheRefreshed={() => {
             setCacheMeta(getCacheMeta());
@@ -813,8 +1033,10 @@ export function SettingsScreen({
           }}
         />
       </SettingsAccordion>
+      )}
 
-      {/* 4. Server & connection */}
+      {/* 4. Server & connection (Admin only) */}
+      {isAdmin && (
       <SettingsAccordion
         id="server"
         title="Сервер и подключение"
@@ -927,6 +1149,7 @@ export function SettingsScreen({
           </div>
         )}
       </SettingsAccordion>
+      )}
 
       {/* 5. Offline cache (text-only IndexedDB) */}
       <SettingsAccordion

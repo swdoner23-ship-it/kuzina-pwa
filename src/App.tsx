@@ -30,8 +30,10 @@ import {
   clearAuthSession,
   getEmployeeById,
   loadAuthSession,
+  loadEmployees,
   saveAuthSession,
   type AuthSession,
+  type EmployeeRecord,
 } from './features/auth/authStore.ts';
 import {
   loadUserStoreId,
@@ -95,6 +97,9 @@ function saveStoredStoreId(storeId: string): void {
 export default function App() {
   const [authSession, setAuthSession] = useState<AuthSession | null>(() =>
     loadAuthSession(),
+  );
+  const [employees, setEmployees] = useState<EmployeeRecord[]>(() =>
+    loadEmployees(),
   );
   const initialUserId = authSession?.employeeId ?? null;
   const [uiConfig, setUiConfig] = useState<UiConfig>(() => loadUiConfig(initialUserId));
@@ -354,6 +359,7 @@ export default function App() {
       }
 
       const nextUi = loadUiConfig(uid);
+      setEmployees(loadEmployees());
       setAuthSession(resolvedSession);
       setUiConfig(nextUi);
       setSync1CConfig(getSync1CConfig(uid));
@@ -362,6 +368,34 @@ export default function App() {
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
     [stores],
+  );
+
+  const handleEmployeesChanged = useCallback(
+    (nextEmployees: EmployeeRecord[]) => {
+      setEmployees(nextEmployees);
+      setAuthSession((prev) => {
+        if (!prev) return prev;
+        const matched = nextEmployees.find((e) => e.id === prev.employeeId);
+        if (!matched) return prev;
+        const matchedStore = stores.find((s) => s.id === matched.storeId);
+        const updated: AuthSession = {
+          ...prev,
+          employeeName: matched.name,
+          employeeCode: matched.code,
+          roleKey: matched.roleKey,
+          role: matched.role,
+          storeId: matched.storeId,
+          storeName: matchedStore?.name ?? prev.storeName,
+        };
+        if (matched.storeId && matched.storeId !== myStoreId) {
+          saveStoredStoreId(matched.storeId);
+          setMyStoreId(matched.storeId);
+        }
+        saveAuthSession(updated);
+        return updated;
+      });
+    },
+    [stores, myStoreId],
   );
 
   const handleResetMySettings = useCallback(() => {
@@ -518,6 +552,7 @@ export default function App() {
     return (
       <div className="kz-shell">
         <LoginScreen
+          employees={employees}
           stores={stores}
           connectionState={connectionState}
           checkingConnection={checkingConnection}
@@ -620,6 +655,8 @@ export default function App() {
             sync1CConfig={sync1CConfig}
             onChangeSync1CConfig={handleChangeSync1CConfig}
             authSession={authSession}
+            employees={employees}
+            onEmployeesChanged={handleEmployeesChanged}
             onResetMySettings={handleResetMySettings}
             onLogout={handleLogout}
             onStoresUpdated={handleStoresUpdated}
