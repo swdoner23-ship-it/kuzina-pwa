@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ShoppingBasket } from 'lucide-react';
+import { ShoppingBasket } from 'lucide-react';
 import './styles/tokens.css';
 import './styles/app.css';
 import {
@@ -15,7 +15,6 @@ import {
 } from './api/offlineCache.ts';
 import {
   DEFAULT_SYNC_1C_CONFIG,
-  getProviderLabel,
   getSync1CConfig,
   saveSync1CConfig,
   type Sync1CConfig,
@@ -56,25 +55,21 @@ import {
   toggleFittingPicked,
   type FittingItem,
 } from './features/fitting/fittingStore.ts';
-import { HomeScreen } from './features/home/HomeScreen.tsx';
-import {
-  DEFAULT_HOME_LAYOUT,
-  loadHomeLayout,
-  saveHomeLayout,
-  type HomeLayoutConfig,
-} from './features/home/homeWidgetsConfig.ts';
 import { ScannerScreen } from './features/scanner/ScannerScreen.tsx';
-import {
-  loadScanHistory,
-  type HistoryItem,
-} from './features/scanner/smartLookup.ts';
 import { SpotlightSearchModal } from './features/search/SpotlightSearchModal.tsx';
 import { SettingsScreen } from './features/settings/SettingsScreen.tsx';
+import {
+  DEFAULT_UI_CONFIG,
+  applyUiConfigToDocument,
+  loadUiConfig,
+  saveUiConfig,
+  type UiConfig,
+} from './features/settings/uiConfig.ts';
 
 const MY_STORE_STORAGE_KEY = 'kuzina_my_store_id_v1';
 const HIGH_LATENCY_MS = 1500;
 
-const SCREEN_TITLES: Record<Exclude<AppScreen, 'home'>, string> = {
+const SCREEN_TITLES: Record<AppScreen, string> = {
   scanner: 'Сканер',
   bonus: 'Бонусы',
   catalog: 'Товары',
@@ -102,7 +97,8 @@ export default function App() {
     loadAuthSession(),
   );
   const initialUserId = authSession?.employeeId ?? null;
-  const [screen, setScreen] = useState<AppScreen>('home');
+  const [uiConfig, setUiConfig] = useState<UiConfig>(() => loadUiConfig(initialUserId));
+  const [screen, setScreen] = useState<AppScreen>(() => loadUiConfig(initialUserId).startScreen);
   const [stores, setStores] = useState<StoreOut[]>([]);
   const [myStoreId, setMyStoreId] = useState<string>(() => {
     if (initialUserId) {
@@ -111,17 +107,14 @@ export default function App() {
     return readStoredStoreId();
   });
 
-  const [homeLayout, setHomeLayout] = useState<HomeLayoutConfig>(() =>
-    loadHomeLayout(initialUserId),
-  );
   const [sync1CConfig, setSync1CConfig] = useState<Sync1CConfig>(() =>
     getSync1CConfig(initialUserId),
   );
   const [cacheMeta, setCacheMeta] = useState<CacheMeta>(() => getCacheMeta());
-  const [recentHistory, setRecentHistory] = useState<HistoryItem[]>(() =>
-    loadScanHistory(initialUserId),
-  );
-  const [refreshingCache, setRefreshingCache] = useState<boolean>(false);
+
+  useEffect(() => {
+    applyUiConfigToDocument(uiConfig);
+  }, [uiConfig]);
 
   const [browserOnline, setBrowserOnline] = useState<boolean>(() =>
     typeof navigator !== 'undefined' ? navigator.onLine : true,
@@ -260,33 +253,6 @@ export default function App() {
     }
   }, [syncStores, probeHealth]);
 
-  const handleRefreshCache = useCallback(async () => {
-    setRefreshingCache(true);
-    try {
-      const [storesRes] = await Promise.all([
-        fetchStores(),
-        fetchAllCatalogForCache(),
-        probeHealth(),
-      ]);
-      if (!mountedRef.current) return;
-      setStores(storesRes.data);
-      setFromCache(storesRes.fromCache);
-      setApiOnline(!storesRes.fromCache);
-      setCacheMeta(getCacheMeta());
-      if (!storesRes.fromCache) {
-        setReloadToken((n) => n + 1);
-      }
-    } catch {
-      if (mountedRef.current) {
-        setApiOnline(false);
-      }
-    } finally {
-      if (mountedRef.current) {
-        setRefreshingCache(false);
-      }
-    }
-  }, [probeHealth]);
-
   // Silent background auto-sync when gateway webhook provider & interval are enabled
   useEffect(() => {
     if (sync1CConfig.provider !== 'gateway_webhook' || sync1CConfig.autoIntervalMin <= 0) {
@@ -331,16 +297,8 @@ export default function App() {
 
   const isOffline = connectionState === 'offline';
 
-  const currentStore = useMemo(
-    () => stores.find((s) => s.id === myStoreId) ?? stores[0],
-    [stores, myStoreId],
-  );
-
   const navigate = useCallback((next: AppScreen) => {
-    if (next === 'home') {
-      setRecentHistory(loadScanHistory());
-      setCacheMeta(getCacheMeta());
-    }
+    setCacheMeta(getCacheMeta());
     setScreen(next);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
@@ -395,12 +353,12 @@ export default function App() {
         setMyStoreId(effectiveStoreId);
       }
 
+      const nextUi = loadUiConfig(uid);
       setAuthSession(resolvedSession);
-      setHomeLayout(loadHomeLayout(uid));
+      setUiConfig(nextUi);
       setSync1CConfig(getSync1CConfig(uid));
       setFittingItems(loadFittingBasket(uid));
-      setRecentHistory(loadScanHistory(uid));
-      setScreen('home');
+      setScreen(nextUi.startScreen);
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
     [stores],
@@ -428,30 +386,25 @@ export default function App() {
     };
     saveAuthSession(updatedSession);
     setAuthSession(updatedSession);
-    setHomeLayout({
-      enabledItems: [...DEFAULT_HOME_LAYOUT.enabledItems],
-      primaryItem: DEFAULT_HOME_LAYOUT.primaryItem,
-    });
+    setUiConfig({ ...DEFAULT_UI_CONFIG, navItems: [...DEFAULT_UI_CONFIG.navItems] });
     setSync1CConfig({ ...DEFAULT_SYNC_1C_CONFIG });
     setFittingItems([]);
-    setRecentHistory([]);
   }, [authSession, stores]);
 
   const handleLogout = useCallback(() => {
     clearAuthSession();
     setAuthSession(null);
     setFittingItems([]);
-    setRecentHistory([]);
     setSearchOpen(false);
     setFittingOpen(false);
     setCalcOpen(false);
-    setScreen('home');
+    setScreen('scanner');
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  const handleChangeHomeLayout = useCallback(
-    (next: HomeLayoutConfig) => {
-      setHomeLayout(saveHomeLayout(next, authSession?.employeeId));
+  const handleChangeUiConfig = useCallback(
+    (next: UiConfig) => {
+      setUiConfig(saveUiConfig(next, authSession?.employeeId));
     },
     [authSession?.employeeId],
   );
@@ -492,7 +445,6 @@ export default function App() {
     if (online) {
       setFromCache(false);
     }
-    setRecentHistory(loadScanHistory());
   }, []);
 
   const handleCatalogNetwork = useCallback((online: boolean, cached: boolean) => {
@@ -580,31 +532,33 @@ export default function App() {
 
   return (
     <div className="kz-shell">
-      {screen !== 'home' && (
-        <header className="kz-inner-header">
-          <button
-            type="button"
-            className="kz-back-btn"
-            onClick={() => navigate('home')}
-            aria-label="Назад на главную"
-          >
-            <ChevronLeft size={22} strokeWidth={2.3} aria-hidden="true" />
-            <span>Назад</span>
-          </button>
+      <header className="kz-inner-header">
+        <button
+          type="button"
+          className="kz-header-logo-btn"
+          onClick={() => navigate(uiConfig.startScreen)}
+          aria-label="Urbera — на стартовый экран"
+        >
+          <img
+            src="/urbera-logo.png"
+            alt="Urbera"
+            className="kz-brand-logo kz-brand-logo--header"
+          />
+        </button>
 
-          <h1 className="kz-inner-header__title">{SCREEN_TITLES[screen]}</h1>
+        <h1 className="kz-inner-header__title">{SCREEN_TITLES[screen]}</h1>
 
-          <div className="kz-inner-header__status">
-            <ConnectionBadge
-              state={connectionState}
-              checking={checkingConnection}
-              onClick={() => {
-                void probeHealth();
-              }}
-            />
-          </div>
-        </header>
-      )}
+        <div className="kz-inner-header__status">
+          <ConnectionBadge
+            state={connectionState}
+            checking={checkingConnection}
+            userName={authSession.employeeName}
+            onClick={() => {
+              void probeHealth();
+            }}
+          />
+        </div>
+      </header>
 
       <OfflineBanner
         isOffline={isOffline}
@@ -612,40 +566,11 @@ export default function App() {
           void handleRetry();
         }}
         retrying={retrying}
-        topOffsetForHome={screen === 'home'}
+        topOffsetForHome={false}
         cacheUpdatedAt={cacheMeta.updatedAt}
       />
 
-      <div
-        className={`kz-shell-body${screen !== 'home' ? ' kz-shell-body--with-nav' : ''}`}
-      >
-        {screen === 'home' && (
-          <HomeScreen
-            connectionState={connectionState}
-            checkingConnection={checkingConnection}
-            onCheckConnection={() => {
-              void handleRetry();
-            }}
-            hasBanner={isOffline}
-            homeLayout={homeLayout}
-            currentStore={currentStore}
-            cacheMeta={cacheMeta}
-            syncProviderLabel={getProviderLabel(sync1CConfig.provider)}
-            recentHistory={recentHistory}
-            onOpenScanner={() => handleOpenScannerWithQuery()}
-            onOpenScannerWithQuery={handleOpenScannerWithQuery}
-            onOpenBonus={() => navigate('bonus')}
-            onOpenCatalog={() => navigate('catalog')}
-            onOpenSearch={() => setSearchOpen(true)}
-            onOpenCalculator={() => handleOpenCalculator({})}
-            onOpenSettings={() => navigate('settings')}
-            onRefreshCache={() => {
-              void handleRefreshCache();
-            }}
-            refreshingCache={refreshingCache}
-          />
-        )}
-
+      <div className="kz-shell-body kz-shell-body--with-nav">
         {screen === 'scanner' && (
           <ScannerScreen
             key={authSession.employeeId}
@@ -690,8 +615,8 @@ export default function App() {
             stores={stores}
             myStoreId={myStoreId}
             onChangeMyStore={handleChangeMyStore}
-            homeLayout={homeLayout}
-            onChangeHomeLayout={handleChangeHomeLayout}
+            uiConfig={uiConfig}
+            onChangeUiConfig={handleChangeUiConfig}
             sync1CConfig={sync1CConfig}
             onChangeSync1CConfig={handleChangeSync1CConfig}
             authSession={authSession}
@@ -703,18 +628,22 @@ export default function App() {
         )}
       </div>
 
-      {screen !== 'home' && (
-        <BottomNav
-          activeScreen={screen}
-          onNavigate={navigate}
-          onOpenSearch={() => setSearchOpen(true)}
-        />
-      )}
+      <BottomNav
+        activeScreen={screen}
+        navItems={uiConfig.navItems}
+        primaryItem={uiConfig.primaryNavItem}
+        navStyle={uiConfig.navStyle}
+        fittingCount={fittingItems.length}
+        onNavigate={navigate}
+        onOpenSearch={() => setSearchOpen(true)}
+        onOpenCalculator={() => handleOpenCalculator({})}
+        onOpenFitting={() => setFittingOpen(true)}
+      />
 
       {fittingItems.length > 0 && !fittingOpen && !searchOpen && (
         <button
           type="button"
-          className={`kz-fit-fab${screen === 'home' ? ' kz-fit-fab--home' : ''}`}
+          className="kz-fit-fab"
           onClick={() => setFittingOpen(true)}
           aria-label={`Открыть список на примерку (${fittingItems.length})`}
         >

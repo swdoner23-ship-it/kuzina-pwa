@@ -2,6 +2,7 @@ import { getActiveUserKey } from './authStore.ts';
 
 export const MY_STORE_BASE_KEY = 'urbera_my_store_id_v1';
 export const HOME_LAYOUT_BASE_KEY = 'urbera_home_layout_v3';
+export const UI_CONFIG_BASE_KEY = 'urbera_ui_config_v1';
 export const SYNC_CONFIG_BASE_KEY = 'urbera_1c_sync_config_v1';
 export const FITTING_BASKET_BASE_KEY = 'urbera_fitting_basket_v1';
 export const SCAN_HISTORY_BASE_KEY = 'kuzina_scan_history_v1';
@@ -30,6 +31,7 @@ export function saveUserStoreId(userId: string, storeId: string): void {
 export function resetUserPersonalSettings(userId: string): void {
   const bases = [
     HOME_LAYOUT_BASE_KEY,
+    UI_CONFIG_BASE_KEY,
     MY_STORE_BASE_KEY,
     SYNC_CONFIG_BASE_KEY,
     FITTING_BASKET_BASE_KEY,

@@ -27,6 +27,12 @@
   flex-direction: column;
 }
 
+@media (min-width: 720px) {
+  .kz-spot-shell {
+    max-width: 640px;
+  }
+}
+
 .kz-spot-input-bar {
   display: flex;
   align-items: center;

@@ -343,78 +343,91 @@ export function ScannerScreen({
         </section>
       </div>
 
-      {loading || result ? (
-        <div ref={resultAnchorRef}>
-          {loading ? (
-            <div className="kz-scan-loading-card" role="status">
-              <Loader2 size={20} className="kz-scan-spin" />
-              <span>Проверяем...</span>
-            </div>
-          ) : result ? (
-            <ScanResultCard
-              key={`${result.kind}:${result.rawQuery}`}
-              result={result}
-              stores={stores}
-              myStoreId={myStoreId}
-              onRetry={handleRetry}
-              onOpenCalculator={onOpenCalculator}
-              onOpenProduct={onOpenProduct}
-              onAddToFitting={onAddToFitting}
-              isInFitting={isInFitting}
-            />
-          ) : null}
-        </div>
-      ) : null}
-
-      {history.length > 0 ? (
-        <section className="kz-scan-history-card" aria-label="Недавние проверки">
-          <div className="kz-scan-history-head">
-            <h2 className="kz-scan-history-title">
-              <History size={16} />
-              <span>Недавние проверки</span>
-            </h2>
-            <button
-              type="button"
-              className="kz-scan-history-clear"
-              onClick={handleClearHistory}
-            >
-              <Trash2 size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-              Очистить
-            </button>
+      <div className="kz-scan-side">
+        {loading || result ? (
+          <div ref={resultAnchorRef}>
+            {loading ? (
+              <div className="kz-scan-loading-card" role="status">
+                <Loader2 size={20} className="kz-scan-spin" />
+                <span>Проверяем...</span>
+              </div>
+            ) : result ? (
+              <ScanResultCard
+                key={`${result.kind}:${result.rawQuery}`}
+                result={result}
+                stores={stores}
+                myStoreId={myStoreId}
+                onRetry={handleRetry}
+                onOpenCalculator={onOpenCalculator}
+                onOpenProduct={onOpenProduct}
+                onAddToFitting={onAddToFitting}
+                isInFitting={isInFitting}
+              />
+            ) : null}
           </div>
+        ) : null}
 
-          <div className="kz-scan-history-list">
-            {history.map((item) => (
+        {history.length > 0 ? (
+          <section className="kz-scan-history-card" aria-label="Недавние проверки">
+            <div className="kz-scan-history-head">
+              <h2 className="kz-scan-history-title">
+                <History size={16} />
+                <span>Недавние проверки</span>
+              </h2>
               <button
-                key={item.id}
                 type="button"
-                className="kz-scan-history-item"
-                onClick={() => {
-                  setCameraActive(false);
-                  void runLookup(item.rawQuery, true);
-                }}
+                className="kz-scan-history-clear"
+                onClick={handleClearHistory}
               >
-                <span
-                  className={`kz-scan-history-icon kz-scan-history-icon--${item.kind}`}
-                  aria-hidden="true"
-                >
-                  {item.kind === 'certificate' ? (
-                    <Gift size={16} />
-                  ) : item.kind === 'bonus' ? (
-                    <Award size={16} />
-                  ) : (
-                    <Package size={16} />
-                  )}
-                </span>
-                <span className="kz-scan-history-text">
-                  <span className="kz-scan-history-main">{item.title}</span>
-                  <span className="kz-scan-history-sub">{item.subtitle}</span>
-                </span>
+                <Trash2 size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+                Очистить
               </button>
-            ))}
+            </div>
+
+            <div className="kz-scan-history-list">
+              {history.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="kz-scan-history-item"
+                  onClick={() => {
+                    setCameraActive(false);
+                    void runLookup(item.rawQuery, true);
+                  }}
+                >
+                  <span
+                    className={`kz-scan-history-icon kz-scan-history-icon--${item.kind}`}
+                    aria-hidden="true"
+                  >
+                    {item.kind === 'certificate' ? (
+                      <Gift size={16} />
+                    ) : item.kind === 'bonus' ? (
+                      <Award size={16} />
+                    ) : (
+                      <Package size={16} />
+                    )}
+                  </span>
+                  <span className="kz-scan-history-text">
+                    <span className="kz-scan-history-main">{item.title}</span>
+                    <span className="kz-scan-history-sub">{item.subtitle}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : (
+          <div className="kz-scan-side-empty" aria-hidden="true">
+            <div className="kz-scan-side-empty-icon">
+              <Package size={24} />
+            </div>
+            <p className="kz-scan-side-empty-title">Результаты сканирования</p>
+            <p className="kz-scan-side-empty-sub">
+              Наведите камеру на штрихкод коробки, сертификата или бонусной карты —
+              карточка появится здесь.
+            </p>
           </div>
-        </section>
-      ) : null}
+        )}
+      </div>
     </div>
   );
 }

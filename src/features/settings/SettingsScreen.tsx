@@ -1,27 +1,26 @@
-import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import {
   Activity,
   AlertCircle,
+  ArrowLeft,
   ArrowLeftRight,
-  Award,
-  Calculator,
+  ArrowRight,
   CheckCircle2,
   ChevronDown,
   Database,
-  Gift,
-  History,
   LayoutGrid,
+  Lock,
   LogOut,
+  Plus,
   RefreshCw,
   RotateCcw,
-  ScanBarcode,
   Server,
-  Settings,
-  ShoppingBag,
   Smartphone,
+  Star,
   Store,
   Trash2,
   UserCheck,
+  X,
 } from 'lucide-react';
 import {
   DEFAULT_GATEWAY_URL,
@@ -47,25 +46,27 @@ import {
 import { getProviderLabel, type Sync1CConfig } from '../../api/sync1c.ts';
 import type { StoreOut } from '../../api/types.ts';
 import type { AuthSession } from '../auth/authStore.ts';
-import {
-  HOME_ITEMS,
-  enableAllHomeItems,
-  getHomeItemLabel,
-  resetHomeLayout,
-  setPrimaryHomeItem,
-  toggleHomeItem,
-  type HomeItemId,
-  type HomeLayoutConfig,
-} from '../home/homeWidgetsConfig.ts';
 import { Sync1CSection } from './Sync1CSection.tsx';
+import {
+  ACCENT_OPTIONS,
+  BUTTON_SIZE_OPTIONS,
+  BUTTON_STYLE_OPTIONS,
+  DEFAULT_UI_CONFIG,
+  NAV_ACTION_CATALOG,
+  NAV_STYLE_OPTIONS,
+  START_SCREEN_OPTIONS,
+  getNavActionLabel,
+  type NavActionId,
+  type UiConfig,
+} from './uiConfig.ts';
 import './settings.css';
 
 export interface SettingsScreenProps {
   stores: StoreOut[];
   myStoreId: string;
   onChangeMyStore: (storeId: string) => void;
-  homeLayout: HomeLayoutConfig;
-  onChangeHomeLayout: (next: HomeLayoutConfig) => void;
+  uiConfig: UiConfig;
+  onChangeUiConfig: (next: UiConfig) => void;
   sync1CConfig: Sync1CConfig;
   onChangeSync1CConfig: (next: Sync1CConfig) => void;
   authSession?: AuthSession | null;
@@ -77,14 +78,12 @@ export interface SettingsScreenProps {
 
 type SettingsSectionId =
   | 'account'
-  | 'home'
+  | 'interface'
   | 'store'
   | 'sync1c'
   | 'server'
   | 'cache'
   | 'guide';
-
-const HOLD_MS = 3000;
 
 function formatDateTimeRu(iso: string | null): string {
   if (!iso) return 'ещё не обновлялся';
@@ -105,29 +104,6 @@ function formatBytesRu(bytes: number): string {
     return `${Math.max(1, Math.round(bytes / 1024))} КБ`;
   }
   return `${(bytes / (1024 * 1024)).toFixed(2).replace('.', ',')} МБ`;
-}
-
-function renderPickerIcon(id: HomeItemId) {
-  switch (id) {
-    case 'scanner':
-      return <ScanBarcode size={24} strokeWidth={2} />;
-    case 'catalog':
-      return <ShoppingBag size={24} strokeWidth={2} />;
-    case 'settings':
-      return <Settings size={24} strokeWidth={2} />;
-    case 'certificate':
-      return <Gift size={24} strokeWidth={2} />;
-    case 'bonus':
-      return <Award size={24} strokeWidth={2} />;
-    case 'calculator':
-      return <Calculator size={24} strokeWidth={2} />;
-    case 'storeCard':
-      return <Store size={24} strokeWidth={2} />;
-    case 'recentHistory':
-      return <History size={24} strokeWidth={2} />;
-    case 'cacheStatus':
-      return <Database size={24} strokeWidth={2} />;
-  }
 }
 
 interface AccordionProps {
@@ -191,8 +167,8 @@ export function SettingsScreen({
   stores,
   myStoreId,
   onChangeMyStore,
-  homeLayout,
-  onChangeHomeLayout,
+  uiConfig,
+  onChangeUiConfig,
   sync1CConfig,
   onChangeSync1CConfig,
   authSession,
@@ -206,7 +182,7 @@ export function SettingsScreen({
     Record<SettingsSectionId, boolean>
   >({
     account: false,
-    home: false,
+    interface: false,
     store: false,
     sync1c: false,
     server: false,
@@ -225,102 +201,55 @@ export function SettingsScreen({
     });
   };
 
-  // 3-second hold state for setting the primary home icon
   const [accountNotice, setAccountNotice] = useState<string | null>(null);
-  const [holdingId, setHoldingId] = useState<HomeItemId | null>(null);
   const [layoutNotice, setLayoutNotice] = useState<{
     kind: 'info' | 'success';
     text: string;
   } | null>(null);
-  const holdTimerRef = useRef<number | null>(null);
-  const holdStartPosRef = useRef<{ x: number; y: number } | null>(null);
-  const suppressClickIdRef = useRef<HomeItemId | null>(null);
 
-  const cancelHold = () => {
-    if (holdTimerRef.current !== null) {
-      window.clearTimeout(holdTimerRef.current);
-      holdTimerRef.current = null;
-    }
-    holdStartPosRef.current = null;
-    setHoldingId(null);
+  const moveNavItem = (index: number, delta: -1 | 1) => {
+    const target = index + delta;
+    if (target < 0 || target >= uiConfig.navItems.length) return;
+    const nextItems = [...uiConfig.navItems];
+    const [moved] = nextItems.splice(index, 1);
+    nextItems.splice(target, 0, moved);
+    onChangeUiConfig({ ...uiConfig, navItems: nextItems });
   };
 
-  useEffect(() => {
-    return () => {
-      if (holdTimerRef.current !== null) {
-        window.clearTimeout(holdTimerRef.current);
-      }
-    };
-  }, []);
-
-  const handleTilePointerDown = (
-    itemId: HomeItemId,
-    label: string,
-    event: PointerEvent<HTMLButtonElement>,
-  ) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return;
-    cancelHold();
-    suppressClickIdRef.current = null;
-    holdStartPosRef.current = { x: event.clientX, y: event.clientY };
-    setHoldingId(itemId);
-
-    holdTimerRef.current = window.setTimeout(() => {
-      holdTimerRef.current = null;
-      holdStartPosRef.current = null;
-      suppressClickIdRef.current = itemId;
-      setHoldingId(null);
-      if (
-        typeof navigator !== 'undefined' &&
-        typeof navigator.vibrate === 'function'
-      ) {
-        try {
-          navigator.vibrate([40, 40, 80]);
-        } catch {
-          // Ignore vibrate errors
-        }
-      }
-      const next = setPrimaryHomeItem(homeLayout, itemId);
-      onChangeHomeLayout(next);
-      setLayoutNotice({
-        kind: 'success',
-        text: `«${label}» назначен главным значком — теперь он всегда вверху.`,
-      });
-    }, HOLD_MS);
-  };
-
-  const handleTilePointerMove = (event: PointerEvent<HTMLButtonElement>) => {
-    const start = holdStartPosRef.current;
-    if (!start) return;
-    if (
-      Math.abs(event.clientX - start.x) > 10 ||
-      Math.abs(event.clientY - start.y) > 10
-    ) {
-      cancelHold();
-    }
-  };
-
-  const handleTileClick = (itemId: HomeItemId, label: string) => {
-    if (suppressClickIdRef.current === itemId) {
-      suppressClickIdRef.current = null;
+  const removeNavItem = (id: NavActionId) => {
+    if (id === 'settings') return;
+    if (uiConfig.navItems.length <= 3) {
+      setLayoutNotice({ kind: 'info', text: 'В нижней панели должно быть минимум 3 кнопки.' });
       return;
     }
-    const { config: next, blocked } = toggleHomeItem(homeLayout, itemId);
-    if (blocked) {
-      setLayoutNotice({
-        kind: 'info',
-        text: `«${label}» нельзя скрыть — нужен доступ к настройкам.`,
-      });
-      return;
-    }
-    onChangeHomeLayout(next);
-    const isNowActive = next.enabledItems.includes(itemId);
-    setLayoutNotice({
-      kind: 'info',
-      text: isNowActive
-        ? `«${label}» добавлен на главный экран.`
-        : `«${label}» скрыт с главного экрана.`,
+    const nextItems = uiConfig.navItems.filter((item) => item !== id);
+    const nextPrimary = nextItems.includes(uiConfig.primaryNavItem)
+      ? uiConfig.primaryNavItem
+      : nextItems[Math.floor(nextItems.length / 2)];
+    onChangeUiConfig({
+      ...uiConfig,
+      navItems: nextItems,
+      primaryNavItem: nextPrimary,
     });
+    setLayoutNotice({ kind: 'info', text: `«${getNavActionLabel(id)}» убрана из панели.` });
   };
+
+  const addNavItem = (id: NavActionId) => {
+    if (uiConfig.navItems.includes(id)) return;
+    if (uiConfig.navItems.length >= 5) {
+      setLayoutNotice({ kind: 'info', text: 'Максимум 5 кнопок. Сначала уберите одну лишнюю.' });
+      return;
+    }
+    onChangeUiConfig({
+      ...uiConfig,
+      navItems: [...uiConfig.navItems, id],
+    });
+    setLayoutNotice({ kind: 'success', text: `«${getNavActionLabel(id)}» добавлена в панель.` });
+  };
+
+  const inactiveNavActions = NAV_ACTION_CATALOG.filter(
+    (item) => !uiConfig.navItems.includes(item.id),
+  );
 
   const initialCfg = getApiConfig();
   const [mode, setMode] = useState<ApiConnectionMode>(initialCfg.mode);
@@ -542,102 +471,228 @@ export function SettingsScreen({
         </SettingsAccordion>
       )}
 
-      {/* 1. Home Screen icon picker */}
+      {/* 1. Interface & Button Variations editor */}
       <SettingsAccordion
-        id="home"
-        title="Главный экран"
-        subtitle={`Значков: ${homeLayout.enabledItems.length} · Главный: ${getHomeItemLabel(homeLayout.primaryItem)}`}
+        id="interface"
+        title="Интерфейс и кнопки"
+        subtitle={`Стиль: ${BUTTON_STYLE_OPTIONS.find((s) => s.id === uiConfig.buttonStyle)?.label ?? 'Классический'} · Кнопок: ${uiConfig.navItems.length}`}
         icon={<LayoutGrid size={19} />}
-        open={openSections.home}
+        open={openSections.interface}
         onToggle={toggleSection}
       >
         <p className="kz-set-card-desc">
-          Короткое нажатие — показать или скрыть значок (одинарная синяя
-          обводка). Удерживайте значок <strong>3 секунды</strong>, чтобы сделать
-          его главным (двойная синяя обводка — всегда вверху).
+          Настройте вид кнопок, акцентный цвет и состав нижней панели — изменения
+          сохраняются персонально для вашего профиля.
         </p>
 
-        <div className="kz-set-icon-grid" role="group" aria-label="Выбор значков главного экрана">
-          {HOME_ITEMS.map((item) => {
-            const isActive = homeLayout.enabledItems.includes(item.id);
-            const isPrimary = homeLayout.primaryItem === item.id;
-            const isHolding = holdingId === item.id;
-
-            return (
+        <div className="kz-ui-group">
+          <div className="kz-ui-label">Вариация кнопок</div>
+          <div className="kz-ui-style-grid">
+            {BUTTON_STYLE_OPTIONS.map((opt) => (
               <button
-                key={item.id}
+                key={opt.id}
                 type="button"
-                className={`kz-set-icon-tile${isActive ? ' is-active' : ''}${
-                  isPrimary ? ' is-primary' : ''
-                }${isHolding ? ' is-holding' : ''}`}
-                data-icon-id={item.id}
-                data-active={isActive ? 'true' : 'false'}
-                data-primary={isPrimary ? 'true' : 'false'}
-                aria-pressed={isActive}
-                onPointerDown={(e) => handleTilePointerDown(item.id, item.label, e)}
-                onPointerMove={handleTilePointerMove}
-                onPointerUp={cancelHold}
-                onPointerCancel={cancelHold}
-                onPointerLeave={cancelHold}
-                onContextMenu={(e) => e.preventDefault()}
-                onClick={() => handleTileClick(item.id, item.label)}
+                className={`kz-ui-style-card${uiConfig.buttonStyle === opt.id ? ' is-selected' : ''}`}
+                data-btn-style-opt={opt.id}
+                onClick={() => onChangeUiConfig({ ...uiConfig, buttonStyle: opt.id })}
               >
-                <span className="kz-set-icon-tile-glyph" aria-hidden="true">
-                  {renderPickerIcon(item.id)}
+                <span
+                  className="kz-ui-style-preview"
+                  style={{
+                    borderRadius: opt.previewRadius,
+                    boxShadow: opt.previewShadow,
+                  }}
+                >
+                  Кнопка
                 </span>
-                <span className="kz-set-icon-tile-label">{item.label}</span>
-                {isPrimary && (
-                  <span className="kz-set-icon-primary-badge">Главный</span>
-                )}
-                {isHolding && (
-                  <span className="kz-set-icon-hold-track" aria-hidden="true">
-                    <span className="kz-set-icon-hold-bar" />
-                  </span>
-                )}
+                <span>{opt.label}</span>
               </button>
-            );
-          })}
-        </div>
-
-        <div className="kz-set-btn-row">
-          <button
-            type="button"
-            className="kz-set-btn"
-            onClick={() => {
-              onChangeHomeLayout(enableAllHomeItems(homeLayout));
-              setLayoutNotice({
-                kind: 'success',
-                text: 'Все значки показаны на главном экране.',
-              });
-            }}
-          >
-            Выбрать все
-          </button>
-          <button
-            type="button"
-            className="kz-set-btn"
-            onClick={() => {
-              onChangeHomeLayout(resetHomeLayout());
-              setLayoutNotice({
-                kind: 'info',
-                text: 'Возвращён базовый набор: Сканер (главный), Бонусы, Товары, Настройки.',
-              });
-            }}
-          >
-            <RotateCcw size={15} aria-hidden="true" />
-            <span>По умолчанию</span>
-          </button>
-        </div>
-
-        {holdingId ? (
-          <div className="kz-set-status is-info" role="status">
-            <AlertCircle size={16} aria-hidden="true" />
-            <span>
-              Удерживайте «{getHomeItemLabel(holdingId)}» 3 секунды, чтобы
-              сделать главным…
-            </span>
+            ))}
           </div>
-        ) : layoutNotice ? (
+        </div>
+
+        <div className="kz-ui-group">
+          <div className="kz-ui-label">Размер кнопок</div>
+          <div className="kz-ui-seg-row">
+            {BUTTON_SIZE_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`kz-ui-seg-btn${uiConfig.buttonSize === opt.id ? ' is-selected' : ''}`}
+                onClick={() => onChangeUiConfig({ ...uiConfig, buttonSize: opt.id })}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="kz-ui-group">
+          <div className="kz-ui-label">Акцентный цвет</div>
+          <div className="kz-ui-accent-row">
+            {ACCENT_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`kz-ui-accent-btn${uiConfig.accent === opt.id ? ' is-selected' : ''}`}
+                data-accent-opt={opt.id}
+                onClick={() => onChangeUiConfig({ ...uiConfig, accent: opt.id })}
+              >
+                <span
+                  className="kz-ui-accent-dot"
+                  style={{ background: opt.primary }}
+                  aria-hidden="true"
+                />
+                <span>{opt.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="kz-ui-group">
+          <div className="kz-ui-label">Стиль нижней панели</div>
+          <div className="kz-ui-seg-row">
+            {NAV_STYLE_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`kz-ui-seg-btn${uiConfig.navStyle === opt.id ? ' is-selected' : ''}`}
+                data-nav-style-opt={opt.id}
+                onClick={() => onChangeUiConfig({ ...uiConfig, navStyle: opt.id })}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="kz-ui-group">
+          <div className="kz-ui-label">
+            <span>Кнопки нижней панели</span>
+            <span className="kz-ui-label-hint">{uiConfig.navItems.length} из 5</span>
+          </div>
+          <div className="kz-ui-nav-list">
+            {uiConfig.navItems.map((id, idx) => {
+              const isPrimary = uiConfig.primaryNavItem === id;
+              const isLocked = id === 'settings';
+              return (
+                <div
+                  key={id}
+                  className={`kz-ui-nav-row${isPrimary ? ' is-primary' : ''}`}
+                >
+                  <span className="kz-ui-nav-name">
+                    <span>{getNavActionLabel(id)}</span>
+                    {isPrimary && uiConfig.navStyle === 'bump' && (
+                      <span className="kz-ui-nav-badge">Главная</span>
+                    )}
+                    {isLocked && (
+                      <Lock size={13} color="#64748b" aria-hidden="true" />
+                    )}
+                  </span>
+                  <div className="kz-ui-nav-controls">
+                    <button
+                      type="button"
+                      className="kz-ui-mini-btn"
+                      onClick={() => moveNavItem(idx, -1)}
+                      disabled={idx === 0}
+                      aria-label={`Сдвинуть «${getNavActionLabel(id)}» левее`}
+                    >
+                      <ArrowLeft size={14} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      className="kz-ui-mini-btn"
+                      onClick={() => moveNavItem(idx, 1)}
+                      disabled={idx === uiConfig.navItems.length - 1}
+                      aria-label={`Сдвинуть «${getNavActionLabel(id)}» правее`}
+                    >
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      className={`kz-ui-mini-btn${isPrimary ? ' is-active' : ''}`}
+                      onClick={() => {
+                        onChangeUiConfig({ ...uiConfig, primaryNavItem: id });
+                        setLayoutNotice({
+                          kind: 'success',
+                          text: `«${getNavActionLabel(id)}» выделена главной кнопкой.`,
+                        });
+                      }}
+                      aria-label={`Сделать «${getNavActionLabel(id)}» главной`}
+                      title="Сделать главной кнопкой"
+                    >
+                      <Star size={14} aria-hidden="true" />
+                    </button>
+                    {!isLocked && (
+                      <button
+                        type="button"
+                        className="kz-ui-mini-btn is-remove"
+                        onClick={() => removeNavItem(id)}
+                        aria-label={`Убрать «${getNavActionLabel(id)}»`}
+                        title="Убрать кнопку"
+                      >
+                        <X size={14} aria-hidden="true" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {inactiveNavActions.length > 0 && (
+            <div className="kz-ui-add-chips">
+              {inactiveNavActions.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className="kz-ui-add-chip"
+                  disabled={uiConfig.navItems.length >= 5}
+                  onClick={() => addNavItem(item.id)}
+                >
+                  <Plus size={13} aria-hidden="true" />
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="kz-ui-group">
+          <div className="kz-ui-label">Стартовый экран после входа</div>
+          <div className="kz-ui-seg-row">
+            {START_SCREEN_OPTIONS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                className={`kz-ui-seg-btn${uiConfig.startScreen === opt.id ? ' is-selected' : ''}`}
+                onClick={() => onChangeUiConfig({ ...uiConfig, startScreen: opt.id })}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          className="kz-set-btn is-full"
+          onClick={() => {
+            onChangeUiConfig({
+              ...DEFAULT_UI_CONFIG,
+              navItems: [...DEFAULT_UI_CONFIG.navItems],
+            });
+            setLayoutNotice({
+              kind: 'info',
+              text: 'Оформление и кнопки сброшены к виду по умолчанию.',
+            });
+          }}
+        >
+          <RotateCcw size={15} aria-hidden="true" />
+          <span>Сбросить оформление</span>
+        </button>
+
+        {layoutNotice ? (
           <div className={`kz-set-status is-${layoutNotice.kind}`} role="status">
             {layoutNotice.kind === 'success' ? (
               <CheckCircle2 size={16} aria-hidden="true" />

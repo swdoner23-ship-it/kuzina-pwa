@@ -1,6 +1,7 @@
-import { type ChangeEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, type KeyboardEvent, type MouseEvent, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  Flashlight,
   ImagePlus,
   Loader2,
   ScanBarcode,
@@ -35,6 +36,9 @@ export function CameraViewfinder({
   const onToggleActiveRef = useRef(onToggleActive);
 
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [torchOn, setTorchOn] = useState(false);
+  const [torchHint, setTorchHint] = useState<string | null>(null);
+  const torchHintTimerRef = useRef<number | null>(null);
   const [engineInfo, setEngineInfo] = useState<{
     session: number;
     engine: BarcodeEngineKind;
@@ -93,8 +97,39 @@ export function CameraViewfinder({
       abortController.abort();
       handleRef.current?.stop();
       handleRef.current = null;
+      if (torchHintTimerRef.current !== null) {
+        window.clearTimeout(torchHintTimerRef.current);
+        torchHintTimerRef.current = null;
+      }
     };
   }, [active, sessionId]);
+
+  const showTorchHint = (msg: string) => {
+    setTorchHint(msg);
+    if (torchHintTimerRef.current !== null) {
+      window.clearTimeout(torchHintTimerRef.current);
+    }
+    torchHintTimerRef.current = window.setTimeout(() => {
+      setTorchHint(null);
+      torchHintTimerRef.current = null;
+    }, 2400);
+  };
+
+  const handleToggleTorch = async (event: MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    const handle = handleRef.current;
+    if (!handle || !handle.supportsTorch) {
+      showTorchHint('Фонарик не поддерживается этой камерой');
+      return;
+    }
+    const next = !torchOn;
+    const ok = await handle.setTorch(next);
+    if (ok) {
+      setTorchOn(next);
+    } else {
+      showTorchHint('Не удалось переключить фонарик');
+    }
+  };
 
   const activeEngine =
     active && engineInfo?.session === sessionId ? engineInfo.engine : null;
@@ -108,6 +143,8 @@ export function CameraViewfinder({
       return;
     }
     setCameraError(null);
+    setTorchOn(false);
+    setTorchHint(null);
     setSessionId((n) => n + 1);
     onToggleActive(true);
   };
@@ -148,22 +185,41 @@ export function CameraViewfinder({
         />
 
         {active ? (
-          <div className="kz-scan-overlay" aria-hidden="true">
-            <div className="kz-scan-frame">
-              <span className="kz-scan-corner kz-scan-corner--tl" />
-              <span className="kz-scan-corner kz-scan-corner--tr" />
-              <span className="kz-scan-corner kz-scan-corner--bl" />
-              <span className="kz-scan-corner kz-scan-corner--br" />
-              <span className="kz-scan-laser" />
+          <>
+            <button
+              type="button"
+              className={`kz-scan-torch-btn${torchOn ? ' is-on' : ''}`}
+              aria-pressed={torchOn}
+              aria-label={torchOn ? 'Выключить фонарик' : 'Включить фонарик'}
+              onClick={(e) => void handleToggleTorch(e)}
+            >
+              <Flashlight size={15} aria-hidden="true" />
+              <span>{torchOn ? 'Фонарик вкл' : 'Фонарик'}</span>
+            </button>
+
+            {torchHint ? (
+              <div className="kz-scan-torch-hint" role="status">
+                {torchHint}
+              </div>
+            ) : null}
+
+            <div className="kz-scan-overlay" aria-hidden="true">
+              <div className="kz-scan-frame">
+                <span className="kz-scan-corner kz-scan-corner--tl" />
+                <span className="kz-scan-corner kz-scan-corner--tr" />
+                <span className="kz-scan-corner kz-scan-corner--bl" />
+                <span className="kz-scan-corner kz-scan-corner--br" />
+                <span className="kz-scan-laser" />
+              </div>
+              <div className="kz-scan-status-pill">
+                {starting
+                  ? 'Запускаем камеру...'
+                  : activeEngine === 'native'
+                    ? 'Наведите на штрихкод'
+                    : 'Наведите на штрихкод (авто)'}
+              </div>
             </div>
-            <div className="kz-scan-status-pill">
-              {starting
-                ? 'Запускаем камеру...'
-                : activeEngine === 'native'
-                  ? 'Наведите на штрихкод'
-                  : 'Наведите на штрихкод (авто)'}
-            </div>
-          </div>
+          </>
         ) : (
           <div className="kz-scan-idle-content">
             <div className="kz-scan-idle-icon">

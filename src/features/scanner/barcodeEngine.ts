@@ -129,7 +129,16 @@ export function checkCameraSupport(): { supported: boolean; reason?: string } {
 export interface LiveScannerHandle {
   stop: () => void;
   engine: BarcodeEngineKind;
+  supportsTorch: boolean;
+  setTorch: (enabled: boolean) => Promise<boolean>;
 }
+
+interface ExtendedMediaTrackCapabilities extends MediaTrackCapabilities {
+  torch?: boolean;
+  focusMode?: string[];
+}
+
+const NOOP_SET_TORCH = async (): Promise<boolean> => false;
 
 export interface StartLiveScannerOptions {
   video: HTMLVideoElement;
@@ -183,20 +192,36 @@ export async function startBarcodeScanner(
   if (!support.supported) {
     const msg = support.reason ?? 'Камера недоступна.';
     options.onError(msg);
-    return { stop: () => {}, engine: 'zxing' };
+    return { stop: () => {}, engine: 'zxing', supportsTorch: false, setTorch: NOOP_SET_TORCH };
   }
 
   if (options.signal?.aborted) {
-    return { stop: () => {}, engine: 'zxing' };
+    return { stop: () => {}, engine: 'zxing', supportsTorch: false, setTorch: NOOP_SET_TORCH };
   }
 
   let disposed = false;
   let stream: MediaStream | null = null;
+  let videoTrack: MediaStreamTrack | null = null;
+  let supportsTorch = false;
+  let torchEnabled = false;
   let rafId: number | null = null;
   let timerId: number | null = null;
   let zxingControls: IScannerControls | null = null;
 
   const emitCode = createReadDeduper(options.onDetected);
+
+  const setTorch = async (enabled: boolean): Promise<boolean> => {
+    if (disposed || !videoTrack || !supportsTorch) return false;
+    try {
+      await videoTrack.applyConstraints({
+        advanced: [{ torch: enabled } as MediaTrackConstraintSet],
+      });
+      torchEnabled = enabled;
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
   const stop = (): void => {
     if (disposed) return;
@@ -219,6 +244,15 @@ export async function startBarcodeScanner(
       }
       zxingControls = null;
     }
+    if (torchEnabled && videoTrack) {
+      torchEnabled = false;
+      void videoTrack
+        .applyConstraints({
+          advanced: [{ torch: false } as MediaTrackConstraintSet],
+        })
+        .catch(() => undefined);
+    }
+    videoTrack = null;
     const ownStream = stream;
     stopStreamTracks(ownStream);
     stream = null;
@@ -249,12 +283,30 @@ export async function startBarcodeScanner(
       options.onError(getCameraErrorMessage(err));
     }
     stop();
-    return { stop, engine: 'zxing' };
+    return { stop, engine: 'zxing', supportsTorch: false, setTorch: NOOP_SET_TORCH };
   }
 
   if (disposed) {
     stopStreamTracks(stream);
-    return { stop, engine: 'zxing' };
+    return { stop, engine: 'zxing', supportsTorch: false, setTorch: NOOP_SET_TORCH };
+  }
+
+  // Inspect track capabilities for continuous autofocus & hardware torch
+  videoTrack = stream.getVideoTracks()[0] ?? null;
+  if (videoTrack && typeof videoTrack.getCapabilities === 'function') {
+    try {
+      const caps = videoTrack.getCapabilities() as ExtendedMediaTrackCapabilities;
+      supportsTorch = Boolean(caps.torch);
+      if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
+        void videoTrack
+          .applyConstraints({
+            advanced: [{ focusMode: 'continuous' } as MediaTrackConstraintSet],
+          })
+          .catch(() => undefined);
+      }
+    } catch {
+      supportsTorch = false;
+    }
   }
 
   try {
@@ -267,13 +319,18 @@ export async function startBarcodeScanner(
       options.onError(getCameraErrorMessage(err));
     }
     stop();
-    return { stop, engine: 'zxing' };
+    return { stop, engine: 'zxing', supportsTorch: false, setTorch: NOOP_SET_TORCH };
   }
 
   const nativeDetector = await createNativeDetector();
   if (disposed) {
     stop();
-    return { stop, engine: nativeDetector ? 'native' : 'zxing' };
+    return {
+      stop,
+      engine: nativeDetector ? 'native' : 'zxing',
+      supportsTorch: false,
+      setTorch: NOOP_SET_TORCH,
+    };
   }
 
   if (nativeDetector) {
@@ -312,7 +369,7 @@ export async function startBarcodeScanner(
     };
 
     void scanLoop();
-    return { stop, engine: 'native' };
+    return { stop, engine: 'native', supportsTorch, setTorch };
   }
 
   // Fallback to @zxing/browser
@@ -333,7 +390,7 @@ export async function startBarcodeScanner(
     stop();
   }
 
-  return { stop, engine: 'zxing' };
+  return { stop, engine: 'zxing', supportsTorch, setTorch };
 }
 
 function loadImageElement(src: string): Promise<HTMLImageElement> {
