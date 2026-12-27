@@ -1,8 +1,6 @@
-import { type ChangeEvent, useEffect, useRef, useState } from 'react';
+import { type ChangeEvent, type KeyboardEvent, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  Camera,
-  CameraOff,
   ImagePlus,
   Loader2,
   ScanBarcode,
@@ -20,6 +18,7 @@ export interface CameraViewfinderProps {
   photoBusy: boolean;
   active: boolean;
   onToggleActive: (active: boolean) => void;
+  hasResult?: boolean;
 }
 
 export function CameraViewfinder({
@@ -28,6 +27,7 @@ export function CameraViewfinder({
   photoBusy,
   active,
   onToggleActive,
+  hasResult = false,
 }: CameraViewfinderProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const handleRef = useRef<LiveScannerHandle | null>(null);
@@ -61,9 +61,11 @@ export function CameraViewfinder({
 
     let cancelled = false;
     const currentSession = sessionId;
+    const abortController = new AbortController();
 
     void startBarcodeScanner({
       video: videoEl,
+      signal: abortController.signal,
       onDetected: (code) => {
         onDetectedRef.current(code);
       },
@@ -88,6 +90,7 @@ export function CameraViewfinder({
 
     return () => {
       cancelled = true;
+      abortController.abort();
       handleRef.current?.stop();
       handleRef.current = null;
     };
@@ -97,17 +100,24 @@ export function CameraViewfinder({
     active && engineInfo?.session === sessionId ? engineInfo.engine : null;
   const starting = active && activeEngine === null && !cameraError;
 
-  const handleToggleCamera = () => {
-    if (!active) {
-      const support = checkCameraSupport();
-      if (!support.supported) {
-        setCameraError(support.reason ?? 'Камера недоступна.');
-        return;
-      }
-      setCameraError(null);
-      setSessionId((n) => n + 1);
+  const handleStartCamera = () => {
+    if (active) return;
+    const support = checkCameraSupport();
+    if (!support.supported) {
+      setCameraError(support.reason ?? 'Камера недоступна.');
+      return;
     }
-    onToggleActive(!active);
+    setCameraError(null);
+    setSessionId((n) => n + 1);
+    onToggleActive(true);
+  };
+
+  const handleViewportKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (active) return;
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      handleStartCamera();
+    }
   };
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -123,6 +133,11 @@ export function CameraViewfinder({
     <section className="kz-scan-camera-card" aria-label="Сканер камеры">
       <div
         className={`kz-scan-viewport${active ? '' : ' kz-scan-viewport--idle'}`}
+        role={!active ? 'button' : undefined}
+        tabIndex={!active ? 0 : undefined}
+        aria-label={!active ? 'Включить камеру для сканирования' : undefined}
+        onClick={!active ? handleStartCamera : undefined}
+        onKeyDown={!active ? handleViewportKeyDown : undefined}
       >
         <video
           ref={videoRef}
@@ -154,9 +169,13 @@ export function CameraViewfinder({
             <div className="kz-scan-idle-icon">
               <ScanBarcode size={26} />
             </div>
-            <p className="kz-scan-idle-title">Сканирование штрихкода</p>
+            <p className="kz-scan-idle-title">
+              {hasResult ? 'Камера выключена' : 'Нажмите, чтобы включить камеру'}
+            </p>
             <p className="kz-scan-idle-sub">
-              Сертификат, бонусная карта или коробка с обувью
+              {hasResult
+                ? 'Нажмите на эту область, чтобы снова включить камеру'
+                : 'Сертификат, бонусная карта или коробка с обувью'}
             </p>
           </div>
         )}
@@ -170,28 +189,8 @@ export function CameraViewfinder({
       ) : null}
 
       <div className="kz-scan-camera-actions">
-        <button
-          type="button"
-          className={`kz-scan-btn ${
-            active ? 'kz-scan-btn--danger-soft' : 'kz-scan-btn--secondary'
-          }`}
-          onClick={handleToggleCamera}
-        >
-          {active ? (
-            <>
-              <CameraOff size={18} />
-              <span>Закрыть камеру</span>
-            </>
-          ) : (
-            <>
-              <Camera size={18} />
-              <span>Открыть камеру</span>
-            </>
-          )}
-        </button>
-
         <label
-          className={`kz-scan-btn kz-scan-btn--primary kz-scan-file-label${
+          className={`kz-scan-btn kz-scan-btn--primary kz-scan-btn--full kz-scan-file-label${
             photoBusy ? ' kz-scan-btn--disabled' : ''
           }`}
         >

@@ -949,7 +949,7 @@ button {
   box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.05);
 }
 
-/* Curved upward arch for the centered Search button */
+/* Curved upward arch for the centered Scanner button */
 .kz-nav__bump {
   position: absolute;
   top: -19px;
@@ -983,26 +983,26 @@ button {
   transition: color 120ms ease;
 }
 
-.kz-nav__item--search {
+.kz-nav__item--center {
   overflow: visible;
   gap: 2px;
   padding-top: 0;
   color: var(--kz-primary);
 }
 
-.kz-nav__item--search::before {
+.kz-nav__item--center::before {
   display: none;
 }
 
-.kz-nav__item--search:active {
+.kz-nav__item--center:active {
   background-color: transparent;
 }
 
-.kz-nav__item--search:active .kz-nav__search-orb {
+.kz-nav__item--center:active .kz-nav__center-orb {
   transform: scale(0.94);
 }
 
-.kz-nav__search-orb {
+.kz-nav__center-orb {
   width: 46px;
   height: 46px;
   margin-top: -18px;
@@ -1013,10 +1013,14 @@ button {
   align-items: center;
   justify-content: center;
   box-shadow: 0 6px 16px rgba(30, 107, 241, 0.34), 0 0 0 3px #ffffff;
-  transition: transform 120ms ease;
+  transition: transform 120ms ease, box-shadow 140ms ease;
 }
 
-.kz-nav__label--search {
+.kz-nav__item--center.kz-nav__item--active .kz-nav__center-orb {
+  box-shadow: 0 8px 20px rgba(30, 107, 241, 0.44), 0 0 0 3px #ffffff;
+}
+
+.kz-nav__label--center {
   font-weight: 650;
   color: var(--kz-primary);
 }

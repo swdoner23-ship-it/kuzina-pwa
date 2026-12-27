@@ -89,6 +89,17 @@
 .kz-scan-viewport--idle {
   background: linear-gradient(135deg, #f8fafc 0%, #eef2f9 100%);
   border: 1.5px dashed #cbd5e1;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.kz-scan-viewport--idle:hover {
+  border-color: #93c5fd;
+  background: linear-gradient(135deg, #f0f6ff 0%, #e8f0fe 100%);
+}
+
+.kz-scan-viewport--idle:active {
+  transform: scale(0.99);
 }
 
 .kz-scan-video {
@@ -257,14 +268,8 @@
 
 .kz-scan-camera-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 8px;
-}
-
-@media (max-width: 340px) {
-  .kz-scan-camera-actions {
-    grid-template-columns: 1fr;
-  }
 }
 
 .kz-scan-btn {

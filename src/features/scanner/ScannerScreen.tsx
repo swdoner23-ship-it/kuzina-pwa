@@ -69,7 +69,7 @@ export function ScannerScreen({
   onClearInitialQuery,
 }: ScannerScreenProps) {
   const [inputValue, setInputValue] = useState('');
-  const [cameraActive, setCameraActive] = useState(false);
+  const [cameraActive, setCameraActive] = useState(() => !initialQuery?.trim());
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoNotice, setPhotoNotice] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -190,6 +190,7 @@ export function ScannerScreen({
 
   const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setCameraActive(false);
     setTestHint(null);
     void runLookup(inputValue, true);
   };
@@ -230,6 +231,7 @@ export function ScannerScreen({
           onDetected={handleCameraDetected}
           onPhotoFile={handlePhotoFile}
           photoBusy={photoBusy}
+          hasResult={Boolean(result)}
         />
 
         {photoNotice ? (
@@ -327,7 +329,10 @@ export function ScannerScreen({
                   key={chip.value}
                   type="button"
                   className="kz-scan-chip"
-                  onClick={() => void runLookup(chip.value, true)}
+                  onClick={() => {
+                    setCameraActive(false);
+                    void runLookup(chip.value, true);
+                  }}
                 >
                   <span>{chip.value}</span>
                   <span className="kz-scan-chip-tag">{chip.tag}</span>
@@ -384,7 +389,10 @@ export function ScannerScreen({
                 key={item.id}
                 type="button"
                 className="kz-scan-history-item"
-                onClick={() => void runLookup(item.rawQuery, true)}
+                onClick={() => {
+                  setCameraActive(false);
+                  void runLookup(item.rawQuery, true);
+                }}
               >
                 <span
                   className={`kz-scan-history-icon kz-scan-history-icon--${item.kind}`}

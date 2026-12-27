@@ -136,6 +136,7 @@ export interface StartLiveScannerOptions {
   onDetected: (code: string) => void;
   onError: (message: string) => void;
   onEngineReady?: (engine: BarcodeEngineKind) => void;
+  signal?: AbortSignal;
 }
 
 function stopStreamTracks(stream: MediaStream | null): void {
@@ -185,6 +186,10 @@ export async function startBarcodeScanner(
     return { stop: () => {}, engine: 'zxing' };
   }
 
+  if (options.signal?.aborted) {
+    return { stop: () => {}, engine: 'zxing' };
+  }
+
   let disposed = false;
   let stream: MediaStream | null = null;
   let rafId: number | null = null;
@@ -196,6 +201,7 @@ export async function startBarcodeScanner(
   const stop = (): void => {
     if (disposed) return;
     disposed = true;
+    options.signal?.removeEventListener('abort', stop);
 
     if (rafId !== null) {
       window.cancelAnimationFrame(rafId);
@@ -213,16 +219,21 @@ export async function startBarcodeScanner(
       }
       zxingControls = null;
     }
-    stopStreamTracks(stream);
+    const ownStream = stream;
+    stopStreamTracks(ownStream);
     stream = null;
 
     try {
-      options.video.pause();
-      options.video.srcObject = null;
+      if (ownStream && options.video.srcObject === ownStream) {
+        options.video.pause();
+        options.video.srcObject = null;
+      }
     } catch {
       // Ignore cleanup errors
     }
   };
+
+  options.signal?.addEventListener('abort', stop, { once: true });
 
   try {
     stream = await navigator.mediaDevices.getUserMedia({

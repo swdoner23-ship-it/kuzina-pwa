@@ -15,7 +15,7 @@ export function BottomNav({
 }: BottomNavProps) {
   return (
     <nav className="kz-nav" aria-label="Основная навигация">
-      {/* Smooth curved upward bump behind the centered Search button */}
+      {/* Smooth curved upward bump behind the centered Scanner button */}
       <svg
         className="kz-nav__bump"
         viewBox="0 0 120 20"
@@ -47,24 +47,24 @@ export function BottomNav({
 
       <button
         type="button"
-        className={`kz-nav__item${activeScreen === 'scanner' ? ' kz-nav__item--active' : ''}`}
-        onClick={() => onNavigate('scanner')}
-        aria-current={activeScreen === 'scanner' ? 'page' : undefined}
+        className="kz-nav__item"
+        onClick={onOpenSearch}
+        aria-label="Открыть поиск товаров"
       >
-        <ScanBarcode size={22} strokeWidth={2} aria-hidden="true" />
-        <span className="kz-nav__label">Сканер</span>
+        <Search size={22} strokeWidth={2} aria-hidden="true" />
+        <span className="kz-nav__label">Поиск</span>
       </button>
 
       <button
         type="button"
-        className="kz-nav__item kz-nav__item--search"
-        onClick={onOpenSearch}
-        aria-label="Открыть поиск товаров"
+        className={`kz-nav__item kz-nav__item--center${activeScreen === 'scanner' ? ' kz-nav__item--active' : ''}`}
+        onClick={() => onNavigate('scanner')}
+        aria-current={activeScreen === 'scanner' ? 'page' : undefined}
       >
-        <span className="kz-nav__search-orb" aria-hidden="true">
-          <Search size={23} strokeWidth={2.3} />
+        <span className="kz-nav__center-orb" aria-hidden="true">
+          <ScanBarcode size={24} strokeWidth={2.2} />
         </span>
-        <span className="kz-nav__label kz-nav__label--search">Поиск</span>
+        <span className="kz-nav__label kz-nav__label--center">Сканер</span>
       </button>
 
       <button
