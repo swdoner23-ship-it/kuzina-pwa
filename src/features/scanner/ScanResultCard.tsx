@@ -345,26 +345,13 @@ export function ScanResultCard({
     const hasOldPrice =
       typeof match.product.old_price === 'number' &&
       match.product.old_price > match.product.price;
-    const totalNetworkFree = warehouseMatrix.reduce((sum, r) => sum + r.scannedFree, 0);
+    const myWarehouse = warehouseMatrix.find((r) => r.isMine) ?? warehouseMatrix[0];
+    const myStoreFree = myWarehouse?.scannedFree ?? 0;
 
     return (
       <div className="kz-scan-result-wrap">
         {mismatchBanner}
         <article className="kz-scan-result-card">
-          <div className="kz-scan-result-header">
-            <span className="kz-scan-type-label">
-              <Package size={16} />
-              Пара обуви · р. {match.size}
-            </span>
-            <span
-              className={`kz-scan-badge ${
-                totalNetworkFree > 0 ? 'kz-scan-badge--success' : 'kz-scan-badge--warn'
-              }`}
-            >
-              {totalNetworkFree > 0 ? `В сети: ${totalNetworkFree} шт.` : 'Нет свободных'}
-            </span>
-          </div>
-
           <div className="kz-scan-product-hero">
             {thumbUrl && !imgFailed ? (
               <img
@@ -378,6 +365,20 @@ export function ScanResultCard({
                 <Package size={40} strokeWidth={1.8} />
               </div>
             )}
+          </div>
+
+          <div className="kz-scan-result-header">
+            <span className="kz-scan-type-label">
+              <Package size={16} />
+              Пара обуви · р. {match.size}
+            </span>
+            <span
+              className={`kz-scan-badge ${
+                myStoreFree > 0 ? 'kz-scan-badge--success' : 'kz-scan-badge--warn'
+              }`}
+            >
+              {myStoreFree > 0 ? `У нас: ${myStoreFree} шт.` : 'У нас: нет'}
+            </span>
           </div>
 
           <div className="kz-scan-meta-list">
