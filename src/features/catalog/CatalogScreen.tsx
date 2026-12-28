@@ -578,9 +578,6 @@ export function CatalogScreen({
                 product.old_price,
               );
               const myStoreSizes = getMyStoreSizes(product);
-              const hasInMyStore = sizeFilter
-                ? myStoreSizes.has(sizeFilter)
-                : myStoreSizes.size > 0;
               const subParts = [product.brand, product.color].filter(Boolean);
 
               return (
@@ -614,9 +611,6 @@ export function CatalogScreen({
                     )}
                     {discount !== null && (
                       <span className="kz-cat-discount-badge">-{discount}%</span>
-                    )}
-                    {myStoreId && hasInMyStore && (
-                      <span className="kz-cat-mystore-badge">У нас</span>
                     )}
                   </div>
 
