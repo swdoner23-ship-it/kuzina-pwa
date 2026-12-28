@@ -721,9 +721,9 @@ export function SettingsScreen({
           onToggle={toggleSection}
         >
           <AdminMetricsAndLogSection
+            key={metricsRefreshTick}
             employeesCount={employees.length}
             cacheMeta={cacheMeta}
-            refreshToken={metricsRefreshTick}
           />
         </SettingsAccordion>
       )}

@@ -23,7 +23,6 @@ import {
 export interface AdminMetricsAndLogSectionProps {
   employeesCount: number;
   cacheMeta: CacheMeta;
-  refreshToken: number;
 }
 
 type AdminTabId = 'metrics' | 'journal';
@@ -64,7 +63,6 @@ function formatEventTime(iso: string): string {
 export function AdminMetricsAndLogSection({
   employeesCount,
   cacheMeta,
-  refreshToken,
 }: AdminMetricsAndLogSectionProps) {
   const [activeTab, setActiveTab] = useState<AdminTabId>('metrics');
   const [events, setEvents] = useState<AuditEvent[]>(() => loadAuditLog());
@@ -75,10 +73,6 @@ export function AdminMetricsAndLogSection({
   const reloadEvents = useCallback(() => {
     setEvents(loadAuditLog());
   }, []);
-
-  useEffect(() => {
-    reloadEvents();
-  }, [refreshToken, reloadEvents]);
 
   useEffect(() => {
     const onUpdated = () => reloadEvents();

@@ -45,14 +45,6 @@ export function LoginScreen({
   const selectedEmployee =
     employees.find((emp) => emp.id === selectedEmployeeId) ?? employees[0];
 
-  useEffect(() => {
-    if (!employees.some((emp) => emp.id === selectedEmployeeId)) {
-      setSelectedEmployeeId(employees[0].id);
-      setPin('');
-      setError(null);
-    }
-  }, [employees, selectedEmployeeId]);
-
   const canSubmit = pin.length === PIN_LENGTH && !submitting;
 
   const handleSubmit = useCallback(async () => {

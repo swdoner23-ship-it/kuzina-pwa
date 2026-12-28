@@ -164,17 +164,6 @@ export function SpotlightSearchModal({
     };
   }, [open, onClose]);
 
-  // Reset state on close
-  useEffect(() => {
-    if (!open) {
-      seqRef.current += 1;
-      setQuery('');
-      setHits([]);
-      setLoading(false);
-      setSearchedOnce(false);
-    }
-  }, [open]);
-
   // Debounced live search across local cache (including barcodes) + live API
   useEffect(() => {
     if (!open) return;
@@ -208,6 +197,7 @@ export function SpotlightSearchModal({
         }
 
         // If cache is empty and looks like barcode/article digits, warm full catalog once
+        let refreshedLocalHits = immediateHits;
         if (
           localProducts.length === 0 &&
           /^\d{4,}$/.test(cleaned.replace(/\s+/g, '')) &&
@@ -216,13 +206,14 @@ export function SpotlightSearchModal({
           try {
             const full = await fetchAllCatalogForCache();
             localProducts = full.data;
+            refreshedLocalHits = matchProductsLocally(localProducts, cleaned);
           } catch {
             // Keep empty
           }
         }
 
         const mergedMap = new Map<string, SearchHit>();
-        for (const h of matchProductsLocally(localProducts, cleaned)) {
+        for (const h of refreshedLocalHits) {
           mergedMap.set(h.product.id, h);
         }
 

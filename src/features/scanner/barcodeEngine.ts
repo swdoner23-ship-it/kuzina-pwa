@@ -1,5 +1,4 @@
-import { BrowserMultiFormatReader, type IScannerControls } from '@zxing/browser';
-import { BarcodeFormat, DecodeHintType } from '@zxing/library';
+import type { BrowserMultiFormatReader, IScannerControls } from '@zxing/browser';
 
 export type BarcodeEngineKind = 'native' | 'zxing';
 
@@ -11,13 +10,25 @@ const REQUESTED_NATIVE_FORMATS = [
   'qr_code',
 ] as const;
 
-const ZXING_FORMATS: BarcodeFormat[] = [
-  BarcodeFormat.EAN_13,
-  BarcodeFormat.EAN_8,
-  BarcodeFormat.CODE_128,
-  BarcodeFormat.CODE_39,
-  BarcodeFormat.QR_CODE,
-];
+let zxingModulePromise: Promise<{
+  BrowserMultiFormatReader: typeof import('@zxing/browser').BrowserMultiFormatReader;
+  BarcodeFormat: typeof import('@zxing/library').BarcodeFormat;
+  DecodeHintType: typeof import('@zxing/library').DecodeHintType;
+}> | null = null;
+
+function loadZxingModules() {
+  if (!zxingModulePromise) {
+    zxingModulePromise = Promise.all([
+      import('@zxing/browser'),
+      import('@zxing/library'),
+    ]).then(([browserMod, libMod]) => ({
+      BrowserMultiFormatReader: browserMod.BrowserMultiFormatReader,
+      BarcodeFormat: libMod.BarcodeFormat,
+      DecodeHintType: libMod.DecodeHintType,
+    }));
+  }
+  return zxingModulePromise;
+}
 
 const DUPLICATE_DEBOUNCE_MS = 1500;
 const MAX_PHOTO_SIDE = 1600;
@@ -61,9 +72,16 @@ async function createNativeDetector(): Promise<BarcodeDetectorInstance | null> {
   }
 }
 
-function createZxingReader(tryHarder: boolean): BrowserMultiFormatReader {
-  const hints = new Map<DecodeHintType, unknown>();
-  hints.set(DecodeHintType.POSSIBLE_FORMATS, ZXING_FORMATS);
+async function createZxingReader(tryHarder: boolean): Promise<BrowserMultiFormatReader> {
+  const { BrowserMultiFormatReader, BarcodeFormat, DecodeHintType } = await loadZxingModules();
+  const hints = new Map<import('@zxing/library').DecodeHintType, unknown>();
+  hints.set(DecodeHintType.POSSIBLE_FORMATS, [
+    BarcodeFormat.EAN_13,
+    BarcodeFormat.EAN_8,
+    BarcodeFormat.CODE_128,
+    BarcodeFormat.CODE_39,
+    BarcodeFormat.QR_CODE,
+  ]);
   if (tryHarder) {
     hints.set(DecodeHintType.TRY_HARDER, true);
   }
@@ -372,10 +390,14 @@ export async function startBarcodeScanner(
     return { stop, engine: 'native', supportsTorch, setTorch };
   }
 
-  // Fallback to @zxing/browser
+  // Fallback to lazily-loaded @zxing/browser
   options.onEngineReady?.('zxing');
   try {
-    const reader = createZxingReader(false);
+    const reader = await createZxingReader(false);
+    if (disposed) {
+      stop();
+      return { stop, engine: 'zxing', supportsTorch: false, setTorch: NOOP_SET_TORCH };
+    }
     zxingControls = await reader.decodeFromStream(stream, options.video, (result) => {
       if (disposed || !result) return;
       const text = result.getText();
@@ -465,7 +487,7 @@ function createRotatedCanvas90(source: HTMLCanvasElement): HTMLCanvasElement {
 async function tryDecodeCanvas(
   canvas: HTMLCanvasElement,
   nativeDetector: BarcodeDetectorInstance | null,
-  zxingReader: BrowserMultiFormatReader,
+  zxingReader: BrowserMultiFormatReader | null,
 ): Promise<string | null> {
   if (nativeDetector) {
     try {
@@ -477,12 +499,14 @@ async function tryDecodeCanvas(
     }
   }
 
-  try {
-    const result = zxingReader.decodeFromCanvas(canvas);
-    const text = result.getText().trim();
-    if (text) return text;
-  } catch {
-    // Not found in this pass
+  if (zxingReader) {
+    try {
+      const result = zxingReader.decodeFromCanvas(canvas);
+      const text = result.getText().trim();
+      if (text) return text;
+    } catch {
+      // Not found in this pass
+    }
   }
 
   return null;
@@ -490,16 +514,28 @@ async function tryDecodeCanvas(
 
 export async function decodeBarcodeFromFile(file: File): Promise<string | null> {
   const objectUrl = URL.createObjectURL(file);
-  const zxingReader = createZxingReader(true);
 
   try {
-    const img = await loadImageElement(objectUrl);
-    const nativeDetector = await createNativeDetector();
+    const [img, nativeDetector] = await Promise.all([
+      loadImageElement(objectUrl),
+      createNativeDetector(),
+    ]);
 
     const baseCanvas = createScaledCanvas(img);
 
-    // Pass 1: original scaled image
-    const pass1 = await tryDecodeCanvas(baseCanvas, nativeDetector, zxingReader);
+    // Fast path: try native BarcodeDetector before loading ZXing bundle
+    if (nativeDetector) {
+      const nativePass1 = await tryDecodeCanvas(baseCanvas, nativeDetector, null);
+      if (nativePass1) {
+        vibrateOnCapture();
+        return nativePass1;
+      }
+    }
+
+    const zxingReader = await createZxingReader(true);
+
+    // Pass 1: original scaled image via ZXing
+    const pass1 = await tryDecodeCanvas(baseCanvas, null, zxingReader);
     if (pass1) {
       vibrateOnCapture();
       return pass1;

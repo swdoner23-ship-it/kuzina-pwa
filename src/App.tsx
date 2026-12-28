@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Boxes, ShoppingBasket } from 'lucide-react';
 import './styles/tokens.css';
 import './styles/app.css';
@@ -41,13 +41,7 @@ import {
   saveUserStoreId,
 } from './features/auth/userSettings.ts';
 import { LoginScreen } from './features/auth/LoginScreen.tsx';
-import { BonusScreen } from './features/bonus/BonusScreen.tsx';
-import {
-  PaymentCalculatorModal,
-  type CalculatorPrefill,
-} from './features/calculator/PaymentCalculatorModal.tsx';
-import { CatalogScreen } from './features/catalog/CatalogScreen.tsx';
-import { FittingBasketSheet } from './features/fitting/FittingBasketSheet.tsx';
+import type { CalculatorPrefill } from './features/calculator/PaymentCalculatorModal.tsx';
 import {
   addFittingItem,
   clearFittingBasket,
@@ -58,9 +52,32 @@ import {
   type FittingItem,
 } from './features/fitting/fittingStore.ts';
 import { ScannerScreen } from './features/scanner/ScannerScreen.tsx';
-import { SpotlightSearchModal } from './features/search/SpotlightSearchModal.tsx';
-import { SettingsScreen } from './features/settings/SettingsScreen.tsx';
 import { recordAuditEvent } from './features/admin/auditLog.ts';
+
+const BonusScreen = lazy(() =>
+  import('./features/bonus/BonusScreen.tsx').then((m) => ({ default: m.BonusScreen })),
+);
+const CatalogScreen = lazy(() =>
+  import('./features/catalog/CatalogScreen.tsx').then((m) => ({ default: m.CatalogScreen })),
+);
+const SettingsScreen = lazy(() =>
+  import('./features/settings/SettingsScreen.tsx').then((m) => ({ default: m.SettingsScreen })),
+);
+const SpotlightSearchModal = lazy(() =>
+  import('./features/search/SpotlightSearchModal.tsx').then((m) => ({
+    default: m.SpotlightSearchModal,
+  })),
+);
+const PaymentCalculatorModal = lazy(() =>
+  import('./features/calculator/PaymentCalculatorModal.tsx').then((m) => ({
+    default: m.PaymentCalculatorModal,
+  })),
+);
+const FittingBasketSheet = lazy(() =>
+  import('./features/fitting/FittingBasketSheet.tsx').then((m) => ({
+    default: m.FittingBasketSheet,
+  })),
+);
 import {
   DEFAULT_UI_CONFIG,
   applyUiConfigToDocument,
@@ -654,48 +671,50 @@ export default function App() {
           />
         )}
 
-        {screen === 'bonus' && (
-          <BonusScreen
-            key={authSession.employeeId}
-            onOpenCalculator={handleOpenCalculator}
-            onOpenInScanner={handleOpenScannerWithQuery}
-            onNetworkState={handleScannerNetwork}
-          />
-        )}
+        <Suspense fallback={<div className="kz-route-fallback" aria-hidden="true" />}>
+          {screen === 'bonus' && (
+            <BonusScreen
+              key={authSession.employeeId}
+              onOpenCalculator={handleOpenCalculator}
+              onOpenInScanner={handleOpenScannerWithQuery}
+              onNetworkState={handleScannerNetwork}
+            />
+          )}
 
-        {screen === 'catalog' && (
-          <CatalogScreen
-            stores={stores}
-            myStoreId={myStoreId}
-            initialProductId={initialProduct?.id ?? null}
-            initialProductSize={initialProduct?.size ?? null}
-            onClearInitialProduct={handleClearInitialProduct}
-            onOpenCalculator={handleOpenCalculator}
-            onAddToFitting={handleAddToFitting}
-            isInFitting={isInFitting}
-            onNetworkState={handleCatalogNetwork}
-            reloadToken={reloadToken}
-          />
-        )}
+          {screen === 'catalog' && (
+            <CatalogScreen
+              stores={stores}
+              myStoreId={myStoreId}
+              initialProductId={initialProduct?.id ?? null}
+              initialProductSize={initialProduct?.size ?? null}
+              onClearInitialProduct={handleClearInitialProduct}
+              onOpenCalculator={handleOpenCalculator}
+              onAddToFitting={handleAddToFitting}
+              isInFitting={isInFitting}
+              onNetworkState={handleCatalogNetwork}
+              reloadToken={reloadToken}
+            />
+          )}
 
-        {screen === 'settings' && (
-          <SettingsScreen
-            stores={stores}
-            myStoreId={myStoreId}
-            onChangeMyStore={handleChangeMyStore}
-            uiConfig={uiConfig}
-            onChangeUiConfig={handleChangeUiConfig}
-            sync1CConfig={sync1CConfig}
-            onChangeSync1CConfig={handleChangeSync1CConfig}
-            authSession={authSession}
-            employees={employees}
-            onEmployeesChanged={handleEmployeesChanged}
-            onResetMySettings={handleResetMySettings}
-            onLogout={handleLogout}
-            onStoresUpdated={handleStoresUpdated}
-            onCacheRefreshed={handleCacheRefreshed}
-          />
-        )}
+          {screen === 'settings' && (
+            <SettingsScreen
+              stores={stores}
+              myStoreId={myStoreId}
+              onChangeMyStore={handleChangeMyStore}
+              uiConfig={uiConfig}
+              onChangeUiConfig={handleChangeUiConfig}
+              sync1CConfig={sync1CConfig}
+              onChangeSync1CConfig={handleChangeSync1CConfig}
+              authSession={authSession}
+              employees={employees}
+              onEmployeesChanged={handleEmployeesChanged}
+              onResetMySettings={handleResetMySettings}
+              onLogout={handleLogout}
+              onStoresUpdated={handleStoresUpdated}
+              onCacheRefreshed={handleCacheRefreshed}
+            />
+          )}
+        </Suspense>
       </div>
 
       <BottomNav
@@ -722,36 +741,48 @@ export default function App() {
         </button>
       )}
 
-      <SpotlightSearchModal
-        open={searchOpen}
-        stores={stores}
-        myStoreId={myStoreId}
-        onClose={() => setSearchOpen(false)}
-        onOpenProduct={handleOpenProduct}
-        onOpenCalculator={handleOpenCalculator}
-        onAddToFitting={handleAddToFitting}
-        isInFitting={isInFitting}
-      />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <SpotlightSearchModal
+            open
+            stores={stores}
+            myStoreId={myStoreId}
+            onClose={() => setSearchOpen(false)}
+            onOpenProduct={handleOpenProduct}
+            onOpenCalculator={handleOpenCalculator}
+            onAddToFitting={handleAddToFitting}
+            isInFitting={isInFitting}
+          />
+        </Suspense>
+      )}
 
-      <FittingBasketSheet
-        open={fittingOpen}
-        items={fittingItems}
-        onClose={() => setFittingOpen(false)}
-        onTogglePicked={(id) =>
-          setFittingItems((prev) => toggleFittingPicked(prev, id))
-        }
-        onRemove={(id) =>
-          setFittingItems((prev) => removeFittingItem(prev, id))
-        }
-        onClear={() => setFittingItems(clearFittingBasket())}
-        onOpenProduct={handleOpenProduct}
-      />
+      {fittingOpen && (
+        <Suspense fallback={null}>
+          <FittingBasketSheet
+            open
+            items={fittingItems}
+            onClose={() => setFittingOpen(false)}
+            onTogglePicked={(id) =>
+              setFittingItems((prev) => toggleFittingPicked(prev, id))
+            }
+            onRemove={(id) =>
+              setFittingItems((prev) => removeFittingItem(prev, id))
+            }
+            onClear={() => setFittingItems(clearFittingBasket())}
+            onOpenProduct={handleOpenProduct}
+          />
+        </Suspense>
+      )}
 
-      <PaymentCalculatorModal
-        open={calcOpen}
-        prefill={calcPrefill}
-        onClose={() => setCalcOpen(false)}
-      />
+      {calcOpen && (
+        <Suspense fallback={null}>
+          <PaymentCalculatorModal
+            open
+            prefill={calcPrefill}
+            onClose={() => setCalcOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
