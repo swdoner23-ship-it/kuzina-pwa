@@ -2,14 +2,18 @@ import {
   getStorageEstimate,
   idbClearAll,
   idbLoadSnapshot,
+  idbSaveBonusCards,
   idbSaveCatalog,
+  idbSaveCertificates,
   idbSaveStores,
   isIndexedDbAvailable,
   requestPersistentStorage,
 } from './indexedDbCache.ts';
 import type {
   BarcodeMatch,
+  BonusBalanceResponse,
   CatalogFilters,
+  GiftCardNominalResponse,
   ProductOut,
   ProductSizeGroupOut,
   StoreOut,
@@ -32,6 +36,8 @@ export interface CacheMeta {
   catalogUpdatedAt: string | null;
   catalogCount: number;
   barcodesCount: number;
+  certificatesCount: number;
+  bonusCardsCount: number;
   engine: 'indexeddb' | 'memory';
 }
 
@@ -48,7 +54,18 @@ let memStoresUpdatedAt: string | null = null;
 let memProducts: ProductOut[] = [];
 let memCatalogUpdatedAt: string | null = null;
 let memBarcodeMap = new Map<string, BarcodeMatch>();
+let memCertificates: GiftCardNominalResponse[] = [];
+let memCertificatesUpdatedAt: string | null = null;
+let memBonusCards: BonusBalanceResponse[] = [];
+let memBonusCardsUpdatedAt: string | null = null;
 let initPromise: Promise<CacheMeta> | null = null;
+
+function normalizePhoneDigitsForCache(raw: string): string {
+  const digits = raw.replace(/\D/g, '');
+  if (digits.length === 10 && digits.startsWith('9')) return `7${digits}`;
+  if (digits.length === 11 && digits.startsWith('8')) return `7${digits.slice(1)}`;
+  return digits;
+}
 
 function rebuildBarcodeIndex(products: ProductOut[]): void {
   const map = new Map<string, BarcodeMatch>();
@@ -107,13 +124,20 @@ function activeEngine(): 'indexeddb' | 'memory' {
 
 export function getCacheMeta(): CacheMeta {
   return {
-    updatedAt: memCatalogUpdatedAt ?? memStoresUpdatedAt ?? null,
+    updatedAt:
+      memCatalogUpdatedAt ??
+      memStoresUpdatedAt ??
+      memCertificatesUpdatedAt ??
+      memBonusCardsUpdatedAt ??
+      null,
     count: memProducts.length,
     storesUpdatedAt: memStoresUpdatedAt,
     storesCount: memStores.length,
     catalogUpdatedAt: memCatalogUpdatedAt,
     catalogCount: memProducts.length,
     barcodesCount: memBarcodeMap.size,
+    certificatesCount: memCertificates.length,
+    bonusCardsCount: memBonusCards.length,
     engine: activeEngine(),
   };
 }
@@ -124,7 +148,13 @@ export async function initOfflineCache(): Promise<CacheMeta> {
   initPromise = (async () => {
     const snapshot = await idbLoadSnapshot();
 
-    if (snapshot && (snapshot.stores.length > 0 || snapshot.products.length > 0)) {
+    if (
+      snapshot &&
+      (snapshot.stores.length > 0 ||
+        snapshot.products.length > 0 ||
+        snapshot.certificates.length > 0 ||
+        snapshot.bonusCards.length > 0)
+    ) {
       if (memStores.length === 0 && snapshot.stores.length > 0) {
         memStores = snapshot.stores;
         memStoresUpdatedAt = snapshot.storesUpdatedAt;
@@ -133,6 +163,14 @@ export async function initOfflineCache(): Promise<CacheMeta> {
         memProducts = snapshot.products;
         memCatalogUpdatedAt = snapshot.catalogUpdatedAt;
         rebuildBarcodeIndex(memProducts);
+      }
+      if (memCertificates.length === 0 && snapshot.certificates.length > 0) {
+        memCertificates = snapshot.certificates;
+        memCertificatesUpdatedAt = snapshot.certificatesUpdatedAt;
+      }
+      if (memBonusCards.length === 0 && snapshot.bonusCards.length > 0) {
+        memBonusCards = snapshot.bonusCards;
+        memBonusCardsUpdatedAt = snapshot.bonusCardsUpdatedAt;
       }
       clearLegacyLocalStorage();
     } else {
@@ -206,12 +244,94 @@ export function loadCatalogCache(): { items: ProductOut[]; updatedAt: string } |
   };
 }
 
+export function saveCertificatesCache(items: GiftCardNominalResponse[]): string {
+  const updatedAt = new Date().toISOString();
+  memCertificates = items.filter((item) => Boolean(item?.barcode));
+  memCertificatesUpdatedAt = updatedAt;
+  void idbSaveCertificates(memCertificates, updatedAt);
+  return updatedAt;
+}
+
+export function upsertCertificateCache(item: GiftCardNominalResponse): void {
+  const bc = item.barcode?.trim();
+  if (!bc || !item.found) return;
+  const idx = memCertificates.findIndex((c) => c.barcode === bc);
+  const next = idx >= 0
+    ? memCertificates.map((c, i) => (i === idx ? item : c))
+    : [...memCertificates, item];
+  memCertificates = next;
+  memCertificatesUpdatedAt = new Date().toISOString();
+  void idbSaveCertificates(memCertificates, memCertificatesUpdatedAt);
+}
+
+export function hasCertificatesCache(): boolean {
+  return memCertificates.length > 0;
+}
+
+export function findCertificateInCache(barcode: string): GiftCardNominalResponse | null {
+  const needle = barcode.trim();
+  if (!needle) return null;
+  return memCertificates.find((c) => c.barcode === needle) ?? null;
+}
+
+export function saveBonusCardsCache(items: BonusBalanceResponse[]): string {
+  const updatedAt = new Date().toISOString();
+  memBonusCards = items;
+  memBonusCardsUpdatedAt = updatedAt;
+  void idbSaveBonusCards(memBonusCards, updatedAt);
+  return updatedAt;
+}
+
+export function upsertBonusCardCache(item: BonusBalanceResponse): void {
+  if (!item.found) return;
+  const cardNum = item.card_number?.trim().toLowerCase();
+  const barcode = item.barcode?.trim();
+  const idx = memBonusCards.findIndex(
+    (c) =>
+      (cardNum && c.card_number?.trim().toLowerCase() === cardNum) ||
+      (barcode && c.barcode?.trim() === barcode),
+  );
+  memBonusCards =
+    idx >= 0
+      ? memBonusCards.map((c, i) => (i === idx ? item : c))
+      : [...memBonusCards, item];
+  memBonusCardsUpdatedAt = new Date().toISOString();
+  void idbSaveBonusCards(memBonusCards, memBonusCardsUpdatedAt);
+}
+
+export function hasBonusCardsCache(): boolean {
+  return memBonusCards.length > 0;
+}
+
+export function findBonusCardInCache(query: string): BonusBalanceResponse | null {
+  const rawQuery = query.trim();
+  if (!rawQuery) return null;
+  const qLower = rawQuery.toLowerCase();
+  const qCompact = rawQuery.replace(/\s+/g, '');
+  const qDigits = normalizePhoneDigitsForCache(rawQuery);
+
+  const hit = memBonusCards.find((card) => {
+    if (card.card_number && card.card_number.toLowerCase() === qLower) return true;
+    if (card.barcode && card.barcode === qCompact) return true;
+    if (qDigits && card.phone && normalizePhoneDigitsForCache(card.phone) === qDigits) {
+      return true;
+    }
+    return false;
+  });
+
+  return hit ? { ...hit, query: rawQuery } : null;
+}
+
 export async function clearOfflineCache(): Promise<void> {
   memStores = [];
   memStoresUpdatedAt = null;
   memProducts = [];
   memCatalogUpdatedAt = null;
   memBarcodeMap = new Map();
+  memCertificates = [];
+  memCertificatesUpdatedAt = null;
+  memBonusCards = [];
+  memBonusCardsUpdatedAt = null;
   clearLegacyLocalStorage();
   await idbClearAll();
 }

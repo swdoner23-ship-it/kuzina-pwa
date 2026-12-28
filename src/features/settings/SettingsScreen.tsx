@@ -36,6 +36,7 @@ import {
 import {
   checkHealth,
   fetchAllCatalogForCache,
+  fetchOfflineSnapshot,
   fetchStores,
   type GatewayHealthResult,
 } from '../../api/skladariumApi.ts';
@@ -471,29 +472,44 @@ export function SettingsScreen({
     setRefreshingCache(true);
     setCacheNotice(null);
     try {
-      const [storesRes, catalogRes] = await Promise.all([
-        fetchStores(),
-        fetchAllCatalogForCache(),
-      ]);
-      if (storesRes.fromCache) {
-        setCacheNotice({
-          kind: 'error',
-          text: 'Нет связи со шлюзом — показаны ранее сохранённые данные.',
-        });
-      } else {
-        onStoresUpdated?.(storesRes.data);
+      let updatedMsg: string | null = null;
+      try {
+        const snapRes = await fetchOfflineSnapshot();
+        onStoresUpdated?.(snapRes.data.stores);
         onCacheRefreshed?.();
+        updatedMsg = `Кэш обновлён: ${snapRes.data.stores.length} магаз., ${snapRes.data.products.length} моделей, ${snapRes.data.certificates.length} серт., ${snapRes.data.bonus_cards.length} карт.`;
         recordAuditEvent({
           category: 'admin',
           action: 'cache_refresh',
           severity: 'success',
           title: 'Обновлён оффлайн-кэш',
-          details: `Магазинов: ${storesRes.data.length}, товаров: ${catalogRes.data.length}`,
+          details: `Маг: ${snapRes.data.stores.length}, тов: ${snapRes.data.products.length}, серт: ${snapRes.data.certificates.length}, карт: ${snapRes.data.bonus_cards.length}`,
         });
-        setCacheNotice({
-          kind: 'success',
-          text: `Кэш обновлён: ${storesRes.data.length} магазинов и ${catalogRes.data.length} моделей.`,
-        });
+      } catch {
+        const [storesRes, catalogRes] = await Promise.all([
+          fetchStores(),
+          fetchAllCatalogForCache(),
+        ]);
+        if (storesRes.fromCache) {
+          setCacheNotice({
+            kind: 'error',
+            text: 'Нет связи со шлюзом — показаны ранее сохранённые данные.',
+          });
+        } else {
+          onStoresUpdated?.(storesRes.data);
+          onCacheRefreshed?.();
+          updatedMsg = `Кэш обновлён: ${storesRes.data.length} магазинов и ${catalogRes.data.length} моделей.`;
+          recordAuditEvent({
+            category: 'admin',
+            action: 'cache_refresh',
+            severity: 'success',
+            title: 'Обновлён оффлайн-кэш',
+            details: `Магазинов: ${storesRes.data.length}, товаров: ${catalogRes.data.length}`,
+          });
+        }
+      }
+      if (updatedMsg) {
+        setCacheNotice({ kind: 'success', text: updatedMsg });
       }
       setCacheMeta(getCacheMeta());
       void getOfflineStorageStats().then(setStorageStats);
@@ -1204,7 +1220,7 @@ export function SettingsScreen({
       <SettingsAccordion
         id="cache"
         title="Оффлайн-кэш"
-        subtitle={`${cacheMeta.catalogCount} моделей · ${cacheMeta.barcodesCount} ШК · только текст`}
+        subtitle={`${cacheMeta.catalogCount} моделей · ${cacheMeta.certificatesCount} серт. · ${cacheMeta.bonusCardsCount} карт`}
         icon={<Database size={19} />}
         open={openSections.cache}
         onToggle={toggleSection}
@@ -1230,6 +1246,14 @@ export function SettingsScreen({
           <div className="kz-set-kv-row">
             <span className="kz-set-kv-key">Магазинов</span>
             <span className="kz-set-kv-val">{cacheMeta.storesCount}</span>
+          </div>
+          <div className="kz-set-kv-row">
+            <span className="kz-set-kv-key">Сертификатов</span>
+            <span className="kz-set-kv-val">{cacheMeta.certificatesCount}</span>
+          </div>
+          <div className="kz-set-kv-row">
+            <span className="kz-set-kv-key">Бонусных карт</span>
+            <span className="kz-set-kv-val">{cacheMeta.bonusCardsCount}</span>
           </div>
           <div className="kz-set-kv-row">
             <span className="kz-set-kv-key">Занято кэшем</span>

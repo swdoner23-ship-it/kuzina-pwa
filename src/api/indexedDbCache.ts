@@ -1,11 +1,18 @@
-import type { ProductOut, StoreOut } from './types.ts';
+import type {
+  BonusBalanceResponse,
+  GiftCardNominalResponse,
+  ProductOut,
+  StoreOut,
+} from './types.ts';
 
 const DB_NAME = 'skladarium_offline_db';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 const STORES_STORE = 'stores';
 const PRODUCTS_STORE = 'products';
 const BARCODES_STORE = 'barcodes';
+const CERTIFICATES_STORE = 'certificates';
+const BONUS_CARDS_STORE = 'bonus_cards';
 const META_STORE = 'meta';
 
 export interface BarcodeIndexEntry {
@@ -19,10 +26,14 @@ export interface BarcodeIndexEntry {
 }
 
 interface MetaRecord {
-  key: 'stores' | 'catalog';
+  key: 'stores' | 'catalog' | 'certificates' | 'bonus_cards';
   updatedAt: string;
   count: number;
   barcodesCount?: number;
+}
+
+interface StoredBonusCard extends BonusBalanceResponse {
+  cacheKey: string;
 }
 
 export interface IdbSnapshot {
@@ -31,6 +42,10 @@ export interface IdbSnapshot {
   products: ProductOut[];
   catalogUpdatedAt: string | null;
   barcodesCount: number;
+  certificates: GiftCardNominalResponse[];
+  certificatesUpdatedAt: string | null;
+  bonusCards: BonusBalanceResponse[];
+  bonusCardsUpdatedAt: string | null;
 }
 
 export interface StorageEstimateInfo {
@@ -64,6 +79,12 @@ function openDatabase(): Promise<IDBDatabase> {
       }
       if (!db.objectStoreNames.contains(BARCODES_STORE)) {
         db.createObjectStore(BARCODES_STORE, { keyPath: 'barcode' });
+      }
+      if (!db.objectStoreNames.contains(CERTIFICATES_STORE)) {
+        db.createObjectStore(CERTIFICATES_STORE, { keyPath: 'barcode' });
+      }
+      if (!db.objectStoreNames.contains(BONUS_CARDS_STORE)) {
+        db.createObjectStore(BONUS_CARDS_STORE, { keyPath: 'cacheKey' });
       }
       if (!db.objectStoreNames.contains(META_STORE)) {
         db.createObjectStore(META_STORE, { keyPath: 'key' });
@@ -107,20 +128,47 @@ export async function idbLoadSnapshot(): Promise<IdbSnapshot | null> {
   if (!isIndexedDbAvailable()) return null;
   try {
     const db = await openDatabase();
-    const tx = db.transaction([STORES_STORE, PRODUCTS_STORE, META_STORE], 'readonly');
-    const [stores, products, storesMeta, catalogMeta] = await Promise.all([
+    const tx = db.transaction(
+      [STORES_STORE, PRODUCTS_STORE, CERTIFICATES_STORE, BONUS_CARDS_STORE, META_STORE],
+      'readonly',
+    );
+    const metaOs = tx.objectStore(META_STORE);
+    const [
+      stores,
+      products,
+      certificates,
+      storedBonusCards,
+      storesMeta,
+      catalogMeta,
+      certificatesMeta,
+      bonusCardsMeta,
+    ] = await Promise.all([
       reqToPromise<StoreOut[]>(tx.objectStore(STORES_STORE).getAll()),
       reqToPromise<ProductOut[]>(tx.objectStore(PRODUCTS_STORE).getAll()),
-      reqToPromise<MetaRecord | undefined>(tx.objectStore(META_STORE).get('stores')),
-      reqToPromise<MetaRecord | undefined>(tx.objectStore(META_STORE).get('catalog')),
+      reqToPromise<GiftCardNominalResponse[]>(tx.objectStore(CERTIFICATES_STORE).getAll()),
+      reqToPromise<StoredBonusCard[]>(tx.objectStore(BONUS_CARDS_STORE).getAll()),
+      reqToPromise<MetaRecord | undefined>(metaOs.get('stores')),
+      reqToPromise<MetaRecord | undefined>(metaOs.get('catalog')),
+      reqToPromise<MetaRecord | undefined>(metaOs.get('certificates')),
+      reqToPromise<MetaRecord | undefined>(metaOs.get('bonus_cards')),
     ]);
     await txDone(tx);
+    const bonusCards: BonusBalanceResponse[] = Array.isArray(storedBonusCards)
+      ? storedBonusCards.map(({ cacheKey: _cacheKey, ...rest }) => {
+          void _cacheKey;
+          return rest;
+        })
+      : [];
     return {
       stores: Array.isArray(stores) ? stores : [],
       storesUpdatedAt: storesMeta?.updatedAt ?? null,
       products: Array.isArray(products) ? products : [],
       catalogUpdatedAt: catalogMeta?.updatedAt ?? null,
       barcodesCount: catalogMeta?.barcodesCount ?? 0,
+      certificates: Array.isArray(certificates) ? certificates : [],
+      certificatesUpdatedAt: certificatesMeta?.updatedAt ?? null,
+      bonusCards,
+      bonusCardsUpdatedAt: bonusCardsMeta?.updatedAt ?? null,
     };
   } catch {
     return null;
@@ -199,17 +247,83 @@ export async function idbSaveCatalog(
   }
 }
 
+export async function idbSaveCertificates(
+  certificates: GiftCardNominalResponse[],
+  updatedAt: string,
+): Promise<void> {
+  if (!isIndexedDbAvailable()) return;
+  try {
+    const db = await openDatabase();
+    const tx = db.transaction([CERTIFICATES_STORE, META_STORE], 'readwrite');
+    const certOs = tx.objectStore(CERTIFICATES_STORE);
+    certOs.clear();
+    for (const cert of certificates) {
+      if (!cert.barcode) continue;
+      certOs.put(cert);
+    }
+    const metaRecord: MetaRecord = {
+      key: 'certificates',
+      updatedAt,
+      count: certificates.length,
+    };
+    tx.objectStore(META_STORE).put(metaRecord);
+    await txDone(tx);
+  } catch {
+    // Ignore quota / private browsing errors
+  }
+}
+
+export async function idbSaveBonusCards(
+  cards: BonusBalanceResponse[],
+  updatedAt: string,
+): Promise<void> {
+  if (!isIndexedDbAvailable()) return;
+  try {
+    const db = await openDatabase();
+    const tx = db.transaction([BONUS_CARDS_STORE, META_STORE], 'readwrite');
+    const cardOs = tx.objectStore(BONUS_CARDS_STORE);
+    cardOs.clear();
+    cards.forEach((card, idx) => {
+      const cacheKey =
+        card.card_number?.trim() ||
+        card.barcode?.trim() ||
+        card.phone?.trim() ||
+        `card-${idx}`;
+      const record: StoredBonusCard = { ...card, cacheKey };
+      cardOs.put(record);
+    });
+    const metaRecord: MetaRecord = {
+      key: 'bonus_cards',
+      updatedAt,
+      count: cards.length,
+    };
+    tx.objectStore(META_STORE).put(metaRecord);
+    await txDone(tx);
+  } catch {
+    // Ignore quota / private browsing errors
+  }
+}
+
 export async function idbClearAll(): Promise<void> {
   if (!isIndexedDbAvailable()) return;
   try {
     const db = await openDatabase();
     const tx = db.transaction(
-      [STORES_STORE, PRODUCTS_STORE, BARCODES_STORE, META_STORE],
+      [
+        STORES_STORE,
+        PRODUCTS_STORE,
+        BARCODES_STORE,
+        CERTIFICATES_STORE,
+        BONUS_CARDS_STORE,
+        META_STORE,
+      ],
       'readwrite',
     );
     tx.objectStore(STORES_STORE).clear();
     tx.objectStore(PRODUCTS_STORE).clear();
     tx.objectStore(BARCODES_STORE).clear();
+    tx.objectStore(CERTIFICATES_STORE).clear();
+    tx.objectStore(BONUS_CARDS_STORE).clear();
     tx.objectStore(META_STORE).clear();
     await txDone(tx);
   } catch {

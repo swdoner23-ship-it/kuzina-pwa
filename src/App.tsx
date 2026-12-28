@@ -5,6 +5,7 @@ import './styles/app.css';
 import {
   checkHealth,
   fetchAllCatalogForCache,
+  fetchOfflineSnapshot,
   fetchStores,
 } from './api/skladariumApi.ts';
 import {
@@ -202,7 +203,8 @@ export default function App() {
       }
 
       if (!result.fromCache && options?.warmCatalog) {
-        fetchAllCatalogForCache()
+        fetchOfflineSnapshot()
+          .catch(() => fetchAllCatalogForCache())
           .then(() => {
             if (mountedRef.current) {
               setCacheMeta(getCacheMeta());

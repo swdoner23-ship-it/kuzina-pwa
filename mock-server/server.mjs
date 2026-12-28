@@ -265,6 +265,19 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  // Full offline database snapshot (text-only: stores, products, certificates, bonus cards)
+  if (method === 'GET' && pathname === '/api/v1/offline-snapshot') {
+    const activeStores = stores.filter((s) => s.is_active !== false);
+    sendJson(res, 200, {
+      stores: activeStores,
+      products,
+      certificates,
+      bonus_cards: bonusCards,
+      generated_at: new Date().toISOString(),
+    });
+    return;
+  }
+
   // Catalog list
   if (method === 'GET' && pathname === '/api/v1/catalog') {
     const size = reqUrl.searchParams.get('size')?.trim() || '';

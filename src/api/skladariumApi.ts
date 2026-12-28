@@ -1,11 +1,19 @@
 import { getApiBaseUrl } from './config.ts';
 import {
   filterCachedCatalog,
+  findBonusCardInCache,
+  findCertificateInCache,
+  hasBonusCardsCache,
+  hasCertificatesCache,
   initOfflineCache,
   loadCatalogCache,
   loadStoresCache,
+  saveBonusCardsCache,
   saveCatalogCache,
+  saveCertificatesCache,
   saveStoresCache,
+  upsertBonusCardCache,
+  upsertCertificateCache,
 } from './offlineCache.ts';
 import type {
   ApiResult,
@@ -389,20 +397,106 @@ export async function fetchProductById(
   }
 }
 
+export interface OfflineSnapshotResponse {
+  stores: StoreOut[];
+  products: ProductOut[];
+  certificates: GiftCardNominalResponse[];
+  bonus_cards: BonusBalanceResponse[];
+  generated_at?: string;
+}
+
+export async function fetchOfflineSnapshot(): Promise<ApiResult<OfflineSnapshotResponse>> {
+  const data = await getJson<OfflineSnapshotResponse>(
+    '/api/v1/offline-snapshot',
+    undefined,
+    10000,
+  );
+  const updatedAt = saveStoresCache(data.stores ?? []);
+  saveCatalogCache(data.products ?? []);
+  saveCertificatesCache(data.certificates ?? []);
+  saveBonusCardsCache(data.bonus_cards ?? []);
+  return {
+    data,
+    fromCache: false,
+    updatedAt,
+  };
+}
+
 export async function checkGiftCardNominal(
   barcode: string,
 ): Promise<GiftCardNominalResponse> {
   const cleanBarcode = barcode.trim();
-  return getJson<GiftCardNominalResponse>('/api/v1/cards/nominal', {
+  const offlineNotFound: GiftCardNominalResponse = {
+    found: false,
     barcode: cleanBarcode,
-  });
+    nominal: null,
+    label: null,
+  };
+
+  if (isBrowserOffline()) {
+    await initOfflineCache();
+    if (hasCertificatesCache()) {
+      return findCertificateInCache(cleanBarcode) ?? offlineNotFound;
+    }
+  }
+
+  try {
+    const res = await getJson<GiftCardNominalResponse>('/api/v1/cards/nominal', {
+      barcode: cleanBarcode,
+    });
+    if (res.found) {
+      upsertCertificateCache(res);
+    }
+    return res;
+  } catch (error) {
+    if (shouldFallbackToCache(error)) {
+      await initOfflineCache();
+      if (hasCertificatesCache()) {
+        return findCertificateInCache(cleanBarcode) ?? offlineNotFound;
+      }
+    }
+    throw error;
+  }
 }
 
 export async function checkBonusBalance(
   query: string,
 ): Promise<BonusBalanceResponse> {
   const normalized = normalizePhoneInput(query);
-  return getJson<BonusBalanceResponse>('/api/v1/bonus/balance', {
+  const offlineNotFound: BonusBalanceResponse = {
+    found: false,
+    mode: 'mock',
     query: normalized,
-  });
+    client_name: null,
+    phone: null,
+    card_number: null,
+    barcode: null,
+    balance: null,
+    tier: null,
+  };
+
+  if (isBrowserOffline()) {
+    await initOfflineCache();
+    if (hasBonusCardsCache()) {
+      return findBonusCardInCache(normalized) ?? offlineNotFound;
+    }
+  }
+
+  try {
+    const res = await getJson<BonusBalanceResponse>('/api/v1/bonus/balance', {
+      query: normalized,
+    });
+    if (res.found) {
+      upsertBonusCardCache(res);
+    }
+    return res;
+  } catch (error) {
+    if (shouldFallbackToCache(error)) {
+      await initOfflineCache();
+      if (hasBonusCardsCache()) {
+        return findBonusCardInCache(normalized) ?? offlineNotFound;
+      }
+    }
+    throw error;
+  }
 }
