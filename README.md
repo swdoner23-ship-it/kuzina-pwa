@@ -14,6 +14,8 @@
 - **Калькулятор к оплате** (`src/features/calculator/`): учитывает номинал подарочного сертификата и списание бонусов.
 - **Редактор интерфейса и кнопок + синхронизация с 1С** (`src/features/settings/`, `src/api/sync1c.ts`): 4 вариации кнопок, размер, 5 акцентных цветов, 3 стиля и редактор состава нижней панели (персонально для каждого пользователя), плюс 3 канала обмена с 1С. Архитектура описана в [docs/1c-sync-architecture.md](docs/1c-sync-architecture.md).
 - **Оффлайн-устойчивость (только текст, без хранения фото)**: каталог, остатки, магазины и индекс штрихкодов хранятся в **IndexedDB** (`skladarium_offline_db`) с мгновенным откатом при ошибках сети / `5xx`. Фотографии не кэшируются на диск — доступны текстовые данные и изображения текущей сессии.
+- **Метрики и журнал регистрации (только для Админа)** (`src/features/admin/auditLog.ts`, `src/features/settings/AdminMetricsAndLogSection.tsx`): 6 KPI-карточек (события всего/сегодня, входы и ошибки PIN, сканирования по типам, каталог, сотрудники, оффлайн-кэш), активность по сотрудникам, журнал событий с фильтрами, поиском, экспортом в CSV и двухшаговой очисткой.
+- **Типографика**: локально встроенные оффлайн-шрифты **Montserrat** (текст и интерфейс) и **Roboto** (кнопки) с поддержкой кириллицы.
 
 ## Технологический стек
 
@@ -65,20 +67,24 @@ npm run preview:http
 
 Секреты, пароли и токены в исходном коде отсутствуют; временные токены интеграции хранятся только в `sessionStorage`.
 
-## Интерфейс
+## Эволюция интерфейса: первые версии → текущая версия
+
+Ниже — наглядное сравнение ранних версий приложения (от первого черновика MVP) с текущей сборкой **Складариум**.
+
+| Экран | Первые версии | Текущая версия (Складариум) | Что изменилось |
+| --- | :---: | :---: | --- |
+| **Старт / Главный экран** | <img src="docs/screenshots/before-home.png" width="220" alt="Черновик MVP v0.1" /> | <img src="docs/screenshots/current/scanner.png" width="220" alt="Текущий стартовый экран — Сканер" /> | От черновика MVP с 3 вкладками — к мгновенному входу в полноэкранный сканер без лишнего меню, с выпуклой центральной кнопкой «Сканер» |
+| **Экран входа** | <img src="docs/screenshots/after-login.png" width="220" alt="Ранний экран входа" /> | <img src="docs/screenshots/current/login.png" width="220" alt="Текущий экран входа Складариум" /> | Ребрендинг в **Складариум**, система ролей с профилем **Админ** (PIN `0000`), шрифты **Montserrat / Roboto** |
+| **Сканер** | <img src="docs/screenshots/after-scanner.png" width="220" alt="Ранний сканер" /> | <img src="docs/screenshots/current/scanner.png" width="220" alt="Текущий сканер" /> | Убран заголовок раздела в шапке, вместо Wi-Fi выводится имя сотрудника с индикатором сети, убрана лишняя кнопка «Открыть камеру», запуск камеры по тапу + фонарик |
+| **Результат сканирования** | <img src="docs/screenshots/after-scan-product.png" width="220" alt="Ранняя карточка сканирования" /> | <img src="docs/screenshots/current/scan-product.png" width="220" alt="Текущая карточка сканирования" /> | Строка **«Пара обуви · р. 43»** перенесена под фото, бейдж показывает остаток именно в текущем магазине (**«У нас: 3 шт.»**) вместо суммы по всей сети |
+| **Каталог товаров** | <img src="docs/screenshots/after-catalog.png" width="220" alt="Ранний каталог товаров" /> | <img src="docs/screenshots/current/catalog.png" width="220" alt="Текущий каталог товаров" /> | Убраны зелёные бейджи **«У нас»** с карточек и заголовок «Товары» в шапке, кнопка калькулятора стала компактной квадратной иконкой |
+
+### Новые разделы для администратора
 
 <p float="left">
-  <img src="docs/screenshots/after-login.png" width="180" alt="Экран входа" />
-  <img src="docs/screenshots/after-home.png" width="180" alt="Главный экран" />
-  <img src="docs/screenshots/after-scanner.png" width="180" alt="Сканер на весь экран" />
-  <img src="docs/screenshots/after-bonus.png" width="180" alt="Меню бонусов" />
-  <img src="docs/screenshots/after-search-modal.png" width="180" alt="Поиск товаров" />
-  <img src="docs/screenshots/after-catalog.png" width="180" alt="Каталог товаров" />
-  <img src="docs/screenshots/after-product.png" width="180" alt="Карточка товара" />
-  <img src="docs/screenshots/after-scan-product.png" width="180" alt="Результат сканирования коробки" />
-  <img src="docs/screenshots/after-fitting-basket.png" width="180" alt="Корзина на примерку" />
-  <img src="docs/screenshots/after-settings-sync.png" width="180" alt="Настройки синхронизации 1С" />
-  <img src="docs/screenshots/after-user-profile.png" width="180" alt="Профиль настроек сотрудника" />
+  <img src="docs/screenshots/current/settings.png" width="220" alt="Настройки администратора" />
+  <img src="docs/screenshots/current/admin-metrics.png" width="220" alt="Метрики работы приложения" />
+  <img src="docs/screenshots/current/admin-journal.png" width="220" alt="Журнал регистрации событий" />
 </p>
 
 ## Структура проекта
