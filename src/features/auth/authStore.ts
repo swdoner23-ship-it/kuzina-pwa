@@ -1,4 +1,5 @@
 import { getApiBaseUrl } from '../../api/config.ts';
+import { recordAuditEvent } from '../admin/auditLog.ts';
 import { resetUserPersonalSettings, saveUserStoreId } from './userSettings.ts';
 
 export type AuthMode = 'api' | 'local';
@@ -215,6 +216,14 @@ export function createEmployee(input: {
 
   const next = saveEmployees([...current, employee]);
   saveUserStoreId(employee.id, employee.storeId);
+  recordAuditEvent({
+    category: 'admin',
+    action: 'user_create',
+    severity: 'success',
+    title: 'Создан пользователь',
+    details: `${employee.name} (${employee.role})`,
+    storeId: employee.storeId,
+  });
   return { ok: true, employee, employees: next };
 }
 
@@ -271,6 +280,14 @@ export function updateEmployee(
   if (patch.storeId !== undefined) {
     saveUserStoreId(id, nextStoreId);
   }
+  recordAuditEvent({
+    category: 'admin',
+    action: 'user_update',
+    severity: 'info',
+    title: 'Обновлён пользователь',
+    details: `${updated.name} (${updated.role})`,
+    storeId: updated.storeId,
+  });
   return { ok: true, employee: updated, employees: saved };
 }
 
@@ -292,6 +309,14 @@ export function deleteEmployee(
 
   const next = saveEmployees(current.filter((e) => e.id !== id));
   resetUserPersonalSettings(id);
+  recordAuditEvent({
+    category: 'admin',
+    action: 'user_delete',
+    severity: 'warn',
+    title: 'Удалён пользователь',
+    details: `${target.name} (${target.role})`,
+    storeId: target.storeId,
+  });
   return { ok: true, employees: next };
 }
 
@@ -402,24 +427,44 @@ export async function authenticateSeller(params: {
 
     if (response.ok) {
       const data = (await response.json().catch(() => ({}))) as ApiLoginResponse;
-      return {
-        ok: true,
-        session: {
-          employeeId: employee.id,
-          employeeName: data.employee_name?.trim() || employee.name,
-          employeeCode: data.employee_code?.trim() || employee.code,
-          roleKey: employee.roleKey,
-          role: data.role?.trim() || employee.role,
-          storeId: data.store_id || storeId,
-          storeName: data.store_name || storeName,
-          authMode: 'api',
-          token: data.access_token ?? data.token,
-          loggedInAt: new Date().toISOString(),
-        },
+      const session: AuthSession = {
+        employeeId: employee.id,
+        employeeName: data.employee_name?.trim() || employee.name,
+        employeeCode: data.employee_code?.trim() || employee.code,
+        roleKey: employee.roleKey,
+        role: data.role?.trim() || employee.role,
+        storeId: data.store_id || storeId,
+        storeName: data.store_name || storeName,
+        authMode: 'api',
+        token: data.access_token ?? data.token,
+        loggedInAt: new Date().toISOString(),
       };
+      recordAuditEvent({
+        category: 'auth',
+        action: 'login_ok',
+        severity: 'success',
+        actorId: session.employeeId,
+        actorName: session.employeeName,
+        actorRole: session.role,
+        title: 'Вход в систему',
+        details: `Сотрудник ${session.employeeName} (${session.role}) · сервер`,
+        storeId: session.storeId,
+      });
+      return { ok: true, session };
     }
 
     if (response.status === 401 || response.status === 403) {
+      recordAuditEvent({
+        category: 'auth',
+        action: 'login_fail',
+        severity: 'warn',
+        actorId: employee.id,
+        actorName: employee.name,
+        actorRole: employee.role,
+        title: 'Неверный PIN-код',
+        details: `Неудачная попытка входа (${employee.name})`,
+        storeId,
+      });
       return { ok: false, error: 'Неверный PIN-код' };
     }
   } catch {
@@ -430,21 +475,41 @@ export async function authenticateSeller(params: {
 
   // Local verification strictly enforces user's PIN code
   if (pin !== employee.pin) {
+    recordAuditEvent({
+      category: 'auth',
+      action: 'login_fail',
+      severity: 'warn',
+      actorId: employee.id,
+      actorName: employee.name,
+      actorRole: employee.role,
+      title: 'Неверный PIN-код',
+      details: `Неудачная попытка входа (${employee.name})`,
+      storeId,
+    });
     return { ok: false, error: 'Неверный PIN-код' };
   }
 
-  return {
-    ok: true,
-    session: {
-      employeeId: employee.id,
-      employeeName: employee.name,
-      employeeCode: employee.code,
-      roleKey: employee.roleKey,
-      role: employee.role,
-      storeId,
-      storeName,
-      authMode: 'local',
-      loggedInAt: new Date().toISOString(),
-    },
+  const session: AuthSession = {
+    employeeId: employee.id,
+    employeeName: employee.name,
+    employeeCode: employee.code,
+    roleKey: employee.roleKey,
+    role: employee.role,
+    storeId,
+    storeName,
+    authMode: 'local',
+    loggedInAt: new Date().toISOString(),
   };
+  recordAuditEvent({
+    category: 'auth',
+    action: 'login_ok',
+    severity: 'success',
+    actorId: session.employeeId,
+    actorName: session.employeeName,
+    actorRole: session.role,
+    title: 'Вход в систему',
+    details: `Сотрудник ${session.employeeName} (${session.role}) · локально`,
+    storeId: session.storeId,
+  });
+  return { ok: true, session };
 }

@@ -38,7 +38,11 @@ textarea {
   color: inherit;
 }
 
-button {
+button,
+label.kz-scan-btn,
+label.kz-bonus-btn,
+label.kz-set-btn {
+  font-family: var(--kz-font-btn);
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -717,10 +721,10 @@ button {
   position: sticky;
   top: 0;
   z-index: 30;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 10px;
   min-height: calc(56px + var(--kz-safe-top));
   padding: calc(8px + var(--kz-safe-top)) calc(12px + var(--kz-safe-right)) 8px calc(10px + var(--kz-safe-left));
   background-color: rgba(255, 255, 255, 0.94);
@@ -780,25 +784,13 @@ button {
   background-color: var(--kz-primary-soft);
 }
 
-.kz-inner-header__title {
-  margin: 0;
-  text-align: center;
-  font-size: 17px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  color: var(--kz-text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .kz-inner-header__status {
-  justify-self: end;
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
   gap: 6px;
   min-width: 60px;
+  flex-shrink: 0;
 }
 
 /* Left-corner Складариум brand mark */

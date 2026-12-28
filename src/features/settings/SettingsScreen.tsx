@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
+  BarChart3,
   CheckCircle2,
   ChevronDown,
   Database,
@@ -65,6 +66,8 @@ import {
   resetUserPersonalSettings,
   saveUserStoreId,
 } from '../auth/userSettings.ts';
+import { recordAuditEvent } from '../admin/auditLog.ts';
+import { AdminMetricsAndLogSection } from './AdminMetricsAndLogSection.tsx';
 import { AdminUsersSection } from './AdminUsersSection.tsx';
 import { Sync1CSection } from './Sync1CSection.tsx';
 import {
@@ -103,6 +106,7 @@ export interface SettingsScreenProps {
 type SettingsSectionId =
   | 'account'
   | 'users'
+  | 'metrics'
   | 'interface'
   | 'store'
   | 'sync1c'
@@ -290,8 +294,18 @@ export function SettingsScreen({
     setOtherUiConfig({ ...DEFAULT_UI_CONFIG, navItems: [...DEFAULT_UI_CONFIG.navItems] });
     setOtherStoreId(defaultStore);
     setOtherSync1C({ ...DEFAULT_SYNC_1C_CONFIG });
+    recordAuditEvent({
+      category: 'admin',
+      action: 'admin_edit_settings',
+      severity: 'warn',
+      title: 'Сброшены настройки пользователя',
+      details: managedEmployee.name,
+      storeId: defaultStore,
+    });
     setAdminNotice(`Настройки «${managedEmployee.name}» сброшены к значениям по умолчанию.`);
   };
+
+  const [metricsRefreshTick, setMetricsRefreshTick] = useState(0);
 
   // All sections start COLLAPSED by default
   const [openSections, setOpenSections] = useState<
@@ -299,6 +313,7 @@ export function SettingsScreen({
   >({
     account: false,
     users: false,
+    metrics: false,
     interface: false,
     store: false,
     sync1c: false,
@@ -313,6 +328,9 @@ export function SettingsScreen({
       if (id === 'cache' && nextOpen) {
         setCacheMeta(getCacheMeta());
         void getOfflineStorageStats().then(setStorageStats);
+      }
+      if (id === 'metrics' && nextOpen) {
+        setMetricsRefreshTick((n) => n + 1);
       }
       return { ...prev, [id]: nextOpen };
     });
@@ -465,6 +483,13 @@ export function SettingsScreen({
       } else {
         onStoresUpdated?.(storesRes.data);
         onCacheRefreshed?.();
+        recordAuditEvent({
+          category: 'admin',
+          action: 'cache_refresh',
+          severity: 'success',
+          title: 'Обновлён оффлайн-кэш',
+          details: `Магазинов: ${storesRes.data.length}, товаров: ${catalogRes.data.length}`,
+        });
         setCacheNotice({
           kind: 'success',
           text: `Кэш обновлён: ${storesRes.data.length} магазинов и ${catalogRes.data.length} моделей.`,
@@ -493,6 +518,12 @@ export function SettingsScreen({
       setCacheMeta(getCacheMeta());
       setStorageStats(await getOfflineStorageStats());
       onCacheRefreshed?.();
+      recordAuditEvent({
+        category: 'admin',
+        action: 'cache_clear',
+        severity: 'warn',
+        title: 'Очищен оффлайн-кэш',
+      });
       setCacheNotice({
         kind: 'success',
         text: 'Текстовый оффлайн-кэш очищен.',
@@ -675,6 +706,24 @@ export function SettingsScreen({
               setOpenSections((prev) => ({ ...prev, interface: true }));
             }}
             onEmployeesChanged={onEmployeesChanged}
+          />
+        </SettingsAccordion>
+      )}
+
+      {/* 0c. Admin-only: Metrics & Registration Log */}
+      {isAdmin && authSession && (
+        <SettingsAccordion
+          id="metrics"
+          title="Метрики и журнал регистрации"
+          subtitle="Статистика работы и история событий"
+          icon={<BarChart3 size={19} strokeWidth={2.1} />}
+          open={openSections.metrics}
+          onToggle={toggleSection}
+        >
+          <AdminMetricsAndLogSection
+            employeesCount={employees.length}
+            cacheMeta={cacheMeta}
+            refreshToken={metricsRefreshTick}
           />
         </SettingsAccordion>
       )}

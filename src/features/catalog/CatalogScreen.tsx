@@ -385,9 +385,9 @@ export function CatalogScreen({
           className="kz-cat-calc-btn"
           onClick={() => onOpenCalculator({})}
           aria-label="Открыть калькулятор оплаты"
+          title="Калькулятор оплаты"
         >
-          <Calculator size={18} aria-hidden="true" />
-          <span className="kz-cat-calc-label">Калькулятор</span>
+          <Calculator size={20} aria-hidden="true" />
         </button>
       </div>
 

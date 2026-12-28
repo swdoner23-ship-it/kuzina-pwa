@@ -17,6 +17,7 @@ import type {
   GiftCardNominalResponse,
 } from '../../api/types.ts';
 import { SCAN_HISTORY_BASE_KEY, scopedStorageKey } from '../auth/userSettings.ts';
+import { recordAuditEvent } from '../admin/auditLog.ts';
 
 export type ScanMode = 'auto' | 'certificate' | 'bonus';
 
@@ -680,11 +681,43 @@ export async function performSmartLookup(
 
   if (resolved) {
     saveHistoryEntry(resolved, preferredMode);
+    if (resolved.kind === 'product') {
+      recordAuditEvent({
+        category: 'scan',
+        action: 'scan_product',
+        severity: 'success',
+        title: 'Сканирование товара',
+        details: `${rawQuery} — ${resolved.match.product.name}`,
+      });
+    } else if (resolved.kind === 'certificate') {
+      recordAuditEvent({
+        category: 'scan',
+        action: 'scan_cert',
+        severity: 'success',
+        title: 'Проверка сертификата',
+        details: rawQuery,
+      });
+    } else if (resolved.kind === 'bonus') {
+      recordAuditEvent({
+        category: 'scan',
+        action: 'scan_bonus',
+        severity: 'success',
+        title: 'Проверка бонусов',
+        details: rawQuery,
+      });
+    }
     return resolved;
   }
 
   if (firstError && (!hadSuccessfulResponse || isNetworkOrTimeoutError(firstError))) {
     const described = describeLookupError(firstError);
+    recordAuditEvent({
+      category: 'scan',
+      action: 'scan_error',
+      severity: 'error',
+      title: 'Ошибка сканирования',
+      details: `${rawQuery}: ${described.message}`,
+    });
     return {
       kind: 'error',
       rawQuery,
@@ -693,6 +726,13 @@ export async function performSmartLookup(
     };
   }
 
+  recordAuditEvent({
+    category: 'scan',
+    action: 'scan_not_found',
+    severity: 'warn',
+    title: 'Штрихкод не найден',
+    details: rawQuery,
+  });
   return {
     kind: 'not_found',
     rawQuery,

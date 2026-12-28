@@ -60,6 +60,7 @@ import {
 import { ScannerScreen } from './features/scanner/ScannerScreen.tsx';
 import { SpotlightSearchModal } from './features/search/SpotlightSearchModal.tsx';
 import { SettingsScreen } from './features/settings/SettingsScreen.tsx';
+import { recordAuditEvent } from './features/admin/auditLog.ts';
 import {
   DEFAULT_UI_CONFIG,
   applyUiConfigToDocument,
@@ -70,13 +71,6 @@ import {
 
 const MY_STORE_STORAGE_KEY = 'skladarium_my_store_id_v1';
 const HIGH_LATENCY_MS = 1500;
-
-const SCREEN_TITLES: Record<AppScreen, string> = {
-  scanner: 'Сканер',
-  bonus: 'Бонусы',
-  catalog: 'Товары',
-  settings: 'Настройки',
-};
 
 function readStoredStoreId(): string {
   try {
@@ -423,9 +417,29 @@ export default function App() {
     setUiConfig({ ...DEFAULT_UI_CONFIG, navItems: [...DEFAULT_UI_CONFIG.navItems] });
     setSync1CConfig({ ...DEFAULT_SYNC_1C_CONFIG });
     setFittingItems([]);
+    recordAuditEvent({
+      category: 'admin',
+      action: 'settings_reset',
+      severity: 'info',
+      title: 'Сброшены личные настройки',
+      details: authSession.employeeName,
+    });
   }, [authSession, stores]);
 
   const handleLogout = useCallback(() => {
+    if (authSession) {
+      recordAuditEvent({
+        category: 'auth',
+        action: 'logout',
+        severity: 'info',
+        actorId: authSession.employeeId,
+        actorName: authSession.employeeName,
+        actorRole: authSession.role,
+        title: 'Выход из системы',
+        details: authSession.employeeName,
+        storeId: authSession.storeId,
+      });
+    }
     clearAuthSession();
     setAuthSession(null);
     setFittingItems([]);
@@ -434,7 +448,7 @@ export default function App() {
     setCalcOpen(false);
     setScreen('scanner');
     window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+  }, [authSession]);
 
   const handleChangeUiConfig = useCallback(
     (next: UiConfig) => {
@@ -488,11 +502,24 @@ export default function App() {
   }, []);
 
   const handleOpenCalculator = useCallback((prefill: CalculatorPrefill = {}) => {
+    recordAuditEvent({
+      category: 'catalog',
+      action: 'calc_open',
+      severity: 'info',
+      title: 'Открыт калькулятор оплаты',
+    });
     setCalcPrefill(prefill);
     setCalcOpen(true);
   }, []);
 
   const handleOpenProduct = useCallback((productId: string, size?: string) => {
+    recordAuditEvent({
+      category: 'catalog',
+      action: 'product_open',
+      severity: 'info',
+      title: 'Открыта карточка товара',
+      details: size ? `ID: ${productId}, р. ${size}` : `ID: ${productId}`,
+    });
     setInitialProduct({ id: productId, size });
     setScreen('catalog');
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -532,6 +559,13 @@ export default function App() {
           barcode: payload.barcode ?? null,
         }),
       );
+      recordAuditEvent({
+        category: 'catalog',
+        action: 'fitting_add',
+        severity: 'info',
+        title: 'Добавлено на примерку',
+        details: `${payload.product.name}, р. ${payload.size}`,
+      });
     },
     [],
   );
@@ -581,8 +615,6 @@ export default function App() {
             <span className="kz-brand-mark__text">Складариум</span>
           </span>
         </button>
-
-        <h1 className="kz-inner-header__title">{SCREEN_TITLES[screen]}</h1>
 
         <div className="kz-inner-header__status">
           <ConnectionBadge
